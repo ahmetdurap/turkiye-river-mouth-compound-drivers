@@ -1,0 +1,708 @@
+{
+ "created": "2026-09-24 21:23:25",
+ "script": "code/91_p2_ijc_fig03_seasonal_timing.py",
+ "figure": "fig03_seasonal_timing_ijc",
+ "version": 3,
+ "journal": "journal (journal layout)",
+ "scope": "monthly timing of the marginal event sets of the discharge members (S00 MERRA-2 W1, S02 ERA5 W2, S03 GloFAS v4 W1 at the paired set-A mouths; control S01 MERRA-2 W2 and S00 at the paired mouths, not drawn) and of the water level S and TWLd (S00) at the set-A mouths: per-mouth monthly counts and shares, sea means, pooled sea shares, circular mean dates and concentration R, thresholds; no joint event, dependence statistic, null, copula or return period",
+ "gate": "descriptive statistics of the inputs and P4 validation tables only; no P2 or P3 result (gate G2)",
+ "definitions": {
+  "event": "peak day of a cluster: discharge clusters by intervals declustering above u_Q (p2lib.events.decluster 'intervals', Ferro and Segers 2003), water-level clusters by runs declustering above u_H with r_H = 3 d (p2lib.events.decluster 'runs'); u_X = empirical 0.95 quantile over all valid days of the window per mouth (p2lib.events.dependence_thresholds); series from p2lib.runner.load_series with the configuration named in config_id (S00 primary, S01 MERRA-2 on W2 (control, not drawn), S02 ERA5 on W2, S03 GloFAS v4 on W1 at the paired set-A mouths); whole-date spike screen (spec 3.1 Step 2): the water-level series (S and TWLd) are missing at every mouth on 1997-04-22 and 2001-01-27 (W2 holds only the second date; the water-level events drawn are those of S00 on W1), these days are left out of u_H and count as non-exceedances in the runs declustering; the discharge series are not screened and have no missing day",
+  "month": "calendar month of the peak day (1 = January); wy_pos: position in the water year, 1 = September to 12 = August",
+  "event_count": "number of events of the mouth in the month over the whole window",
+  "event_share": "event_count / event_total x 100 (%) per mouth; panel i (MERRA-2 discharge) and j (S) are drawn, mean_input rows feed the sea means",
+  "share_mouth_mean": "mean over the mouths of the sea of event_share (%); n = mouths; drawn in panels a to h; panel control_not_drawn: S01 (MERRA-2 on W2, set A) and S00 events at the 34 mouths of S03 (mouth_set glofas_paired), recorded for the caption, not drawn",
+  "share_pooled, count_pooled": "all events of the sea's mouths together; n = events; not drawn",
+  "mean_timing": "circular mean date of the events of the mouth (Burn 1997; Blöschl et al. 2017) on the month axis of the water year: value = months since 1 September 00:00 (month units of a 365.25-day year, February 28.25 d) of the middle of the mean day; date_label = the mean day as day and month; panel k draws Q (MERRA-2) and S of S00, with an open marker where concentration_R < 0.3 (display rule of the figure)",
+  "mean_day": "circular mean date as day of year: atan2(mean sin theta, mean cos theta) x 365.25 / (2 pi), theta_i = 2 pi D_i / m_i, D_i day of year of the peak day (1 January = 1), m_i = 365 or 366",
+  "concentration_R": "length of the mean vector of the event angles theta_i (0 to 1; 1 = every event on the same date); panel l draws Q (MERRA-2) and S of S00 (open marker where the value is below 0.3)",
+  "threshold_uQ, threshold_uH": "u_Q (m3 s-1) and u_H (m) of the mouth in the configuration (not drawn)",
+  "heat_row": "row of the mouth in panels i to l (1 = top): set-A mouths grouped by sea (Black Sea, Sea of Marmara, Aegean Sea, Mediterranean Sea), then ordered by mouth longitude west to east (Black Sea, Sea of Marmara, Mediterranean Sea) or mouth latitude north to south (Aegean Sea); y_row = centre of the row in the axis units of i to l (half-row margin at the top and bottom, 0.8-row gap between the sea blocks)",
+  "variable": "Q discharge of the member; S surge (surge_dmax at the P1 station, screened); TWLd total water level without the annual level rise (spec 3.2), at the P1 station, screened",
+  "river, name_tr": "stored ASCII basin name of the master table and its Turkish spelling (unnamed outlets: 'unnamed', or the spec name)",
+  "panel": "a to l: drawn in that panel; i_input and j_input: counts behind the drawn shares; mean_input: shares behind the sea means; control_not_drawn: control rows for the caption; not_drawn: recorded only"
+ },
+ "inputs": {
+  "series_v2": {
+   "path": "<P2_ROOT>/cache/p2_mouth_series_v2.npz",
+   "bytes": 36133002,
+   "mtime": "2026-09-11 16:01:21",
+   "sha256": "0f29f341243b122d3928e7fb0305dfa8c700d9be9415140f7d1d1631ceb4de81"
+  },
+  "master_v4": {
+   "path": "<P2_ROOT>/tables/p2_outlets_master_v4.csv",
+   "bytes": 47993,
+   "mtime": "2026-09-11 16:37:48",
+   "sha256": "afc8d05dc8444df58c07b03f3f49d8b36141b5fcda851da9c5cdf2cb073f5539"
+  },
+  "tide_p99_v1": {
+   "path": "<P2_ROOT>/tables/p2_tide_p99_v1.csv",
+   "bytes": 8252,
+   "mtime": "2026-09-11 11:21:22",
+   "sha256": "233cc492731fb7ef92bc9f85c3fee3f6bf837c215a592dbcac669ac7dd24a3e7"
+  }
+ },
+ "n_rows": 10453,
+ "columns": [
+  "panel",
+  "quantity",
+  "config_id",
+  "member",
+  "window",
+  "mouth_set",
+  "variable",
+  "sea_r2",
+  "hyriv",
+  "river",
+  "name_tr",
+  "month",
+  "wy_pos",
+  "value",
+  "unit",
+  "n",
+  "date_label",
+  "heat_row",
+  "y_row",
+  "lon_mouth",
+  "lat_mouth"
+ ],
+ "csv_bytes": 1302435,
+ "csv_sha256": "7ef1ae2d854a0d25a3bbe815d23f63d53f712189d88c5aceadd1ea2c3c891ff8",
+ "spec": "design_spec_paper2_2026-09-11_r9.md: retarget section, 2.3, 2.4, 2.5, 3.1, 3.2, 4.1, 4.8, D4",
+ "d9_gate": {
+  "real": true,
+  "series_path": "<P2_ROOT>\\cache\\p2_mouth_series_v2.npz",
+  "paper1_submitted": "2026-09-11",
+  "out_root": "<P2_ROOT>\\tables",
+  "checked": "2026-09-24 21:23:18",
+  "g2_decision": null,
+  "content_match": null,
+  "classification": "path and SHA-256 content check against the registered real series (audit fix A1)"
+ },
+ "configurations": {
+  "S00": {
+   "member": "merra2",
+   "window": "W1",
+   "mouth_set": "set_a",
+   "days": 15706,
+   "water_years": 43,
+   "first_day": "1981-09-01",
+   "last_day": "2024-08-31",
+   "mouths": 59,
+   "config_int": 554378896,
+   "analysis": {
+    "member": "merra2",
+    "window": "W1",
+    "resampling_unit": "water",
+    "station": "p1",
+    "level_dep": "S",
+    "level_rp": "TWLd",
+    "p": 0.95,
+    "q_threshold": "fixed",
+    "lag_lo": -3,
+    "lag_hi": 10,
+    "r_H": 3,
+    "q_decluster": "intervals",
+    "joint_count": "NJ",
+    "adjustment": "pit",
+    "screen": "whole_date",
+    "nulls": [
+     "N1",
+     "N3"
+    ],
+    "n3_variant": "per_replicate",
+    "copula_mode": "aic_structural",
+    "rp_pair": "Q_TWLd",
+    "amplification_level": "1yr",
+    "mouth_set": "set_a",
+    "sea_labels": "r2",
+    "marmara_in_contrasts": false
+   },
+   "mouths_by_sea": {
+    "Black Sea": 28,
+    "Marmara": 5,
+    "Aegean": 10,
+    "Mediterranean": 16
+   },
+   "q_events": 6636,
+   "drawn": true,
+   "S_events": 20451,
+   "TWLd_events": 22084,
+   "events_by_sea_Q": {
+    "Black Sea": 3286,
+    "Marmara": 708,
+    "Aegean": 1039,
+    "Mediterranean": 1603
+   },
+   "events_by_sea_S": {
+    "Black Sea": 10708,
+    "Marmara": 959,
+    "Aegean": 3306,
+    "Mediterranean": 5478
+   },
+   "events_by_sea_TWLd": {
+    "Black Sea": 11672,
+    "Marmara": 1011,
+    "Aegean": 3546,
+    "Mediterranean": 5855
+   }
+  },
+  "S01": {
+   "member": "merra2",
+   "window": "W2",
+   "mouth_set": "set_a",
+   "days": 9496,
+   "water_years": 26,
+   "first_day": "1997-09-01",
+   "last_day": "2023-08-31",
+   "mouths": 59,
+   "config_int": 2576186460,
+   "analysis": {
+    "member": "merra2",
+    "window": "W2",
+    "resampling_unit": "water",
+    "station": "p1",
+    "level_dep": "S",
+    "level_rp": "TWLd",
+    "p": 0.95,
+    "q_threshold": "fixed",
+    "lag_lo": -3,
+    "lag_hi": 10,
+    "r_H": 3,
+    "q_decluster": "intervals",
+    "joint_count": "NJ",
+    "adjustment": "pit",
+    "screen": "whole_date",
+    "nulls": [
+     "N1",
+     "N3"
+    ],
+    "n3_variant": "per_replicate",
+    "copula_mode": "aic_structural",
+    "rp_pair": "Q_TWLd",
+    "amplification_level": "1yr",
+    "mouth_set": "set_a",
+    "sea_labels": "r2",
+    "marmara_in_contrasts": false
+   },
+   "mouths_by_sea": {
+    "Black Sea": 28,
+    "Marmara": 5,
+    "Aegean": 10,
+    "Mediterranean": 16
+   },
+   "q_events": 4226,
+   "drawn": false,
+   "events_by_sea_Q": {
+    "Black Sea": 2149,
+    "Marmara": 417,
+    "Aegean": 690,
+    "Mediterranean": 970
+   }
+  },
+  "S02": {
+   "member": "era5",
+   "window": "W2",
+   "mouth_set": "set_a",
+   "days": 9496,
+   "water_years": 26,
+   "first_day": "1997-09-01",
+   "last_day": "2023-08-31",
+   "mouths": 59,
+   "config_int": 2879104807,
+   "analysis": {
+    "member": "era5",
+    "window": "W2",
+    "resampling_unit": "water",
+    "station": "p1",
+    "level_dep": "S",
+    "level_rp": "TWLd",
+    "p": 0.95,
+    "q_threshold": "fixed",
+    "lag_lo": -3,
+    "lag_hi": 10,
+    "r_H": 3,
+    "q_decluster": "intervals",
+    "joint_count": "NJ",
+    "adjustment": "pit",
+    "screen": "whole_date",
+    "nulls": [
+     "N1",
+     "N3"
+    ],
+    "n3_variant": "per_replicate",
+    "copula_mode": "aic_structural",
+    "rp_pair": "Q_TWLd",
+    "amplification_level": "1yr",
+    "mouth_set": "set_a",
+    "sea_labels": "r2",
+    "marmara_in_contrasts": false
+   },
+   "mouths_by_sea": {
+    "Black Sea": 28,
+    "Marmara": 5,
+    "Aegean": 10,
+    "Mediterranean": 16
+   },
+   "q_events": 5920,
+   "drawn": true,
+   "events_by_sea_Q": {
+    "Black Sea": 3247,
+    "Marmara": 512,
+    "Aegean": 870,
+    "Mediterranean": 1291
+   }
+  },
+  "S03": {
+   "member": "glofas",
+   "window": "W1",
+   "mouth_set": "glofas_paired",
+   "days": 15706,
+   "water_years": 43,
+   "first_day": "1981-09-01",
+   "last_day": "2024-08-31",
+   "mouths": 34,
+   "config_int": 852607705,
+   "analysis": {
+    "member": "glofas",
+    "window": "W1",
+    "resampling_unit": "water",
+    "station": "p1",
+    "level_dep": "S",
+    "level_rp": "TWLd",
+    "p": 0.95,
+    "q_threshold": "fixed",
+    "lag_lo": -3,
+    "lag_hi": 10,
+    "r_H": 3,
+    "q_decluster": "intervals",
+    "joint_count": "NJ",
+    "adjustment": "pit",
+    "screen": "whole_date",
+    "nulls": [
+     "N1",
+     "N3"
+    ],
+    "n3_variant": "per_replicate",
+    "copula_mode": "aic_structural",
+    "rp_pair": "Q_TWLd",
+    "amplification_level": "1yr",
+    "mouth_set": "glofas_paired",
+    "sea_labels": "r2",
+    "marmara_in_contrasts": false
+   },
+   "mouths_by_sea": {
+    "Black Sea": 13,
+    "Marmara": 4,
+    "Aegean": 5,
+    "Mediterranean": 12
+   },
+   "q_events": 2111,
+   "drawn": true,
+   "events_by_sea_Q": {
+    "Black Sea": 834,
+    "Marmara": 286,
+    "Aegean": 282,
+    "Mediterranean": 709
+   }
+  }
+ },
+ "event_functions": [
+  "p2lib.runner.gate_real_data",
+  "p2lib.runner.load_series(phase='P2')",
+  "p2lib.runner.PRIMARY",
+  "p2lib.runner.config_by_id('S01')",
+  "p2lib.runner.config_by_id('S02')",
+  "p2lib.runner.config_by_id('S03')",
+  "p2lib.events.dependence_thresholds (p = 0.95)",
+  "p2lib.events.decluster('intervals') for Q",
+  "p2lib.events.decluster('runs', r = 3) for S and TWLd"
+ ],
+ "circular_statistics": "Burn (1997), Blöschl et al. (2017): theta_i = 2 pi D_i / m_i; mean date atan2 x 365.25 / (2 pi); R = mean resultant length; computed in this script from the peak days of the event sets",
+ "library_versions": {
+  "events": "events v1.2 (11 September 2026, review fixes and kernel guard)",
+  "runner": "runner v6 (14 September 2026, readiness record v2: plan v4 with the author's inner-null count)"
+ },
+ "row_order": [
+  {
+   "row": 1,
+   "hyriv": 20583903,
+   "lon": 28.627,
+   "lat": 41.352
+  },
+  {
+   "row": 2,
+   "hyriv": 20586950,
+   "lon": 29.215,
+   "lat": 41.223
+  },
+  {
+   "row": 3,
+   "hyriv": 20589050,
+   "lon": 30.648,
+   "lat": 41.127
+  },
+  {
+   "row": 4,
+   "hyriv": 20590047,
+   "lon": 30.96,
+   "lat": 41.073
+  },
+  {
+   "row": 5,
+   "hyriv": 20586462,
+   "lon": 31.415,
+   "lat": 41.265
+  },
+  {
+   "row": 6,
+   "hyriv": 20579031,
+   "lon": 32.052,
+   "lat": 41.581
+  },
+  {
+   "row": 7,
+   "hyriv": 20576403,
+   "lon": 32.235,
+   "lat": 41.69
+  },
+  {
+   "row": 8,
+   "hyriv": 20573043,
+   "lon": 32.935,
+   "lat": 41.881
+  },
+  {
+   "row": 9,
+   "hyriv": 20571974,
+   "lon": 33.085,
+   "lat": 41.94
+  },
+  {
+   "row": 10,
+   "hyriv": 20571271,
+   "lon": 34.598,
+   "lat": 41.948
+  },
+  {
+   "row": 11,
+   "hyriv": 20576415,
+   "lon": 35.394,
+   "lat": 41.685
+  },
+  {
+   "row": 12,
+   "hyriv": 20576932,
+   "lon": 35.965,
+   "lat": 41.731
+  },
+  {
+   "row": 13,
+   "hyriv": 20585442,
+   "lon": 36.356,
+   "lat": 41.281
+  },
+  {
+   "row": 14,
+   "hyriv": 20586478,
+   "lon": 36.535,
+   "lat": 41.269
+  },
+  {
+   "row": 15,
+   "hyriv": 20583911,
+   "lon": 36.656,
+   "lat": 41.381
+  },
+  {
+   "row": 16,
+   "hyriv": 20586758,
+   "lon": 37.027,
+   "lat": 41.21
+  },
+  {
+   "row": 17,
+   "hyriv": 20592628,
+   "lon": 37.527,
+   "lat": 41.023
+  },
+  {
+   "row": 18,
+   "hyriv": 20594078,
+   "lon": 37.935,
+   "lat": 40.985
+  },
+  {
+   "row": 19,
+   "hyriv": 20594828,
+   "lon": 38.177,
+   "lat": 40.944
+  },
+  {
+   "row": 20,
+   "hyriv": 20594831,
+   "lon": 38.444,
+   "lat": 40.915
+  },
+  {
+   "row": 21,
+   "hyriv": 20593973,
+   "lon": 38.694,
+   "lat": 40.948
+  },
+  {
+   "row": 22,
+   "hyriv": 20593767,
+   "lon": 38.719,
+   "lat": 40.952
+  },
+  {
+   "row": 23,
+   "hyriv": 20592049,
+   "lon": 38.852,
+   "lat": 41.01
+  },
+  {
+   "row": 24,
+   "hyriv": 20593868,
+   "lon": 39.752,
+   "lat": 41.002
+  },
+  {
+   "row": 25,
+   "hyriv": 20594643,
+   "lon": 40.056,
+   "lat": 40.94
+  },
+  {
+   "row": 26,
+   "hyriv": 20593770,
+   "lon": 40.265,
+   "lat": 40.948
+  },
+  {
+   "row": 27,
+   "hyriv": 20592538,
+   "lon": 40.327,
+   "lat": 40.99
+  },
+  {
+   "row": 28,
+   "hyriv": 20588071,
+   "lon": 40.965,
+   "lat": 41.19
+  },
+  {
+   "row": 29,
+   "hyriv": 20606276,
+   "lon": 27.315,
+   "lat": 40.381
+  },
+  {
+   "row": 30,
+   "hyriv": 20607896,
+   "lon": 27.627,
+   "lat": 40.327
+  },
+  {
+   "row": 31,
+   "hyriv": 20605822,
+   "lon": 28.51,
+   "lat": 40.394
+  },
+  {
+   "row": 32,
+   "hyriv": 20591254,
+   "lon": 28.573,
+   "lat": 41.019
+  },
+  {
+   "row": 33,
+   "hyriv": 20604859,
+   "lon": 29.156,
+   "lat": 40.427
+  },
+  {
+   "row": 34,
+   "hyriv": 20600865,
+   "lon": 26.835,
+   "lat": 40.606
+  },
+  {
+   "row": 35,
+   "hyriv": 20614993,
+   "lon": 26.215,
+   "lat": 40.006
+  },
+  {
+   "row": 36,
+   "hyriv": 20624815,
+   "lon": 26.948,
+   "lat": 39.544
+  },
+  {
+   "row": 37,
+   "hyriv": 20637223,
+   "lon": 26.969,
+   "lat": 38.931
+  },
+  {
+   "row": 38,
+   "hyriv": 20639291,
+   "lon": 26.985,
+   "lat": 38.848
+  },
+  {
+   "row": 39,
+   "hyriv": 20644244,
+   "lon": 26.806,
+   "lat": 38.598
+  },
+  {
+   "row": 40,
+   "hyriv": 20655321,
+   "lon": 27.015,
+   "lat": 38.056
+  },
+  {
+   "row": 41,
+   "hyriv": 20657259,
+   "lon": 27.265,
+   "lat": 37.96
+  },
+  {
+   "row": 42,
+   "hyriv": 20666197,
+   "lon": 27.194,
+   "lat": 37.544
+  },
+  {
+   "row": 43,
+   "hyriv": 20671799,
+   "lon": 27.61,
+   "lat": 37.265
+  },
+  {
+   "row": 44,
+   "hyriv": 20682231,
+   "lon": 28.727,
+   "lat": 36.706
+  },
+  {
+   "row": 45,
+   "hyriv": 20688801,
+   "lon": 29.265,
+   "lat": 36.294
+  },
+  {
+   "row": 46,
+   "hyriv": 20689577,
+   "lon": 30.015,
+   "lat": 36.235
+  },
+  {
+   "row": 47,
+   "hyriv": 20688495,
+   "lon": 30.244,
+   "lat": 36.315
+  },
+  {
+   "row": 48,
+   "hyriv": 20679574,
+   "lon": 30.627,
+   "lat": 36.852
+  },
+  {
+   "row": 49,
+   "hyriv": 20679511,
+   "lon": 30.923,
+   "lat": 36.856
+  },
+  {
+   "row": 50,
+   "hyriv": 20679972,
+   "lon": 31.177,
+   "lat": 36.831
+  },
+  {
+   "row": 51,
+   "hyriv": 20681399,
+   "lon": 31.452,
+   "lat": 36.752
+  },
+  {
+   "row": 52,
+   "hyriv": 20682068,
+   "lon": 31.552,
+   "lat": 36.715
+  },
+  {
+   "row": 53,
+   "hyriv": 20682949,
+   "lon": 31.648,
+   "lat": 36.665
+  },
+  {
+   "row": 54,
+   "hyriv": 20690687,
+   "lon": 33.465,
+   "lat": 36.16
+  },
+  {
+   "row": 55,
+   "hyriv": 20688755,
+   "lon": 34.048,
+   "lat": 36.298
+  },
+  {
+   "row": 56,
+   "hyriv": 20684826,
+   "lon": 34.248,
+   "lat": 36.556
+  },
+  {
+   "row": 57,
+   "hyriv": 20681412,
+   "lon": 34.894,
+   "lat": 36.752
+  },
+  {
+   "row": 58,
+   "hyriv": 20681925,
+   "lon": 34.91,
+   "lat": 36.723
+  },
+  {
+   "row": 59,
+   "hyriv": 20684612,
+   "lon": 35.56,
+   "lat": 36.569
+  }
+ ],
+ "control_paired_mouths_by_sea": {
+  "Black Sea": 13,
+  "Marmara": 4,
+  "Aegean": 5,
+  "Mediterranean": 12
+ },
+ "y_total_rows": 62.4,
+ "spike_screen": {
+  "dates": [
+   "1997-04-22",
+   "2001-01-27"
+  ],
+  "water_level_missing_cells": {
+   "S": 118,
+   "TWLd": 118
+  },
+  "discharge_missing_cells": 0,
+  "mouths": 59,
+  "rule": "spec 3.1 Step 2: water-level variables only (S and TWLd set missing at every mouth on the two dates); discharge not screened, no missing day (asserted)"
+ },
+ "display_rules": {
+  "open_marker": "panels k and l: open marker where concentration_R < 0.3",
+  "k_range": "panel k: 0.3 month beyond the earliest and the latest mean date",
+  "l_range": "panel l: 0.2 to 0.85"
+ },
+ "library_log": "p2lib log lines routed to <P2_ROOT>/logs/91_p2_ijc_fig03_seasonal_timing.log (not to logs/p2lib_*.log)"
+}

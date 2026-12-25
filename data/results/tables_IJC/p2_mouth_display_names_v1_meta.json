@@ -1,0 +1,27 @@
+{
+ "file": "<P2_ROOT>/tables/IJC/p2_mouth_display_names_v1.csv",
+ "created": "2026-09-26 14:08:36",
+ "sha256": "69df9cc7843528eb10dc1accf49ff1323cace9a669faa03da62423ad6504c532",
+ "n_rows": 3,
+ "purpose": "Shared display names of the outlets without a HydroRIVERS basin name (river_basin_name empty in tables/p2_outlets_master_v4.csv). Figure and table scripts read the label from this table (code/p2_mouth_names.py); code/104 (Figure 9) and code/107 (Table 4) keep literal copies (NAME_UNNAMED, NAME_SOURCE) for the text check of code/107 and check them against this table at every run.",
+ "columns": {
+  "hyriv": "HydroRIVERS identifier of the mouth reach (an identifier, not a number; printed 'HYRIV <id>')",
+  "label": "display name without the identifier; scripts that print a headline label add ' (HYRIV <id>)'",
+  "mouth_set": "A or B (set A is a subset of set B in the master table; B means set B only)",
+  "date": "date of the naming decision (ISO)",
+  "source": "where the name comes from"
+ },
+ "decisions": {
+  "author_2026_09_26": "HYRIV 20583903 is labelled 'Durusu outlet' (with the identifier where the house rule adds it, 'Durusu outlet (HYRIV 20583903)'), replacing 'Karaburun outlet' and 'unnamed'; the three headline rivers of the P3 rule are kept (Durusu outlet, Küçük Menderes, Aksu (Antalya))"
+ },
+ "readers": [
+  "code/104_p2_ijc_fig09_jrp_curves.py v4 (check of its literals)",
+  "code/107_p2_ijc_table04_jrp_headline.py v6 (check of its literals)",
+  "code/91_p2_ijc_fig03_seasonal_timing.py v4",
+  "code/96_p2_ijc_table02_mouths_by_sea.py v4",
+  "code/99_p2_ijc_fig06_lags.py v3",
+  "code/103_p2_ijc_fig08_marginals_copulas.py v3",
+  "code/105_p2_ijc_fig10_amplification_map.py v2"
+ ],
+ "written_by": "session of 26 September 2026 (Durusu outlet round), scratch writer write_names_table.py"
+}

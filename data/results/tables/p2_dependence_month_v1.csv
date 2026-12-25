@@ -1,0 +1,301 @@
+config_id,member,window,mouth_set,resampling_unit,station,level_var,scope,month,NJ_obs,NJ_N1_lo,NJ_N1_hi,NJ_N1_median
+S00,merra2,W1,set_a,water,p1,S,Black Sea,1,221,157,207.1,181
+S00,merra2,W1,set_a,water,p1,S,Black Sea,2,225,191,256.1,222
+S00,merra2,W1,set_a,water,p1,S,Black Sea,3,329,266.7,329.3,298
+S00,merra2,W1,set_a,water,p1,S,Black Sea,4,164,102,161.1,132
+S00,merra2,W1,set_a,water,p1,S,Black Sea,5,84,34,74.1,52
+S00,merra2,W1,set_a,water,p1,S,Black Sea,6,15,2,18.1,9
+S00,merra2,W1,set_a,water,p1,S,Black Sea,7,21,0,17,3
+S00,merra2,W1,set_a,water,p1,S,Black Sea,8,5,0,6,1
+S00,merra2,W1,set_a,water,p1,S,Black Sea,9,36,6,24,15
+S00,merra2,W1,set_a,water,p1,S,Black Sea,10,104,57.9,114,86
+S00,merra2,W1,set_a,water,p1,S,Black Sea,11,171,82.7,134,105
+S00,merra2,W1,set_a,water,p1,S,Black Sea,12,152,90.9,137.2,112
+S00,merra2,W1,set_a,water,p1,S,Aegean,1,126,46,92,67
+S00,merra2,W1,set_a,water,p1,S,Aegean,2,157,62,110.2,86
+S00,merra2,W1,set_a,water,p1,S,Aegean,3,124,59.9,99,80
+S00,merra2,W1,set_a,water,p1,S,Aegean,4,71,42.9,76.1,60
+S00,merra2,W1,set_a,water,p1,S,Aegean,5,8,1,15,7
+S00,merra2,W1,set_a,water,p1,S,Aegean,6,0,0,1,0
+S00,merra2,W1,set_a,water,p1,S,Aegean,7,0,0,1,0
+S00,merra2,W1,set_a,water,p1,S,Aegean,8,0,0,0,0
+S00,merra2,W1,set_a,water,p1,S,Aegean,9,1,0,2,0
+S00,merra2,W1,set_a,water,p1,S,Aegean,10,17,1,12.1,5
+S00,merra2,W1,set_a,water,p1,S,Aegean,11,60,28,57.1,42
+S00,merra2,W1,set_a,water,p1,S,Aegean,12,133,49,85.2,67
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,1,218,107.9,179.1,143
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,2,188,89,144.1,116
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,3,179,93.9,156.1,121
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,4,80,31.9,70,50
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,5,19,5,26.1,15
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,6,3,0,3,0
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,7,0,0,2,0
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,8,0,0,0,0
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,9,0,0,0,0
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,10,4,0,15,1
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,11,64,13,53.1,33
+S00,merra2,W1,set_a,water,p1,S,Mediterranean,12,175,76,136,108
+S00,merra2,W1,set_a,water,p1,S,Marmara,1,33,24,45.1,34
+S00,merra2,W1,set_a,water,p1,S,Marmara,2,43,22,47,33
+S00,merra2,W1,set_a,water,p1,S,Marmara,3,23,16,36,26
+S00,merra2,W1,set_a,water,p1,S,Marmara,4,8,3,16.1,9
+S00,merra2,W1,set_a,water,p1,S,Marmara,5,2,0,4,0
+S00,merra2,W1,set_a,water,p1,S,Marmara,6,0,0,1,0
+S00,merra2,W1,set_a,water,p1,S,Marmara,7,0,0,1,0
+S00,merra2,W1,set_a,water,p1,S,Marmara,8,0,0,1,0
+S00,merra2,W1,set_a,water,p1,S,Marmara,9,5,0,4.1,1
+S00,merra2,W1,set_a,water,p1,S,Marmara,10,17,3,19.1,11
+S00,merra2,W1,set_a,water,p1,S,Marmara,11,19,6.9,22,14
+S00,merra2,W1,set_a,water,p1,S,Marmara,12,24,13.9,32,23
+S00,merra2,W1,set_a,water,p1,S,national,1,598,367.6,488.3,428
+S00,merra2,W1,set_a,water,p1,S,national,2,613,400.8,513.1,453
+S00,merra2,W1,set_a,water,p1,S,national,3,655,467.8,585.1,526
+S00,merra2,W1,set_a,water,p1,S,national,4,323,212.9,298,248
+S00,merra2,W1,set_a,water,p1,S,national,5,113,52.9,106.1,76
+S00,merra2,W1,set_a,water,p1,S,national,6,18,3,20,10
+S00,merra2,W1,set_a,water,p1,S,national,7,21,0,18,4
+S00,merra2,W1,set_a,water,p1,S,national,8,5,0,7,1
+S00,merra2,W1,set_a,water,p1,S,national,9,42,7.9,27,17
+S00,merra2,W1,set_a,water,p1,S,national,10,142,71.8,137,107
+S00,merra2,W1,set_a,water,p1,S,national,11,314,156,231,195
+S00,merra2,W1,set_a,water,p1,S,national,12,484,264.9,358.1,312
+S01,merra2,W2,set_a,water,p1,S,Black Sea,1,136,84.7,130,109
+S01,merra2,W2,set_a,water,p1,S,Black Sea,2,156,121.9,174.1,148
+S01,merra2,W2,set_a,water,p1,S,Black Sea,3,218,178.7,239.1,211
+S01,merra2,W2,set_a,water,p1,S,Black Sea,4,129,73,126,97
+S01,merra2,W2,set_a,water,p1,S,Black Sea,5,66,19,54.1,38
+S01,merra2,W2,set_a,water,p1,S,Black Sea,6,11,1,18,8
+S01,merra2,W2,set_a,water,p1,S,Black Sea,7,15,0,17,1
+S01,merra2,W2,set_a,water,p1,S,Black Sea,8,3,0,5,1
+S01,merra2,W2,set_a,water,p1,S,Black Sea,9,32,4.9,23.1,13
+S01,merra2,W2,set_a,water,p1,S,Black Sea,10,61,40.9,87,64
+S01,merra2,W2,set_a,water,p1,S,Black Sea,11,102,37,88.1,59
+S01,merra2,W2,set_a,water,p1,S,Black Sea,12,97,49.9,96.1,71
+S01,merra2,W2,set_a,water,p1,S,Aegean,1,87,36,73.1,54
+S01,merra2,W2,set_a,water,p1,S,Aegean,2,94,33,69.1,52
+S01,merra2,W2,set_a,water,p1,S,Aegean,3,79,36.9,66.1,50
+S01,merra2,W2,set_a,water,p1,S,Aegean,4,43,19.9,43,30
+S01,merra2,W2,set_a,water,p1,S,Aegean,5,9,0,10.1,4
+S01,merra2,W2,set_a,water,p1,S,Aegean,6,0,0,2,0
+S01,merra2,W2,set_a,water,p1,S,Aegean,7,0,0,1,0
+S01,merra2,W2,set_a,water,p1,S,Aegean,8,0,0,0,0
+S01,merra2,W2,set_a,water,p1,S,Aegean,9,1,0,2,0
+S01,merra2,W2,set_a,water,p1,S,Aegean,10,17,1,12,6
+S01,merra2,W2,set_a,water,p1,S,Aegean,11,30,12,35.1,22
+S01,merra2,W2,set_a,water,p1,S,Aegean,12,90,31,59.1,44
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,1,134,76.8,126,102
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,2,127,51.9,100.1,73
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,3,103,57.9,102,78
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,4,48,12,40,25
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,5,8,0,15,6
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,6,1,0,1,0
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,7,0,0,0,0
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,8,0,0,0,0
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,9,0,0,0,0
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,10,0,0,13.2,1
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,11,38,4,32,13
+S01,merra2,W2,set_a,water,p1,S,Mediterranean,12,110,41.9,88.2,65
+S01,merra2,W2,set_a,water,p1,S,Marmara,1,18,11,32,23
+S01,merra2,W2,set_a,water,p1,S,Marmara,2,26,11,28,19
+S01,merra2,W2,set_a,water,p1,S,Marmara,3,10,6,21.1,12
+S01,merra2,W2,set_a,water,p1,S,Marmara,4,7,1,10,5
+S01,merra2,W2,set_a,water,p1,S,Marmara,5,1,0,1,0
+S01,merra2,W2,set_a,water,p1,S,Marmara,6,0,0,1,0
+S01,merra2,W2,set_a,water,p1,S,Marmara,7,0,0,0,0
+S01,merra2,W2,set_a,water,p1,S,Marmara,8,0,0,1,0
+S01,merra2,W2,set_a,water,p1,S,Marmara,9,3,0,3,1
+S01,merra2,W2,set_a,water,p1,S,Marmara,10,13,3,16,9
+S01,merra2,W2,set_a,water,p1,S,Marmara,11,9,2,14.1,7
+S01,merra2,W2,set_a,water,p1,S,Marmara,12,21,8,22,15
+S01,merra2,W2,set_a,water,p1,S,national,1,375,241.7,329.1,288
+S01,merra2,W2,set_a,water,p1,S,national,2,403,244.8,333.2,293
+S01,merra2,W2,set_a,water,p1,S,national,3,410,306.8,394.1,353
+S01,merra2,W2,set_a,water,p1,S,national,4,227,124,194.2,161
+S01,merra2,W2,set_a,water,p1,S,national,5,84,27.8,69,51
+S01,merra2,W2,set_a,water,p1,S,national,6,12,1,18.1,8
+S01,merra2,W2,set_a,water,p1,S,national,7,15,0,17,1
+S01,merra2,W2,set_a,water,p1,S,national,8,3,0,6,1
+S01,merra2,W2,set_a,water,p1,S,national,9,36,7,25.1,15
+S01,merra2,W2,set_a,water,p1,S,national,10,91,58.9,111.1,85
+S01,merra2,W2,set_a,water,p1,S,national,11,179,74,140.1,104
+S01,merra2,W2,set_a,water,p1,S,national,12,318,152.9,234.1,195
+S02,era5,W2,set_a,water,p1,S,Black Sea,1,54,38,66,52
+S02,era5,W2,set_a,water,p1,S,Black Sea,2,81,56.9,90,75
+S02,era5,W2,set_a,water,p1,S,Black Sea,3,150,143,198.3,167
+S02,era5,W2,set_a,water,p1,S,Black Sea,4,171,129.9,183,157
+S02,era5,W2,set_a,water,p1,S,Black Sea,5,86,48.9,98.1,73
+S02,era5,W2,set_a,water,p1,S,Black Sea,6,41,11.9,42,27
+S02,era5,W2,set_a,water,p1,S,Black Sea,7,25,3,24.1,11
+S02,era5,W2,set_a,water,p1,S,Black Sea,8,16,2,23.1,11
+S02,era5,W2,set_a,water,p1,S,Black Sea,9,89,42,82.1,64
+S02,era5,W2,set_a,water,p1,S,Black Sea,10,185,102,166,134
+S02,era5,W2,set_a,water,p1,S,Black Sea,11,121,40,83.1,62
+S02,era5,W2,set_a,water,p1,S,Black Sea,12,93,36,72.1,52
+S02,era5,W2,set_a,water,p1,S,Aegean,1,109,46,82,64
+S02,era5,W2,set_a,water,p1,S,Aegean,2,105,37.9,74,57
+S02,era5,W2,set_a,water,p1,S,Aegean,3,99,38,68.1,53
+S02,era5,W2,set_a,water,p1,S,Aegean,4,48,18.8,40,29
+S02,era5,W2,set_a,water,p1,S,Aegean,5,8,1,11,4
+S02,era5,W2,set_a,water,p1,S,Aegean,6,0,0,3,0
+S02,era5,W2,set_a,water,p1,S,Aegean,7,0,0,0,0
+S02,era5,W2,set_a,water,p1,S,Aegean,8,0,0,0,0
+S02,era5,W2,set_a,water,p1,S,Aegean,9,0,0,3,0
+S02,era5,W2,set_a,water,p1,S,Aegean,10,42,4,24,14
+S02,era5,W2,set_a,water,p1,S,Aegean,11,81,21.8,56.1,37
+S02,era5,W2,set_a,water,p1,S,Aegean,12,102,38.9,76,56
+S02,era5,W2,set_a,water,p1,S,Mediterranean,1,165,73.9,126,99
+S02,era5,W2,set_a,water,p1,S,Mediterranean,2,124,48.9,90,69
+S02,era5,W2,set_a,water,p1,S,Mediterranean,3,145,89,139.2,114
+S02,era5,W2,set_a,water,p1,S,Mediterranean,4,72,29.9,64.1,46
+S02,era5,W2,set_a,water,p1,S,Mediterranean,5,31,6,35,19
+S02,era5,W2,set_a,water,p1,S,Mediterranean,6,4,0,6,2
+S02,era5,W2,set_a,water,p1,S,Mediterranean,7,1,0,3,1
+S02,era5,W2,set_a,water,p1,S,Mediterranean,8,0,0,0,0
+S02,era5,W2,set_a,water,p1,S,Mediterranean,9,0,0,1,0
+S02,era5,W2,set_a,water,p1,S,Mediterranean,10,8,0,16,4
+S02,era5,W2,set_a,water,p1,S,Mediterranean,11,55,8,41.1,23
+S02,era5,W2,set_a,water,p1,S,Mediterranean,12,138,53.9,105,77
+S02,era5,W2,set_a,water,p1,S,Marmara,1,30,16,36,28
+S02,era5,W2,set_a,water,p1,S,Marmara,2,32,14,32.1,22
+S02,era5,W2,set_a,water,p1,S,Marmara,3,21,9.9,25,16
+S02,era5,W2,set_a,water,p1,S,Marmara,4,7,1,10,5
+S02,era5,W2,set_a,water,p1,S,Marmara,5,1,0,1,0
+S02,era5,W2,set_a,water,p1,S,Marmara,6,0,0,1,0
+S02,era5,W2,set_a,water,p1,S,Marmara,7,0,0,1,0
+S02,era5,W2,set_a,water,p1,S,Marmara,8,0,0,1,0
+S02,era5,W2,set_a,water,p1,S,Marmara,9,9,0,8,3
+S02,era5,W2,set_a,water,p1,S,Marmara,10,18,6,22.1,14
+S02,era5,W2,set_a,water,p1,S,Marmara,11,5,5,17.1,10
+S02,era5,W2,set_a,water,p1,S,Marmara,12,26,9,24,17
+S02,era5,W2,set_a,water,p1,S,national,1,358,196.8,287.1,243
+S02,era5,W2,set_a,water,p1,S,national,2,342,183.6,258.1,223
+S02,era5,W2,set_a,water,p1,S,national,3,415,311.8,399.2,353
+S02,era5,W2,set_a,water,p1,S,national,4,298,199.8,274,237
+S02,era5,W2,set_a,water,p1,S,national,5,126,71,125.3,95
+S02,era5,W2,set_a,water,p1,S,national,6,45,15,47,30
+S02,era5,W2,set_a,water,p1,S,national,7,26,4,25,12
+S02,era5,W2,set_a,water,p1,S,national,8,16,2,23.1,11
+S02,era5,W2,set_a,water,p1,S,national,9,98,45.9,88,68
+S02,era5,W2,set_a,water,p1,S,national,10,253,131.8,205.2,166
+S02,era5,W2,set_a,water,p1,S,national,11,262,94.8,175.1,134
+S02,era5,W2,set_a,water,p1,S,national,12,359,161.6,247,202
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,1,20,12,24.1,18
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,2,50,30,50,40
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,3,78,55,80,68
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,4,71,53,79.2,65
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,5,32,22,41.2,32
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,6,12,3,13,7
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,7,3,0,4.1,1
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,8,1,0,1,0
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,9,0,0,5.1,2
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,10,19,5,18,10
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,11,13,3,13,8
+S03,glofas,W1,glofas_paired,water,p1,S,Black Sea,12,15,5,16,10
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,1,49,13,34.1,23
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,2,58,18.9,41,30
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,3,58,20,40.1,31
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,4,16,6,16,11
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,5,0,0,1,0
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,6,0,0,1,0
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,7,0,0,0,0
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,8,0,0,0,0
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,9,0,0,0,0
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,10,3,0,2,0
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,11,8,1.9,9,5
+S03,glofas,W1,glofas_paired,water,p1,S,Aegean,12,31,8.9,22,15
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,1,117,44,81,63
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,2,98,37.8,71,53
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,3,77,39,72.1,56
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,4,48,26,50,39
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,5,21,7,24,15
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,6,0,0,2,0
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,7,0,0,0,0
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,8,0,0,0,0
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,9,0,0,0,0
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,10,2,0,2,0
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,11,15,2,15,7
+S03,glofas,W1,glofas_paired,water,p1,S,Mediterranean,12,66,19,48,35
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,1,11,8.9,24,16
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,2,30,11,27,18
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,3,17,9,26,17
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,4,6,0,6,3
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,5,1,0,0,0
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,6,0,0,0,0
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,7,0,0,0,0
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,8,0,0,0.1,0
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,9,3,0,2,0
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,10,7,0,7,2
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,11,2,1,5.1,3
+S03,glofas,W1,glofas_paired,water,p1,S,Marmara,12,16,5,15,10
+S03,glofas,W1,glofas_paired,water,p1,S,national,1,197,88.9,145.1,122
+S03,glofas,W1,glofas_paired,water,p1,S,national,2,236,111.9,171,142
+S03,glofas,W1,glofas_paired,water,p1,S,national,3,230,138,198,173
+S03,glofas,W1,glofas_paired,water,p1,S,national,4,141,99.9,136.1,117
+S03,glofas,W1,glofas_paired,water,p1,S,national,5,54,34,61,47
+S03,glofas,W1,glofas_paired,water,p1,S,national,6,12,3,14,8
+S03,glofas,W1,glofas_paired,water,p1,S,national,7,3,0,4.1,1
+S03,glofas,W1,glofas_paired,water,p1,S,national,8,1,0,1,0
+S03,glofas,W1,glofas_paired,water,p1,S,national,9,3,0,6,3
+S03,glofas,W1,glofas_paired,water,p1,S,national,10,31,6.9,23,14
+S03,glofas,W1,glofas_paired,water,p1,S,national,11,38,14,33.1,23
+S03,glofas,W1,glofas_paired,water,p1,S,national,12,128,47,89.1,69
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,1,12,6,18,12
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,2,34,17,36,28
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,3,51,33,56,45
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,4,38,25,45,34
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,5,22,10,27,18
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,6,8,0,9,4
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,7,3,0,4,0
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,8,1,0,1,0
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,9,0,0,4,2
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,10,10,2,12,7
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,11,5,0,5,2
+S04,glofas,W2,glofas_paired,water,p1,S,Black Sea,12,10,1,7,3
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,1,34,8.9,26,17
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,2,41,12,29,20
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,3,37,11,26.1,18
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,4,12,2.9,10,6
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,5,0,0,0.1,0
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,6,0,0,1,0
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,7,0,0,0,0
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,8,0,0,0,0
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,9,0,0,0,0
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,10,2,0,1.1,0
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,11,4,0,4,2
+S04,glofas,W2,glofas_paired,water,p1,S,Aegean,12,15,2,12,7
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,1,67,29,57,41
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,2,62,19,46.1,32
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,3,33,20,44.1,32
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,4,26,9,26,17
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,5,10,2,13,6
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,6,0,0,1,0
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,7,0,0,0,0
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,8,0,0,0,0
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,9,0,0,0,0
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,10,2,0,3.1,0
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,11,3,0,5.1,1
+S04,glofas,W2,glofas_paired,water,p1,S,Mediterranean,12,34,7.9,26,17
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,1,8,5,18,12
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,2,20,7,20,13
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,3,6,3,13,8
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,4,5,0,5,1
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,5,1,0,0,0
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,6,0,0,1,0
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,7,0,0,0,0
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,8,0,0,0,0
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,9,1,0,1,0
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,10,5,0,6,2
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,11,0,0,2,1
+S04,glofas,W2,glofas_paired,water,p1,S,Marmara,12,9,2,9,5
+S04,glofas,W2,glofas_paired,water,p1,S,national,1,121,62,104,83
+S04,glofas,W2,glofas_paired,water,p1,S,national,2,157,70.8,115.1,95
+S04,glofas,W2,glofas_paired,water,p1,S,national,3,127,82.9,123.1,104
+S04,glofas,W2,glofas_paired,water,p1,S,national,4,81,46,74.1,59
+S04,glofas,W2,glofas_paired,water,p1,S,national,5,33,15,36.1,25
+S04,glofas,W2,glofas_paired,water,p1,S,national,6,8,1,9,4
+S04,glofas,W2,glofas_paired,water,p1,S,national,7,3,0,4,0
+S04,glofas,W2,glofas_paired,water,p1,S,national,8,1,0,1,0
+S04,glofas,W2,glofas_paired,water,p1,S,national,9,1,0,5,2
+S04,glofas,W2,glofas_paired,water,p1,S,national,10,19,4,19,11
+S04,glofas,W2,glofas_paired,water,p1,S,national,11,12,2,13.1,7
+S04,glofas,W2,glofas_paired,water,p1,S,national,12,68,19.9,45,32

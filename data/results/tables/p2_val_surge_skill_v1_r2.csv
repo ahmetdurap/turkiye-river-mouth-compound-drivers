@@ -1,0 +1,10 @@
+config_id,member,window,mouth_set,resampling_unit,station,level_var,gauge,station,km,n_days,r_daily,peak_timing_median_d,p95_hit_rate,mouth_hyriv,n_gauge_peaks,note
+S00,merra2,W1,set_a,water,39564,S,antalya-ant-tur-cmems,39564,0.97,491,0.714460867978,0,0.6,20679574,10,
+S00,merra2,W1,set_a,water,39564,S,antalya-ant-tur-eseas,39564,0.56,,,,,20679574,,no daily residual series on file for this gauge
+S00,merra2,W1,set_a,water,6732,S,ioc_amas-ioc-tur-cmems,6732,12.97,994,0.128457925138,-2,0.190476190476,20576403,21,
+S00,merra2,W1,set_a,water,6451,S,ioc_erdek-ioc-tur-cmems,6451,15.06,646,0.0498396497824,0,0.166666666667,20607896,12,
+S00,merra2,W1,set_a,water,6709,S,ioc_ista-ioc-tur-cmems,6709,12.11,992,0.632967952331,0,0.478260869565,20586950,23,
+S00,merra2,W1,set_a,water,6766,S,ioc_sams-ioc-tur-cmems,6766,1.27,651,0.360536347171,0,0.315789473684,20585442,19,
+S00,merra2,W1,set_a,water,28717,S,ioc_trab-ioc-tur-cmems,28717,0.77,1260,0.393964213932,-1,0.368421052632,20593868,19,
+S00,merra2,W1,set_a,water,2245,S,mentes-men-tur-cmems,2245,19.11,527,0.607398887442,0,0.666666666667,20644244,12,
+S00,merra2,W1,set_a,water,2062,S,tasucu-tas-tur-cmems,2062,18.11,525,0.657142550523,0,0.727272727273,20688755,11,

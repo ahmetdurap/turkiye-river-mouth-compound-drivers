@@ -1,0 +1,548 @@
+{
+ "created": "2026-09-25 01:38:48",
+ "script": "code/90_p2_ijc_fig02_water_level_components.py",
+ "figure": "fig02_water_level_components_ijc",
+ "version": 10,
+ "journal": "journal (journal layout)",
+ "scope": "figure values only: level term per water year, annual mean of the daily maximum surge, annual maximum plain tide, their OLS trend lines (slopes, fitted values at the first and last water year, change since water year 1980) and sea medians, the OLS trend of the sea median series in mm per decade with its Student t interval, standard error, p value, Kendall tau and its p value and residual statistics (figure v4 and v5, not drawn since v6), the Theil-Sen slope of the sea median series in mm per decade (drawn, figure v6 to v8), the Theil-Sen slope of every station series and the 10th and 90th percentiles, range and median of the station slopes of each sea (figure v8; the percentiles drawn), the slopes over W1 (not drawn), tide p99 per set B mouth; descriptive statistics of single input series; no threshold exceedance, dependence statistic, null, copula or return period",
+ "gate": "descriptive statistics of the inputs and P4 validation tables only; no P2 or P3 result (gate G2)",
+ "definitions": {
+  "water_year": "1 September y to 31 August y + 1, labelled by the start year y; water years 1980 to 2023 (44; 1 September 1980 to 31 August 2024), equal to level_years of series v2; W1 of spec 2.5 is water years 1981 to 2023 (43; 15,706 days)",
+  "level_term": "L_p1_plain_m of series v2 (the level term L_y of spec 3.2): median over the screened days of the water year of twl_dmax minus surge_dmax minus (tide_dmax_utide_plain minus coef_mean) at the P1 station (m); zero is the zero of the GTSM water levels (no datum shift applied); drawn in (a) in mm (value x 1,000) with the label Mean-level component (figure v3: Mean-level term)",
+  "surge_annual_mean": "mean over the screened days of the water year of S_p1 (surge_dmax, the daily maximum surge at the P1 station, whole-date spike exclusion) (m): the annual mean of the daily maximum surge, sub-panel title Mean daily max surge",
+  "tide_annual_max": "maximum over the days of the water year of tide_dmax_utide_plain minus coef_mean at the P1 station (m); the tide prediction has no screened days; sub-panel title Annual max tide",
+  "surge_station_slope, tide_station_slope, level_term_slope": "ordinary least squares slope of the 44 annual values (water years 1980 to 2023) of the station against the water year, in mm per year (numpy polyfit degree 1); the tilt of the thin lines of (b) in figure v3, not drawn in figure v4",
+  "surge_trend_fit, tide_trend_fit, level_term_trend_fit": "value of that OLS line at water year 1980 and at water year 2023 (m); the drawn lines of figure v1 and v2 and of batch 1 v4; not drawn in figure v4",
+  "surge_annual_mean_sea_median, tide_annual_max_sea_median, level_term_sea_median": "median over the distinct P1 stations of the set B mouths of that sea per water year (n recorded); the series behind the trends of (b)",
+  "surge_sea_median_slope, tide_sea_median_slope, level_term_sea_median_slope, *_trend_fit_sea_median": "OLS slope (mm per year) and fitted values at water years 1980 and 2023 (m) of the sea median annual series: the bold lines of (b) in figure v3; in figure v4 and v5 the slope is drawn x 10 as *_sea_median_trend_decade (panel b_input then), the fitted values are not drawn; not drawn in figure v6 (panel not_drawn)",
+  "level_term_trend_change, surge_trend_change, tide_trend_change": "change of the station OLS line since water year 1980 in mm: 0 at 1980, (fitted 2023 minus fitted 1980) x 1,000 = slope x 43 at 2023; the end points of the thin lines of (b) in figure v3, not drawn in figure v4 to v6",
+  "*_trend_change_sea_median": "the same for the OLS line of the sea median annual series: the end points of the bold lines of (b) in figure v3, not drawn in figure v4 to v6",
+  "*_sea_median_trend_decade": "figure v4 and v5, drawn in (b) as the marker; not drawn in figure v6 (panel not_drawn): OLS slope of the sea median annual series over water years 1980 to 2023 (44 values; scipy.stats.linregress on the series in mm) x 10, in mm per decade; equal to the *_sea_median_slope row x 10 (asserted to 1e-9 mm per year)",
+  "*_sea_median_trend_ci95_low, *_sea_median_trend_ci95_high": "figure v4 and v5, drawn in (b) as the whisker; not drawn in figure v6: OLS slope plus and minus t(0.975, 42) x standard error, in mm per decade; the interval assumes independent residuals, which the lag-1 autocorrelation of the residuals (0.95 to 0.98 for the mean-level component) does not support",
+  "*_sea_median_trend_p": "figure v4 and v5, drawn in (b) as the marker fill; not drawn in figure v6: two-sided p value of the OLS slope (Student t, 42 degrees of freedom, independent residuals assumed); p values below 0.0000005 are written 0.000000 (6 decimals; the log of the script gives them in full)",
+  "*_sea_median_trend_se": "standard error of the OLS slope in mm per decade (panel b_input in figure v4 and v5, not_drawn in figure v6)",
+  "*_sea_median_sen_decade": "figure v6 to v8, drawn in (b) as the marker: Theil-Sen slope (median of the 946 pairwise slopes; scipy.stats.theilslopes, asserted equal to the script's own median to 1e-12) of the sea median annual series in mm over water years 1980 to 2023 (44 values), x 10, in mm per decade; n is the number of stations behind the sea median; in figure v8 no interval, test or p value goes with it",
+  "*_sea_median_kendall_tau, *_sea_median_kendall_p": "Kendall tau (tau-b, scipy.stats.kendalltau) of the sea median annual series against the water year and its two-sided p value (Mann-Kendall trend test without a correction for serial correlation); recorded, not drawn; values below 0.0000005 are written 0.000000",
+  "*_sea_median_resid_lag1, *_sea_median_resid_sd": "lag-1 autocorrelation of the OLS residuals and their standard deviation in mm (ddof 2); recorded, not drawn; for the mean-level component the residuals of the straight line carry the curvature of the accelerating rise (spec 3.2)",
+  "surge_station_slope_median, tide_station_slope_median, level_term_slope_median": "median over the stations of the sea of the station slopes over water years 1980 to 2023 (mm per year); recorded, not drawn",
+  "*_sea_median_slope_w1, *_station_slope_median_w1": "the same slopes over W1 (water years 1981 to 2023, 43 annual values): OLS slope of the sea median series and median of the station slopes (mm per year); recorded for the author, not drawn",
+  "tide_p99": "tide_p99_m of tables/p2_tide_p99_v1.csv (script 72; 99th percentile over 1 January 1980 to 31 December 2024, 16,437 days, of tide_dmax_utide_plain minus coef_mean) at the mouth's P1 station; empty where the station is outside the tide cache (İzmit 20597551, station 27606); held in m here and drawn in (c) in cm (value x 100, the unit of Table 2, table02_mouths_by_sea_v4) in six classes of 5 cm from 0 to 30 cm (a value v is in the class with lower edge e when e <= v < e + 5 cm, so a mouth at 15 cm (0.15 m) or more is in a class above the H4a threshold); figure v4 and v5 drew the same classes in m",
+  "panel": "a, b, c: drawn in that panel; b_input: annual series behind the markers of b and the station Theil-Sen slopes behind the whiskers of b (not drawn as such); not_drawn: recorded, not drawn",
+  "unit none": "dimensionless (p values, Kendall tau, autocorrelation, bootstrap levels, Monte Carlo coverage and width ratios)",
+  "water_year = -1": "row without a water year (slopes, tide p99)",
+  "hyriv": "HydroRIVERS id of the mouth (panel c) or the ids of the set B mouths that share the P1 station, comma separated",
+  "*_station_sen_decade": "figure v8 (panel b_input, behind the whisker of (b)): Theil-Sen slope (median of the 946 pairwise slopes) of the annual series in mm of one station (p1_station; hyriv the set B mouths that share it) over water years 1980 to 2023, x 10, in mm per decade; station series: level_term (mean-level component), surge_annual_mean (mean daily max surge), tide_annual_max (annual max tide); n is the number of annual values (44)",
+  "*_station_sen_p10, *_station_sen_p90": "figure v8, drawn in (b) as the whisker (panel b) when the sea has at least 5 stations: the 10th and 90th percentiles (numpy quantile, linear interpolation) of the *_station_sen_decade rows of the stations of that sea and component, in mm per decade; n is the number of stations; a description of the spread of the station slopes, not an interval of the sea median slope",
+  "*_station_sen_min, *_station_sen_max": "figure v8: the smallest and largest station slope of that sea and component (mm per decade); drawn as the whisker (panel b) only when the sea has fewer than 5 stations (none in this run), otherwise not drawn",
+  "*_station_sen_median": "figure v8, not drawn: median of the station slopes of that sea and component (mm per decade); differs from *_sea_median_sen_decade, the slope of the series of the station medians of each water year",
+  "bootstrap rows of figure v6 and v7": "not computed in this run (the bootstrap flag of code/90_p2_ijc_fig02_water_level_components.py, off by default): the moving-block and AR(1) bootstrap intervals, their Monte Carlo checks and the Sen (1968) interval under independence are in the values tables of figure v6 and v7 (tables/IJC/figvalues/p2_fig02_water_level_components_ijc_values_v6.csv and _v7.csv)"
+ },
+ "inputs": {
+  "master_v4": {
+   "path": "<P2_ROOT>/tables/p2_outlets_master_v4.csv",
+   "bytes": 47993,
+   "mtime": "2026-09-11 16:37:48",
+   "sha256": "afc8d05dc8444df58c07b03f3f49d8b36141b5fcda851da9c5cdf2cb073f5539"
+  },
+  "series_v2": {
+   "path": "<P2_ROOT>/cache/p2_mouth_series_v2.npz",
+   "bytes": 36133002,
+   "mtime": "2026-09-11 16:01:21",
+   "sha256": "0f29f341243b122d3928e7fb0305dfa8c700d9be9415140f7d1d1631ceb4de81"
+  },
+  "tide_r2": {
+   "path": "<P2_ROOT>/cache/gtsm_tide_dmax_1980_2024_r2.npz",
+   "bytes": 44154477,
+   "mtime": "2026-09-11 00:02:23",
+   "sha256": "9e33ebc2659897a4f0e97d67adbb60c639bdbf76fcecbbaa3bb4fc7ea6f0acae"
+  },
+  "tide_p99_v1": {
+   "path": "<P2_ROOT>/tables/p2_tide_p99_v1.csv",
+   "bytes": 8252,
+   "mtime": "2026-09-11 11:21:22",
+   "sha256": "233cc492731fb7ef92bc9f85c3fee3f6bf837c215a592dbcac669ac7dd24a3e7"
+  }
+ },
+ "n_rows": 9767,
+ "columns": [
+  "panel",
+  "quantity",
+  "sea_r2",
+  "p1_station",
+  "hyriv",
+  "water_year",
+  "value",
+  "unit",
+  "n",
+  "lon",
+  "lat"
+ ],
+ "csv_bytes": 655438,
+ "csv_sha256": "a7cd7e5e5b351786fab6ed00203d6313696ecde622238ab7c273fc8316977e17",
+ "counts": {
+  "set_b_mouths": 63,
+  "set_b_by_sea": {
+   "Black Sea": 28,
+   "Marmara": 6,
+   "Aegean": 11,
+   "Mediterranean": 18
+  },
+  "distinct_p1_stations": 60,
+  "stations_with_level_term": 59,
+  "stations_with_surge": 60,
+  "stations_with_tide": 59,
+  "stations_by_sea": {
+   "Black Sea": 26,
+   "Marmara": 6,
+   "Aegean": 11,
+   "Mediterranean": 17
+  },
+  "stations_without_tide": [
+   27606
+  ],
+  "mouths_without_tide_p99": [
+   20597551
+  ],
+  "water_years": [
+   1980,
+   2023
+  ],
+  "n_years": 44
+ },
+ "row_counts": {
+  "level_term": 2596,
+  "level_term_sea_median": 176,
+  "level_term_sea_median_kendall_p": 4,
+  "level_term_sea_median_kendall_tau": 4,
+  "level_term_sea_median_resid_lag1": 4,
+  "level_term_sea_median_resid_sd": 4,
+  "level_term_sea_median_sen_decade": 4,
+  "level_term_sea_median_slope": 4,
+  "level_term_sea_median_slope_w1": 4,
+  "level_term_sea_median_trend_ci95_high": 4,
+  "level_term_sea_median_trend_ci95_low": 4,
+  "level_term_sea_median_trend_decade": 4,
+  "level_term_sea_median_trend_p": 4,
+  "level_term_sea_median_trend_se": 4,
+  "level_term_slope": 59,
+  "level_term_slope_median": 4,
+  "level_term_station_sen_decade": 59,
+  "level_term_station_sen_max": 4,
+  "level_term_station_sen_median": 4,
+  "level_term_station_sen_min": 4,
+  "level_term_station_sen_p10": 4,
+  "level_term_station_sen_p90": 4,
+  "level_term_station_slope_median_w1": 4,
+  "level_term_trend_change": 118,
+  "level_term_trend_change_sea_median": 8,
+  "level_term_trend_fit": 118,
+  "level_term_trend_fit_sea_median": 8,
+  "surge_annual_mean": 2640,
+  "surge_annual_mean_sea_median": 176,
+  "surge_sea_median_kendall_p": 4,
+  "surge_sea_median_kendall_tau": 4,
+  "surge_sea_median_resid_lag1": 4,
+  "surge_sea_median_resid_sd": 4,
+  "surge_sea_median_sen_decade": 4,
+  "surge_sea_median_slope": 4,
+  "surge_sea_median_slope_w1": 4,
+  "surge_sea_median_trend_ci95_high": 4,
+  "surge_sea_median_trend_ci95_low": 4,
+  "surge_sea_median_trend_decade": 4,
+  "surge_sea_median_trend_p": 4,
+  "surge_sea_median_trend_se": 4,
+  "surge_station_sen_decade": 60,
+  "surge_station_sen_max": 4,
+  "surge_station_sen_median": 4,
+  "surge_station_sen_min": 4,
+  "surge_station_sen_p10": 4,
+  "surge_station_sen_p90": 4,
+  "surge_station_slope": 60,
+  "surge_station_slope_median": 4,
+  "surge_station_slope_median_w1": 4,
+  "surge_trend_change": 120,
+  "surge_trend_change_sea_median": 8,
+  "surge_trend_fit": 120,
+  "surge_trend_fit_sea_median": 8,
+  "tide_annual_max": 2596,
+  "tide_annual_max_sea_median": 176,
+  "tide_p99": 63,
+  "tide_sea_median_kendall_p": 4,
+  "tide_sea_median_kendall_tau": 4,
+  "tide_sea_median_resid_lag1": 4,
+  "tide_sea_median_resid_sd": 4,
+  "tide_sea_median_sen_decade": 4,
+  "tide_sea_median_slope": 4,
+  "tide_sea_median_slope_w1": 4,
+  "tide_sea_median_trend_ci95_high": 4,
+  "tide_sea_median_trend_ci95_low": 4,
+  "tide_sea_median_trend_decade": 4,
+  "tide_sea_median_trend_p": 4,
+  "tide_sea_median_trend_se": 4,
+  "tide_station_sen_decade": 59,
+  "tide_station_sen_max": 4,
+  "tide_station_sen_median": 4,
+  "tide_station_sen_min": 4,
+  "tide_station_sen_p10": 4,
+  "tide_station_sen_p90": 4,
+  "tide_station_slope": 59,
+  "tide_station_slope_median": 4,
+  "tide_station_slope_median_w1": 4,
+  "tide_trend_change": 118,
+  "tide_trend_change_sea_median": 8,
+  "tide_trend_fit": 118,
+  "tide_trend_fit_sea_median": 8
+ },
+ "trend_test": {
+  "method": "figure v8 to v10, drawn, purely descriptive (decision of 25 September 2026): marker, the Theil-Sen slope (median of the 946 pairwise slopes) of each sea median annual series (mm) against the water year, 44 values, water years 1980 to 2023, x 10 in mm per decade; whisker, the 10th to 90th percentile (numpy quantile, linear interpolation) of the Theil-Sen slopes of the annual series of the individual stations of that sea (the minimum and maximum where a sea has fewer than 5 stations); no significance test, p value, interval or marker fill is drawn (the OLS rows of figure v4 and v5 with their Student t and Mann-Kendall p values are computed and kept, not drawn; key trend_test_ols_not_drawn)",
+  "stations_min_for_percentiles": 5,
+  "percentiles": [
+   10.0,
+   90.0
+  ],
+  "any_range": false,
+  "station_slope_rows": 178,
+  "numpy_version": "2.5.2",
+  "stats": {
+   "level_term Black Sea": {
+    "sea_median_sen": 22.666,
+    "whisker": [
+     22.295,
+     23.242
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     21.772,
+     23.895
+    ],
+    "station_median": 22.753,
+    "n_stations": 26,
+    "marker_in_whisker": true,
+    "marker_in_range": true
+   },
+   "level_term Marmara": {
+    "sea_median_sen": 21.058,
+    "whisker": [
+     21.003,
+     21.123
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     20.974,
+     21.129
+    ],
+    "station_median": 21.057,
+    "n_stations": 5,
+    "marker_in_whisker": true,
+    "marker_in_range": true
+   },
+   "level_term Aegean": {
+    "sea_median_sen": 22.018,
+    "whisker": [
+     21.196,
+     22.171
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     21.054,
+     22.199
+    ],
+    "station_median": 21.999,
+    "n_stations": 11,
+    "marker_in_whisker": true,
+    "marker_in_range": true
+   },
+   "level_term Mediterranean": {
+    "sea_median_sen": 23.115,
+    "whisker": [
+     21.67,
+     23.664
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     20.846,
+     23.804
+    ],
+    "station_median": 22.898,
+    "n_stations": 17,
+    "marker_in_whisker": true,
+    "marker_in_range": true
+   },
+   "surge Black Sea": {
+    "sea_median_sen": 0.31,
+    "whisker": [
+     0.048,
+     0.554
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     -0.016,
+     0.603
+    ],
+    "station_median": 0.226,
+    "n_stations": 26,
+    "marker_in_whisker": true,
+    "marker_in_range": true
+   },
+   "surge Marmara": {
+    "sea_median_sen": 0.793,
+    "whisker": [
+     0.677,
+     1.015
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     0.631,
+     1.047
+    ],
+    "station_median": 0.867,
+    "n_stations": 6,
+    "marker_in_whisker": true,
+    "marker_in_range": true
+   },
+   "surge Aegean": {
+    "sea_median_sen": 1.482,
+    "whisker": [
+     1.427,
+     2.005
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     1.398,
+     2.593
+    ],
+    "station_median": 1.648,
+    "n_stations": 11,
+    "marker_in_whisker": true,
+    "marker_in_range": true
+   },
+   "surge Mediterranean": {
+    "sea_median_sen": 1.292,
+    "whisker": [
+     1.312,
+     1.811
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     1.296,
+     1.933
+    ],
+    "station_median": 1.53,
+    "n_stations": 17,
+    "marker_in_whisker": false,
+    "marker_in_range": false
+   },
+   "tide Black Sea": {
+    "sea_median_sen": -0.007,
+    "whisker": [
+     -0.024,
+     0.054
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     -0.06,
+     0.06
+    ],
+    "station_median": -0.004,
+    "n_stations": 26,
+    "marker_in_whisker": true,
+    "marker_in_range": true
+   },
+   "tide Marmara": {
+    "sea_median_sen": -0.023,
+    "whisker": [
+     -0.014,
+     0.008
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     -0.02,
+     0.012
+    ],
+    "station_median": -0.006,
+    "n_stations": 5,
+    "marker_in_whisker": false,
+    "marker_in_range": false
+   },
+   "tide Aegean": {
+    "sea_median_sen": -0.084,
+    "whisker": [
+     -0.273,
+     0.08
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     -0.28,
+     0.105
+    ],
+    "station_median": -0.04,
+    "n_stations": 11,
+    "marker_in_whisker": true,
+    "marker_in_range": true
+   },
+   "tide Mediterranean": {
+    "sea_median_sen": -0.214,
+    "whisker": [
+     -0.215,
+     -0.09
+    ],
+    "whisker_kind": "p10 to p90",
+    "station_range": [
+     -0.223,
+     -0.072
+    ],
+    "station_median": -0.131,
+    "n_stations": 17,
+    "marker_in_whisker": true,
+    "marker_in_range": true
+   }
+  },
+  "bootstrap_rows": "not computed (the bootstrap flag of the script off); see the values tables of figure v6 and v7"
+ },
+ "trend_test_ols_not_drawn": {
+  "method": "figure v4 and v5 (not drawn since v6): scipy.stats.linregress of the sea median annual series (mm) on the water year, 44 values; 95 % interval slope plus and minus t(0.975, 42) x standard error; two-sided p of the slope; scipy.stats.kendalltau (tau-b) against the water year; residuals assumed independent",
+  "t_crit": 2.018082,
+  "dof": 42,
+  "alpha": 0.05
+ },
+ "compared_with_v4": {
+  "table": "<P2_ROOT>/tables/p2_fig02_water_level_components_values_v4.csv",
+  "rows": 8875,
+  "rows_in_table": 8875,
+  "prefix": false,
+  "identical_values": true,
+  "panel_remapped_rows": 381,
+  "panel_map": {
+   "surge_trend_fit": "b to not_drawn",
+   "tide_trend_fit": "b to not_drawn",
+   "surge_trend_fit_sea_median": "b to not_drawn",
+   "tide_trend_fit_sea_median": "b to not_drawn",
+   "surge_station_slope": "b to not_drawn",
+   "tide_station_slope": "b to not_drawn",
+   "surge_sea_median_slope": "b to not_drawn",
+   "tide_sea_median_slope": "b to not_drawn"
+  },
+  "max_abs_value_difference": 0.0,
+  "v4_facts": {
+   "path": "<P2_ROOT>/tables/p2_fig02_water_level_components_values_v4.csv",
+   "bytes": 590394,
+   "mtime": "2026-09-11 22:44:18",
+   "sha256": "c9a9a6bca95bcd6f6de06f59d8f5d2227519683f37b5b40bbbe6d73f1ff17bbe"
+  }
+ },
+ "compared_with_figure_v3": {
+  "table": "<P2_ROOT>/tables/IJC/figvalues/p2_fig02_water_level_components_ijc_values_v3.csv",
+  "rows": 9409,
+  "rows_in_table": 9409,
+  "prefix": false,
+  "identical_values": true,
+  "panel_remapped_rows": 950,
+  "panel_map": {
+   "surge_trend_fit": "b_input to not_drawn",
+   "tide_trend_fit": "b_input to not_drawn",
+   "surge_trend_fit_sea_median": "b_input to not_drawn",
+   "tide_trend_fit_sea_median": "b_input to not_drawn",
+   "surge_station_slope": "b to not_drawn",
+   "tide_station_slope": "b to not_drawn",
+   "surge_sea_median_slope": "b to not_drawn",
+   "tide_sea_median_slope": "b to not_drawn",
+   "level_term_slope": "b to not_drawn",
+   "level_term_trend_fit": "b_input to not_drawn",
+   "level_term_trend_fit_sea_median": "b_input to not_drawn",
+   "level_term_sea_median_slope": "b to not_drawn",
+   "level_term_trend_change": "b to not_drawn",
+   "surge_trend_change": "b to not_drawn",
+   "tide_trend_change": "b to not_drawn",
+   "level_term_trend_change_sea_median": "b to not_drawn",
+   "surge_trend_change_sea_median": "b to not_drawn",
+   "tide_trend_change_sea_median": "b to not_drawn"
+  },
+  "max_abs_value_difference": 0.0,
+  "v3_facts": {
+   "path": "<P2_ROOT>/tables/IJC/figvalues/p2_fig02_water_level_components_ijc_values_v3.csv",
+   "bytes": 619892,
+   "mtime": "2026-09-24 20:52:10",
+   "sha256": "68be056c85c7a8df73714d834ccf22af64bf24628e6786042c9911c80d13cec0"
+  }
+ },
+ "compared_with_figure_v5": {
+  "table": "<P2_ROOT>/tables/IJC/figvalues/p2_fig02_water_level_components_ijc_values_v5.csv",
+  "rows": 9517,
+  "rows_in_table": 9517,
+  "prefix": false,
+  "identical_values": true,
+  "panel_remapped_rows": 72,
+  "panel_map": {
+   "surge_sea_median_slope": "b_input to not_drawn",
+   "tide_sea_median_slope": "b_input to not_drawn",
+   "level_term_sea_median_slope": "b_input to not_drawn",
+   "level_term_sea_median_trend_decade": "b to not_drawn",
+   "level_term_sea_median_trend_ci95_low": "b to not_drawn",
+   "level_term_sea_median_trend_ci95_high": "b to not_drawn",
+   "level_term_sea_median_trend_p": "b to not_drawn",
+   "level_term_sea_median_trend_se": "b_input to not_drawn",
+   "surge_sea_median_trend_decade": "b to not_drawn",
+   "surge_sea_median_trend_ci95_low": "b to not_drawn",
+   "surge_sea_median_trend_ci95_high": "b to not_drawn",
+   "surge_sea_median_trend_p": "b to not_drawn",
+   "surge_sea_median_trend_se": "b_input to not_drawn",
+   "tide_sea_median_trend_decade": "b to not_drawn",
+   "tide_sea_median_trend_ci95_low": "b to not_drawn",
+   "tide_sea_median_trend_ci95_high": "b to not_drawn",
+   "tide_sea_median_trend_p": "b to not_drawn",
+   "tide_sea_median_trend_se": "b_input to not_drawn"
+  },
+  "max_abs_value_difference": 0.0,
+  "v5_facts": {
+   "path": "<P2_ROOT>/tables/IJC/figvalues/p2_fig02_water_level_components_ijc_values_v5.csv",
+   "bytes": 633346,
+   "mtime": "2026-09-24 21:28:43",
+   "sha256": "55f5142e00576b08b484261250a8a2b1e99dc7d2042f1cc2eb9863be99a309c1"
+  }
+ },
+ "compared_with_figure_v7": {
+  "table": "<P2_ROOT>/tables/IJC/figvalues/p2_fig02_water_level_components_ijc_values_v7.csv",
+  "rows": 9517,
+  "rows_in_table": 9981,
+  "prefix": true,
+  "identical_values": true,
+  "panel_remapped_rows": 0,
+  "panel_map": {},
+  "max_abs_value_difference": 0.0,
+  "v7_facts": {
+   "path": "<P2_ROOT>/tables/IJC/figvalues/p2_fig02_water_level_components_ijc_values_v7.csv",
+   "bytes": 674115,
+   "mtime": "2026-09-25 00:42:41",
+   "sha256": "226eafc5d1be7f9e8356b1259b5c18514a60897575be418dc32771fc86c5b510"
+  }
+ },
+ "sea_median_sen_compared_with_figure_v7": {
+  "table": "<P2_ROOT>/tables/IJC/figvalues/p2_fig02_water_level_components_ijc_values_v7.csv",
+  "rows": 12,
+  "identical_values": true,
+  "values": {
+   "level_term Black Sea": 22.666428,
+   "level_term Marmara": 21.057706,
+   "level_term Aegean": 22.017824,
+   "level_term Mediterranean": 23.114773,
+   "surge Black Sea": 0.310105,
+   "surge Marmara": 0.79327,
+   "surge Aegean": 1.481617,
+   "surge Mediterranean": 1.292223,
+   "tide Black Sea": -0.007256,
+   "tide Marmara": -0.022841,
+   "tide Aegean": -0.083914,
+   "tide Mediterranean": -0.213857
+  }
+ },
+ "tide_p99_unit": "m in this table; drawn in (c) in cm (value x 100), 0 to 30 cm in classes of 5 cm, 15 cm mark, the unit of tables/IJC/table02_mouths_by_sea_v4.csv",
+ "computed_by": "build_values of code/85_p2_fig02_water_level_components.py (imported, not edited) for the v4 rows; add_v3_rows of code/90_p2_ijc_fig02_water_level_components.py for rows 8,876 to 9,409 (figure v3 rows); add_v4_rows for rows 9,410 to 9,517 (figure v4 rows); add_v8_rows of code/90_p2_ijc_fig02_water_level_components.py v10 (25 September 2026, descriptive (b): sea median Theil-Sen slope, station 10th to 90th percentile, round whisker ends, key glyph ring with bar; bootstrap rows only with the bootstrap flag of the script) for the rows after row 9,517",
+ "periods": {
+  "panels_a_b": "water years 1980 to 2023 (44; 1 September 1980 to 31 August 2024)",
+  "panel_c": "tide p99 over 1 January 1980 to 31 December 2024 (16,437 days)",
+  "w1_rows": "water years 1981 to 2023 (43; 1 September 1981 to 31 August 2024; 15,706 days)"
+ },
+ "revision": "figure v10 (25 September 2026), review of figure v9: the key glyph of Stations, 10th to 90th percentile is the grey ring with the grey bar drawn over it, as a whisker is drawn over its ring in (b) (v9: the bar alone); the notes name the not-drawn station slopes and slopes over W1 as OLS slopes, state that the OLS and Mann-Kendall p values of figure v4 and v5 are computed and kept in the values table but not drawn (v9: not computed, which was wrong), count the stations outside each whisker, record the print-size reading of (b) and the key position, and write the bootstrap flag in words; values as v8 and v9; figure v1 to v9 kept. Figure v9 (25 September 2026): as figure v8 with round whisker ends in (b) (v8: butt ends, so that the four whiskers shorter than their 0.35 mm width drew a short dash inside the ring that reads as a minus sign; a round end extends the drawn line by 0.18 mm on the page, 0.13 mm per decade, beyond each percentile); values as v8. Figure v8 (25 September 2026), decision of 25 September 2026: (b) purely descriptive; marker the Theil-Sen slope of the sea median series (as v6 and v7), whisker the 10th to 90th percentile of the Theil-Sen slopes of the stations of that sea (every sea has at least 5 stations, so no whisker is a full range); no significance test, no p value, no interval, no filled or open distinction (every marker the same ring with a white face; the whisker drawn over it without caps); key Sea median, Theil-Sen slope and Stations, 10th to 90th percentile; y axis -5 to 30 as v7; y label Theil-Sen slope (mm per decade) (v7: Sen slope); text Interval not drawn removed; the bootstrap rows of figure v6 and v7 are computed only with the bootstrap flag of the script and are not in the default values table (they stay in the figure v6 and v7 values tables); panels (a) and (c) unchanged from v7; figure v1 to v7 kept",
+ "bootstrap_flag": false,
+ "spec": "design_spec_paper2_2026-09-11_r9.md: retarget section, 2.4, 2.5, 3.2, 3.3, 6; r10 (24 September 2026): 12 figures in the paper"
+}

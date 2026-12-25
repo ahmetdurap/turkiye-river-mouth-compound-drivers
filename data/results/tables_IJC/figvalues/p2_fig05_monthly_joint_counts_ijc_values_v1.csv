@@ -1,0 +1,266 @@
+panel,quantity,config_id,member,window,mouth_set,level_var,scope,sea_display,month,wy_pos,value,unit,n_mouths,B_band
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,9,1,36.000000,joint events,28,199
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,10,2,104.000000,joint events,28,199
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,11,3,171.000000,joint events,28,199
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,12,4,152.000000,joint events,28,199
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,1,5,221.000000,joint events,28,199
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,2,6,225.000000,joint events,28,199
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,3,7,329.000000,joint events,28,199
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,4,8,164.000000,joint events,28,199
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,5,9,84.000000,joint events,28,199
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,6,10,15.000000,joint events,28,199
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,7,11,21.000000,joint events,28,199
+a,NJ_obs,S00,merra2,W1,set_a,S,Black Sea,Black Sea,8,12,5.000000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,9,1,6.000000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,10,2,57.900000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,11,3,82.700000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,12,4,90.900000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,1,5,157.000000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,2,6,191.000000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,3,7,266.700000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,4,8,102.000000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,5,9,34.000000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,6,10,2.000000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,7,11,0.000000,joint events,28,199
+a,NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,8,12,0.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,9,1,15.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,10,2,86.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,11,3,105.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,12,4,112.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,1,5,181.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,2,6,222.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,3,7,298.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,4,8,132.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,5,9,52.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,6,10,9.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,7,11,3.000000,joint events,28,199
+a,NJ_N1_median,S00,merra2,W1,set_a,S,Black Sea,Black Sea,8,12,1.000000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,9,1,24.000000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,10,2,114.000000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,11,3,134.000000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,12,4,137.200000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,1,5,207.100000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,2,6,256.100000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,3,7,329.300000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,4,8,161.100000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,5,9,74.100000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,6,10,18.100000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,7,11,17.000000,joint events,28,199
+a,NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,8,12,6.000000,joint events,28,199
+not_drawn,NJ_obs_total_window,S00,merra2,W1,set_a,S,Black Sea,Black Sea,,,1527.000000,joint events,28,199
+not_drawn,months_NJ_obs_above_NJ_N1_hi,S00,merra2,W1,set_a,S,Black Sea,Black Sea,,,7.000000,months,28,199
+not_drawn,months_NJ_obs_below_NJ_N1_lo,S00,merra2,W1,set_a,S,Black Sea,Black Sea,,,0.000000,months,28,199
+not_drawn,n_mouths,S00,merra2,W1,set_a,S,Black Sea,Black Sea,,,28.000000,mouths,28,199
+not_drawn,n_blocks,S00,merra2,W1,set_a,S,Black Sea,Black Sea,,,18.000000,blocks,28,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,9,1,5.000000,joint events,5,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,10,2,17.000000,joint events,5,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,11,3,19.000000,joint events,5,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,12,4,24.000000,joint events,5,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,1,5,33.000000,joint events,5,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,2,6,43.000000,joint events,5,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,3,7,23.000000,joint events,5,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,4,8,8.000000,joint events,5,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,5,9,2.000000,joint events,5,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,6,10,0.000000,joint events,5,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,7,11,0.000000,joint events,5,199
+b,NJ_obs,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,8,12,0.000000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,9,1,0.000000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,10,2,3.000000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,11,3,6.900000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,12,4,13.900000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,1,5,24.000000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,2,6,22.000000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,3,7,16.000000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,4,8,3.000000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,5,9,0.000000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,6,10,0.000000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,7,11,0.000000,joint events,5,199
+b,NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,8,12,0.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,9,1,1.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,10,2,11.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,11,3,14.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,12,4,23.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,1,5,34.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,2,6,33.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,3,7,26.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,4,8,9.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,5,9,0.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,6,10,0.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,7,11,0.000000,joint events,5,199
+b,NJ_N1_median,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,8,12,0.000000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,9,1,4.100000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,10,2,19.100000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,11,3,22.000000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,12,4,32.000000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,1,5,45.100000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,2,6,47.000000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,3,7,36.000000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,4,8,16.100000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,5,9,4.000000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,6,10,1.000000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,7,11,1.000000,joint events,5,199
+b,NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,8,12,1.000000,joint events,5,199
+not_drawn,NJ_obs_total_window,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,,,174.000000,joint events,5,199
+not_drawn,months_NJ_obs_above_NJ_N1_hi,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,,,1.000000,months,5,199
+not_drawn,months_NJ_obs_below_NJ_N1_lo,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,,,0.000000,months,5,199
+not_drawn,n_mouths,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,,,5.000000,mouths,5,199
+not_drawn,n_blocks,S00,merra2,W1,set_a,S,Marmara,Sea of Marmara,,,4.000000,blocks,5,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,9,1,1.000000,joint events,10,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,10,2,17.000000,joint events,10,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,11,3,60.000000,joint events,10,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,12,4,133.000000,joint events,10,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,1,5,126.000000,joint events,10,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,2,6,157.000000,joint events,10,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,3,7,124.000000,joint events,10,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,4,8,71.000000,joint events,10,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,5,9,8.000000,joint events,10,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,6,10,0.000000,joint events,10,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,7,11,0.000000,joint events,10,199
+c,NJ_obs,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,8,12,0.000000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,9,1,0.000000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,10,2,1.000000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,11,3,28.000000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,12,4,49.000000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,1,5,46.000000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,2,6,62.000000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,3,7,59.900000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,4,8,42.900000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,5,9,1.000000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,6,10,0.000000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,7,11,0.000000,joint events,10,199
+c,NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,8,12,0.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,9,1,0.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,10,2,5.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,11,3,42.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,12,4,67.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,1,5,67.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,2,6,86.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,3,7,80.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,4,8,60.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,5,9,7.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,6,10,0.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,7,11,0.000000,joint events,10,199
+c,NJ_N1_median,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,8,12,0.000000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,9,1,2.000000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,10,2,12.100000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,11,3,57.100000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,12,4,85.200000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,1,5,92.000000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,2,6,110.200000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,3,7,99.000000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,4,8,76.100000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,5,9,15.000000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,6,10,1.000000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,7,11,1.000000,joint events,10,199
+c,NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,8,12,0.000000,joint events,10,199
+not_drawn,NJ_obs_total_window,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,,,697.000000,joint events,10,199
+not_drawn,months_NJ_obs_above_NJ_N1_hi,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,,,6.000000,months,10,199
+not_drawn,months_NJ_obs_below_NJ_N1_lo,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,,,0.000000,months,10,199
+not_drawn,n_mouths,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,,,10.000000,mouths,10,199
+not_drawn,n_blocks,S00,merra2,W1,set_a,S,Aegean,Aegean Sea,,,8.000000,blocks,10,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,9,1,0.000000,joint events,16,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,10,2,4.000000,joint events,16,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,11,3,64.000000,joint events,16,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,12,4,175.000000,joint events,16,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,1,5,218.000000,joint events,16,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,2,6,188.000000,joint events,16,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,3,7,179.000000,joint events,16,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,4,8,80.000000,joint events,16,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,5,9,19.000000,joint events,16,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,6,10,3.000000,joint events,16,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,7,11,0.000000,joint events,16,199
+d,NJ_obs,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,8,12,0.000000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,9,1,0.000000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,10,2,0.000000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,11,3,13.000000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,12,4,76.000000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,1,5,107.900000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,2,6,89.000000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,3,7,93.900000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,4,8,31.900000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,5,9,5.000000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,6,10,0.000000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,7,11,0.000000,joint events,16,199
+d,NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,8,12,0.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,9,1,0.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,10,2,1.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,11,3,33.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,12,4,108.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,1,5,143.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,2,6,116.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,3,7,121.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,4,8,50.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,5,9,15.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,6,10,0.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,7,11,0.000000,joint events,16,199
+d,NJ_N1_median,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,8,12,0.000000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,9,1,0.000000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,10,2,15.000000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,11,3,53.100000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,12,4,136.000000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,1,5,179.100000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,2,6,144.100000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,3,7,156.100000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,4,8,70.000000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,5,9,26.100000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,6,10,3.000000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,7,11,2.000000,joint events,16,199
+d,NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,8,12,0.000000,joint events,16,199
+not_drawn,NJ_obs_total_window,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,,,930.000000,joint events,16,199
+not_drawn,months_NJ_obs_above_NJ_N1_hi,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,,,6.000000,months,16,199
+not_drawn,months_NJ_obs_below_NJ_N1_lo,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,,,0.000000,months,16,199
+not_drawn,n_mouths,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,,,16.000000,mouths,16,199
+not_drawn,n_blocks,S00,merra2,W1,set_a,S,Mediterranean,Mediterranean Sea,,,13.000000,blocks,16,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),9,1,42.000000,joint events,59,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),10,2,142.000000,joint events,59,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),11,3,314.000000,joint events,59,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),12,4,484.000000,joint events,59,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),1,5,598.000000,joint events,59,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),2,6,613.000000,joint events,59,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),3,7,655.000000,joint events,59,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),4,8,323.000000,joint events,59,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),5,9,113.000000,joint events,59,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),6,10,18.000000,joint events,59,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),7,11,21.000000,joint events,59,199
+not_drawn,NJ_obs,S00,merra2,W1,set_a,S,national,national (all mouths),8,12,5.000000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),9,1,7.900000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),10,2,71.800000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),11,3,156.000000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),12,4,264.900000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),1,5,367.600000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),2,6,400.800000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),3,7,467.800000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),4,8,212.900000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),5,9,52.900000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),6,10,3.000000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),7,11,0.000000,joint events,59,199
+not_drawn,NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),8,12,0.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),9,1,17.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),10,2,107.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),11,3,195.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),12,4,312.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),1,5,428.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),2,6,453.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),3,7,526.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),4,8,248.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),5,9,76.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),6,10,10.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),7,11,4.000000,joint events,59,199
+not_drawn,NJ_N1_median,S00,merra2,W1,set_a,S,national,national (all mouths),8,12,1.000000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),9,1,27.000000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),10,2,137.000000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),11,3,231.000000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),12,4,358.100000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),1,5,488.300000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),2,6,513.100000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),3,7,585.100000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),4,8,298.000000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),5,9,106.100000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),6,10,20.000000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),7,11,18.000000,joint events,59,199
+not_drawn,NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),8,12,7.000000,joint events,59,199
+not_drawn,NJ_obs_total_window,S00,merra2,W1,set_a,S,national,national (all mouths),,,3328.000000,joint events,59,199
+not_drawn,months_NJ_obs_above_NJ_N1_hi,S00,merra2,W1,set_a,S,national,national (all mouths),,,10.000000,months,59,199
+not_drawn,months_NJ_obs_below_NJ_N1_lo,S00,merra2,W1,set_a,S,national,national (all mouths),,,0.000000,months,59,199
+not_drawn,n_mouths,S00,merra2,W1,set_a,S,national,national (all mouths),,,59.000000,mouths,59,199
+not_drawn,n_blocks,S00,merra2,W1,set_a,S,national,national (all mouths),,,43.000000,blocks,59,199

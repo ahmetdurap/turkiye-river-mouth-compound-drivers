@@ -1,0 +1,829 @@
+{
+ "created": "2026-09-26 11:26:15",
+ "script": "code/112_p2_soil_tests_p3.py",
+ "version": "v1 (26 September 2026)",
+ "design_note": "review/soil_covariate_design_2026-09-25.md",
+ "table": "<P2_ROOT>/tables/p2_soil_analysis_v2.csv",
+ "sha256": "d3846de6ba4f7b4b85aa540b26e7a7f72a77a77fe8db9dcda354d7556feeb63f",
+ "n_rows": 257,
+ "n_rows_v1": 105,
+ "n_rows_p3": 152,
+ "row_types_p3": {
+  "p3_mouth": 59,
+  "p3_block": 35,
+  "p3_decomposition": 12,
+  "p3_gate": 10,
+  "p3_sensitivity": 10,
+  "p3_within_sea": 9,
+  "p3_collinearity": 4,
+  "p3_test": 4,
+  "p3_interval": 3,
+  "p3_power": 3,
+  "p3_rotation_bh": 2,
+  "p3_control": 1
+ },
+ "status": "P3 extension (H6b) of the PROPOSED soil design (D22 to D26 not yet accepted or amended by the author). Section 12.7 was fixed on 26 September 2026 before any P3 result existed; the P3 amplification factors were then read in Figures 8 to 11 and the Table 4 attempt of 26 September 2026 (11:11 to 11:12) before this script ran, but no soil statistic on a P3 response existed before this run. The review diagnostics (Fisher-z interval, attenuation, rotation BH, decomposition, within-sea models, substantive reading) were defined by script 113 after the P2 soil results were read and before any P3 soil statistic. Tests run before spec r12 (--before-r12).",
+ "v1_rows": {
+  "path": "<P2_ROOT>/tables/p2_soil_analysis_v1.csv",
+  "sha256": "b031e5fce98ffa636a6fed135bb8ff3b2a11e3ae0c47fbf51abd4febb63e686b",
+  "rule": "rows of v1 unchanged in every v1 column (checked by reading back as text); new columns empty"
+ },
+ "r12": {
+  "path": "<P2_ROOT>/design_spec_paper2_2026-09-11_r12.md",
+  "state": "absent",
+  "run_before_r12": true
+ },
+ "frozen_covariates": {
+  "path": "<P2_ROOT>/tables/p2_catchment_soil_v1.csv",
+  "sha256": "a21b683dda36ece1fea8184318979628c6605062da742e0e2126212123ca90d1"
+ },
+ "inputs": {
+  "jrp": {
+   "path": "<P2_ROOT>/tables/p2_jrp_v1.csv",
+   "sha256": "e293f78ce389f53515e0603c795bee5c25d4818107e28f786f50c4e7708a9f04",
+   "meta": "<P2_ROOT>/tables/p2_jrp_v1_meta.json",
+   "meta_sha256": "bc0fe083a49e1791ecc8c25b7131b3aa3dfe00aeba8593dc228566b1cf85bce8",
+   "driver": "code/80_p2_run_jrp.py",
+   "driver_version": "80_p2_run_jrp v7 (25 September 2026, gate G2: plan v5 through runner v7, inner-null count 1,000 of the author)",
+   "created": "2026-09-26 11:09:41"
+  },
+  "master": {
+   "path": "<P2_ROOT>/tables/p2_outlets_master_v4.csv",
+   "sha256": "afc8d05dc8444df58c07b03f3f49d8b36141b5fcda851da9c5cdf2cb073f5539"
+  },
+  "mouth": {
+   "path": "<P2_ROOT>/tables/p2_dependence_mouth_v1.csv",
+   "sha256": "d6773a77c701be336e9397c3771b0a37290226384d283fb85ff904710581d797"
+  },
+  "p3_bootstrap_chunks": [
+   {
+    "path": "<P2_ROOT>/cache/p2_p3_S00_BOOT_chunk000_b0to100_v1.npz",
+    "sha256": "56364aed633835bd7b4efd504a7e4feda3cd5877f798a3d9a8bb610700e8ffd2",
+    "b0": 0,
+    "b1": 100,
+    "config_int": 554378896,
+    "kind_code": 5,
+    "spec_hash": "7dd9c611a2f29773f29bce68312d206f0e4da79b",
+    "master_seed": 20260911
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p3_S00_BOOT_chunk001_b100to200_v1.npz",
+    "sha256": "10b4414b963c4156d257410a1203f82b1cee6d421b3d083b2d9063ccc44f0658",
+    "b0": 100,
+    "b1": 200,
+    "config_int": 554378896,
+    "kind_code": 5,
+    "spec_hash": "7dd9c611a2f29773f29bce68312d206f0e4da79b",
+    "master_seed": 20260911
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p3_S00_BOOT_chunk002_b200to300_v1.npz",
+    "sha256": "6027fa6951e9e2137d7b296ab7d32dc2db4e6c9ff548e64cde093910d2bc6a5f",
+    "b0": 200,
+    "b1": 300,
+    "config_int": 554378896,
+    "kind_code": 5,
+    "spec_hash": "7dd9c611a2f29773f29bce68312d206f0e4da79b",
+    "master_seed": 20260911
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p3_S00_BOOT_chunk003_b300to400_v1.npz",
+    "sha256": "b9b78e1683cc4d1229f896ab2e0d530ef0fdf9a4f1ac41a426c34335f0576bce",
+    "b0": 300,
+    "b1": 400,
+    "config_int": 554378896,
+    "kind_code": 5,
+    "spec_hash": "7dd9c611a2f29773f29bce68312d206f0e4da79b",
+    "master_seed": 20260911
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p3_S00_BOOT_chunk004_b400to500_v1.npz",
+    "sha256": "aba985d79b8db08eba5bbb7add6249d9595ee6d570689178c63472692300a06e",
+    "b0": 400,
+    "b1": 500,
+    "config_int": 554378896,
+    "kind_code": 5,
+    "spec_hash": "7dd9c611a2f29773f29bce68312d206f0e4da79b",
+    "master_seed": 20260911
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p3_S00_BOOT_chunk005_b500to600_v1.npz",
+    "sha256": "0739e52ea7775ee3e57fe93c365fab05c845d9206fa13dcd6433bb878a6f91ef",
+    "b0": 500,
+    "b1": 600,
+    "config_int": 554378896,
+    "kind_code": 5,
+    "spec_hash": "7dd9c611a2f29773f29bce68312d206f0e4da79b",
+    "master_seed": 20260911
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p3_S00_BOOT_chunk006_b600to700_v1.npz",
+    "sha256": "831a6bb535b47f26c99761858c1431580a6f2d3bcf5f83f37cff6592d7a1e7da",
+    "b0": 600,
+    "b1": 700,
+    "config_int": 554378896,
+    "kind_code": 5,
+    "spec_hash": "7dd9c611a2f29773f29bce68312d206f0e4da79b",
+    "master_seed": 20260911
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p3_S00_BOOT_chunk007_b700to800_v1.npz",
+    "sha256": "5b07687fb55076de4596008c8ba7aa40262f3a91a97a62dabe43df974980e394",
+    "b0": 700,
+    "b1": 800,
+    "config_int": 554378896,
+    "kind_code": 5,
+    "spec_hash": "7dd9c611a2f29773f29bce68312d206f0e4da79b",
+    "master_seed": 20260911
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p3_S00_BOOT_chunk008_b800to900_v1.npz",
+    "sha256": "417109db07e2e2e82286f02c0e9a6c1b8f77faabb7988ef3a0230cf97ad367f7",
+    "b0": 800,
+    "b1": 900,
+    "config_int": 554378896,
+    "kind_code": 5,
+    "spec_hash": "7dd9c611a2f29773f29bce68312d206f0e4da79b",
+    "master_seed": 20260911
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p3_S00_BOOT_chunk009_b900to1000_v1.npz",
+    "sha256": "5e8032766b45fb8f4f1c20dec5d3841500a3f9f7a5b57fd2e1909b7af9a64f45",
+    "b0": 900,
+    "b1": 1000,
+    "config_int": 554378896,
+    "kind_code": 5,
+    "spec_hash": "7dd9c611a2f29773f29bce68312d206f0e4da79b",
+    "master_seed": 20260911
+   }
+  ],
+  "p2_bootstrap_chunks": [
+   {
+    "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk000_b0to100_v1.npz",
+    "sha256": "71961da87cce7d3e8601bdcfaec5437cf5895b7d1fb00696ca2d662f886b29d4"
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk001_b100to200_v1.npz",
+    "sha256": "8bb5a1391f87d96703059553cb3f8d7d76eb8fe26306f1e1e8d7ccf005260688"
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk002_b200to300_v1.npz",
+    "sha256": "5d217d895dafe1fc81517f4de11e86c0b395111bb23c6649823848f801275932"
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk003_b300to400_v1.npz",
+    "sha256": "1e38f2a449919a5a80cdc3e2d8866ab54c7cb651194c5833e8f57c4064441972"
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk004_b400to500_v1.npz",
+    "sha256": "477b488fb405b5ba146a7ad76b88e9d5134e2cba7b915f207cddec642f2fe691"
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk005_b500to600_v1.npz",
+    "sha256": "541117e36bff7cf3df12e084c942846f85f7a2a28da8035a417539d3fb981479"
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk006_b600to700_v1.npz",
+    "sha256": "d537df769ecd36eac811f755a5ddd45af3e6247d36597226f6be5bf4d7e49db7"
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk007_b700to800_v1.npz",
+    "sha256": "af2c14f5564efa4ff49a0f7dc8a478f19f88862bad5c3b4974045004c20fc766"
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk008_b800to900_v1.npz",
+    "sha256": "ece3bf3129f4dbf8ae0f21c717c0a43a78dde6481c4c2b6982a6a645ddd694a3"
+   },
+   {
+    "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk009_b900to1000_v1.npz",
+    "sha256": "86f4e76c38e1ddf0c0926e1babcd14fbc753f670dc85b5a2389c540ce888f225"
+   }
+  ]
+ },
+ "modules": {
+  "script 110 (imported read only)": {
+   "path": "<P2_ROOT>/code/110_p2_soil_tests.py",
+   "sha256": "41f9b0833ffcead883d9af6001b9c5eadaf402ac3e4dbf4eb02e6b039147dbc2"
+  },
+  "p2lib.jrp (imported read only)": {
+   "path": "<P2_ROOT>/code/p2lib/jrp.py",
+   "sha256": "1c0b125d7dfd6f2b90ff68363f9d6abced9f2ef2f85b8f947973a5233cf28e09"
+  },
+  "p2lib.inference (via script 110)": {
+   "path": "<P2_ROOT>/code/p2lib/inference.py",
+   "sha256": "4719f11db9ff0d5c07af58a606dbfbceb02ae5e7aa11cf0f5358ce897e2b789f"
+  },
+  "p2_config": {
+   "path": "<P2_ROOT>/code/p2_config.py",
+   "sha256": "85a6b0e9f5c9c84a179116a83880975802d13d528de5a7f94e55afa1778b2faf"
+  },
+  "script": {
+   "path": "<P2_ROOT>/code/112_p2_soil_tests_p3.py",
+   "sha256": "0b2b7e95f1010f78b7d14edb3a0b6b9bd637b8cca83be8ec2762131b2b3bae5d"
+  }
+ },
+ "design": {
+  "responses": "rows config S00, pair Q_TWLd, level 1yr, sample combined of <P2_ROOT>/tables/p2_jrp_v1.csv: ln A_null (Family 3 headline) and ln A_season",
+  "drop_rule": "mouths with extrapolation_flag 1 or a missing or non-positive A dropped before all block means (4.6)",
+  "block_quantities": "unweighted means over the remaining set A mouths of each P2 block: responses, covariates, ln upland (control), coastline position (rotation order)",
+  "block_rule": "at least 20 blocks outside the Marmara and at least 4 per sea",
+  "controls": "sea indicators (Black Sea the reference) and rank of the block mean ln(upland_km2)",
+  "statistic": "partial Spearman rho_p (average ranks); Delta R2 on the rank scale",
+  "permutation": "Freedman-Lane residual permutation within sea, B = 9999, two-sided, p = (1 + #{|rho_b| >= |rho_obs|}) / (B + 1)",
+  "rotation": "exact coastline rotation within each sea with a common reversal or none",
+  "band": "90 % percentile band of rho_p over the P3 water-year bootstrap (1,000 replicates of driver 80, T_AND,null fixed at its observed median), block means of ln A_b over the remaining mouths, soil and controls fixed; control band over the P2 S00 bootstrap",
+  "families": {
+   "3": "confirmatory H6b: f_D x (ln A_null, ln A_season), BH q = 0.10",
+   "4": "exploratory: f_dry x the same, BH q = 0.10; empty when f_dry fails the testability gate on the P3 blocks"
+  },
+  "decision": {
+   "detected": "q_BH <= 0.10 AND band excludes 0 AND p_rot <= 0.10",
+   "material": "detected AND Delta R2 >= 0.05",
+   "control": "positive control on the P3 block set detected when p_FL <= 0.10 and the band excludes 0"
+  },
+  "sensitivities": {
+   "R1": "Marmara added as a fourth stratum (rotation includes the Marmara blocks, ordered west to east)",
+   "R3": "only mouths of at least 1,000 km2 (DSMW legibility limit) among the remaining mouths, before the block means",
+   "R4": "f_shallow (Lithosols, Rendzinas, Rankers, rock debris) in place of f_D",
+   "R5": "uncleaned DSMW classes (f_D_uncleaned)",
+   "R7": "terrain: rank of the block mean GEBCO catchment slope added to Z (k = 4)"
+  },
+  "seeds": "numpy SeedSequence(20260925, spawn_key=(covariate code, response code, configuration code)); codes {'f_D': 1, 'f_dry': 2, 'f_shallow': 3, 'f_D_uncleaned': 4}, responses {'logA_null': 6, 'logA_season': 7}, control 5, configurations {'p3_primary': 10, 'p3_R1': 11, 'p3_R3': 13, 'p3_R4': 14, 'p3_R5': 15, 'p3_R7': 17, 'p3_within_Black Sea': 21, 'p3_within_Aegean': 22, 'p3_within_Mediterranean': 23}",
+  "calibration": "not rerun for P3 (12.7 lists no calibration); script 110 found the within-sea permutation liberal under along-coast AR(1) (size 0.089 at 0.05 for a coefficient of 0.3 on the 39-block design), so the rotation p carries the spatial check"
+ },
+ "drop": {
+  "n_set_a": 59,
+  "n_dropped": 12,
+  "n_flagged": 12,
+  "n_missing_A": 0,
+  "n_remaining": 47,
+  "dropped": [
+   {
+    "hyriv": 20571271,
+    "sea": "Black Sea",
+    "block": 0,
+    "reason": "extrapolation_flag 1"
+   },
+   {
+    "hyriv": 20576932,
+    "sea": "Black Sea",
+    "block": 4,
+    "reason": "extrapolation_flag 1"
+   },
+   {
+    "hyriv": 20585442,
+    "sea": "Black Sea",
+    "block": 4,
+    "reason": "extrapolation_flag 1"
+   },
+   {
+    "hyriv": 20586478,
+    "sea": "Black Sea",
+    "block": 4,
+    "reason": "extrapolation_flag 1"
+   },
+   {
+    "hyriv": 20586950,
+    "sea": "Black Sea",
+    "block": 10,
+    "reason": "extrapolation_flag 1"
+   },
+   {
+    "hyriv": 20588071,
+    "sea": "Black Sea",
+    "block": 11,
+    "reason": "extrapolation_flag 1"
+   },
+   {
+    "hyriv": 20589050,
+    "sea": "Black Sea",
+    "block": 12,
+    "reason": "extrapolation_flag 1"
+   },
+   {
+    "hyriv": 20590047,
+    "sea": "Black Sea",
+    "block": 13,
+    "reason": "extrapolation_flag 1"
+   },
+   {
+    "hyriv": 20591254,
+    "sea": "Marmara",
+    "block": 14,
+    "reason": "extrapolation_flag 1"
+   },
+   {
+    "hyriv": 20593868,
+    "sea": "Black Sea",
+    "block": 16,
+    "reason": "extrapolation_flag 1"
+   },
+   {
+    "hyriv": 20594078,
+    "sea": "Black Sea",
+    "block": 18,
+    "reason": "extrapolation_flag 1"
+   },
+   {
+    "hyriv": 20604859,
+    "sea": "Marmara",
+    "block": 20,
+    "reason": "extrapolation_flag 1"
+   }
+  ],
+  "blocks_dropped_entirely": [
+   0,
+   4,
+   10,
+   11,
+   12,
+   13,
+   14,
+   20
+  ]
+ },
+ "block_rule": {
+  "met": true,
+  "n_outside_marmara": 33,
+  "per_sea": {
+   "Black Sea": 12,
+   "Aegean": 8,
+   "Mediterranean": 13
+  },
+  "per_sea_before_drop": {
+   "Black Sea": 18,
+   "Aegean": 8,
+   "Mediterranean": 13,
+   "Marmara": 4
+  },
+  "marmara_blocks_remaining": 2
+ },
+ "testability_gate": {
+  "f_D": {
+   "n_ge": 23,
+   "vif": 2.637251028784785,
+   "r2s": 0.6208172869835646,
+   "rho_area": 0.15886706927688884,
+   "testable": true
+  },
+  "f_dry": {
+   "n_ge": 5,
+   "vif": 1.5293911626760757,
+   "r2s": 0.34614503836269417,
+   "rho_area": 0.5497797325536353,
+   "testable": false
+  },
+  "f_shallow": {
+   "n_ge": 22,
+   "vif": 2.3447094280846192,
+   "r2s": 0.5735079204177147,
+   "rho_area": 0.17793825533560703,
+   "testable": true
+  },
+  "f_D_uncleaned": {
+   "n_ge": 24,
+   "vif": 2.572049444460474,
+   "r2s": 0.6112049859096838,
+   "rho_area": 0.18149001006658394,
+   "testable": true
+  }
+ },
+ "positive_control": {
+  "detected": true,
+  "rho_p": -0.5635010082912574,
+  "p_FL": 0.0016,
+  "p_rot": 0.007612179487179487,
+  "band": [
+   -0.6355881645980206,
+   -0.40098032094424396
+  ],
+  "fisher": [
+   -0.7418137954212032,
+   -0.3107687816990767
+  ],
+  "lambda_rel": 0.8157768881311863,
+  "outcome": "detected (two-sided rule); observed sign negative, opposite to the sign expected in design note 12.5"
+ },
+ "family3": {
+  "logA_null": {
+   "rho_p": 0.018665765668176872,
+   "delta_R2": 0.00019076973106535444,
+   "p_FL": 0.9202,
+   "q_BH": 0.9202,
+   "p_rot": 0.9358974358974359,
+   "q_rot": 0.9358974358974359,
+   "band": [
+    -0.309927707091318,
+    0.25330989663073705
+   ],
+   "n_boot": 1000,
+   "fisher": [
+    -0.2893752607064862,
+    0.3232034962057588
+   ],
+   "lambda_rel": -1.53036709458974,
+   "mde_a05": 0.49235588997361723,
+   "mde_att_a05": null,
+   "detected": 0,
+   "material": 0,
+   "outcome": "not_detectable"
+  },
+  "logA_season": {
+   "rho_p": -0.13938780577827642,
+   "delta_R2": 0.006067935638078614,
+   "p_FL": 0.4628,
+   "q_BH": 0.9202,
+   "p_rot": 0.5757211538461539,
+   "q_rot": 0.9358974358974359,
+   "band": [
+    -0.30653643855073726,
+    0.14902079187473086
+   ],
+   "n_boot": 1000,
+   "fisher": [
+    -0.4275161996856716,
+    0.17444838095134768
+   ],
+   "lambda_rel": 0.7156953339313401,
+   "mde_a05": 0.49235588997361723,
+   "mde_att_a05": 0.5819893598538064,
+   "detected": 0,
+   "material": 0,
+   "outcome": "not_detectable"
+  }
+ },
+ "family4": "empty: f_dry failed the testability gate on the P3 blocks",
+ "family4_descriptive": {
+  "logA_null": {
+   "rho_p": 0.3600915092064286,
+   "band": [
+    -0.23374017581075424,
+    0.3416807118446344
+   ]
+  },
+  "logA_season": {
+   "rho_p": 0.44327863486969055,
+   "band": [
+    -0.11281499541824735,
+    0.4064562028773675
+   ]
+  }
+ },
+ "decomposition": {
+  "logA_null": {
+   "Black Sea": {
+    "share": -7.741458342725982,
+    "r": -0.35740738931083804,
+    "slope": -0.49241240490891597,
+    "n": 12
+   },
+   "Aegean": {
+    "share": 7.164665238211322,
+    "r": 0.4614640218944658,
+    "slope": 0.49741330134092115,
+    "n": 8
+   },
+   "Mediterranean": {
+    "share": 1.5767931045146604,
+    "r": 0.09806200181131698,
+    "slope": 0.11259080490801388,
+    "n": 13
+   }
+  },
+  "logA_season": {
+   "Black Sea": {
+    "share": 0.7388271806060255,
+    "r": -0.38697500559384823,
+    "slope": -0.26504207158924736,
+    "n": 12
+   },
+   "Aegean": {
+    "share": 0.9749217689681885,
+    "r": -0.42283270423490643,
+    "slope": -0.3817306292852665,
+    "n": 8
+   },
+   "Mediterranean": {
+    "share": -0.7137489495742139,
+    "r": 0.2536538895877836,
+    "slope": 0.28743486327512424,
+    "n": 13
+   }
+  },
+  "theta_Q": {
+   "Black Sea": {
+    "share": 0.651062439310579,
+    "r": -0.7651290118714335,
+    "slope": -1.458112281544673,
+    "n": 12
+   },
+   "Aegean": {
+    "share": 0.4187296523478729,
+    "r": -0.8831370859376826,
+    "slope": -1.0235694867975005,
+    "n": 8
+   },
+   "Mediterranean": {
+    "share": -0.069792091658452,
+    "r": 0.1893526540801022,
+    "slope": 0.17546744367968523,
+    "n": 13
+   }
+  }
+ },
+ "within_sea": {
+  "Black Sea": {
+   "logA_null": {
+    "rho_p": -0.3147046864378722,
+    "p_FL": 0.3457,
+    "p_rot": 0.375,
+    "n": 12,
+    "fisher_lo": -0.7198349326194681,
+    "fisher_hi": 0.25034873799549917
+   },
+   "logA_season": {
+    "rho_p": -0.3201871391528938,
+    "p_FL": 0.3306,
+    "p_rot": 0.5,
+    "n": 12,
+    "fisher_lo": -0.7227597606637888,
+    "fisher_hi": 0.24462532326914668
+   },
+   "theta_Q": {
+    "rho_p": -0.7443966862319116,
+    "p_FL": 0.0097,
+    "p_rot": 0.041666666666666664,
+    "n": 12,
+    "fisher_lo": -0.9124243905977756,
+    "fisher_hi": -0.3615997756749913
+   }
+  },
+  "Aegean": {
+   "logA_null": {
+    "rho_p": 0.704921519723397,
+    "p_FL": 0.0673,
+    "p_rot": 0.375,
+    "n": 8,
+    "fisher_lo": 0.05453552639611161,
+    "fisher_hi": 0.9353394432539952
+   },
+   "logA_season": {
+    "rho_p": -0.22768962112204738,
+    "p_FL": 0.6258,
+    "p_rot": 0.8125,
+    "n": 8,
+    "fisher_lo": -0.7834254622933238,
+    "fisher_hi": 0.5303811943328255
+   },
+   "theta_Q": {
+    "rho_p": -0.9174634218511291,
+    "p_FL": 0.0047,
+    "p_rot": 0.125,
+    "n": 8,
+    "fisher_lo": -0.9835181974447529,
+    "fisher_hi": -0.6353467575312336
+   }
+  },
+  "Mediterranean": {
+   "logA_null": {
+    "rho_p": 0.030760191301088764,
+    "p_FL": 0.9222,
+    "p_rot": 0.9615384615384616,
+    "n": 13,
+    "fisher_lo": -0.47577953143949187,
+    "fisher_hi": 0.5219778379242402
+   },
+   "logA_season": {
+    "rho_p": 0.2160233621620157,
+    "p_FL": 0.5039,
+    "p_rot": 0.46153846153846156,
+    "n": 13,
+    "fisher_lo": -0.31744527304989334,
+    "fisher_hi": 0.6456282897227351
+   },
+   "theta_Q": {
+    "rho_p": 0.16233475240419135,
+    "p_FL": 0.6024,
+    "p_rot": 0.6538461538461539,
+    "n": 13,
+    "fisher_lo": -0.36660978661413157,
+    "fisher_hi": 0.6119721430819245
+   }
+  }
+ },
+ "sensitivities": {
+  "R1": {
+   "logA_null": {
+    "rho_p": -5.173869952859033e-06,
+    "p_FL": 0.9999,
+    "p_rot": 1.0,
+    "q_BH": 0.9999,
+    "n": 35,
+    "meets_block_rule": 1,
+    "changes_reading": 1,
+    "substantive_change": 0
+   },
+   "logA_season": {
+    "rho_p": -0.14803321771456374,
+    "p_FL": 0.4328,
+    "p_rot": 0.5498798076923077,
+    "q_BH": 0.8656,
+    "n": 35,
+    "meets_block_rule": 1,
+    "changes_reading": 0,
+    "substantive_change": 0
+   }
+  },
+  "R3": {
+   "logA_null": {
+    "rho_p": 0.12172956675705139,
+    "p_FL": 0.6072,
+    "p_rot": 0.5492063492063493,
+    "q_BH": 0.6614,
+    "n": 21,
+    "meets_block_rule": 1,
+    "changes_reading": 0,
+    "substantive_change": 0
+   },
+   "logA_season": {
+    "rho_p": 0.10904674224366812,
+    "p_FL": 0.6614,
+    "p_rot": 0.6444444444444445,
+    "q_BH": 0.6614,
+    "n": 21,
+    "meets_block_rule": 1,
+    "changes_reading": 1,
+    "substantive_change": 1
+   }
+  },
+  "R4": {
+   "logA_null": {
+    "rho_p": 0.011181939626026685,
+    "p_FL": 0.9539,
+    "p_rot": 0.9655448717948718,
+    "q_BH": 0.9539,
+    "n": 33,
+    "meets_block_rule": 1,
+    "changes_reading": 0,
+    "substantive_change": 0
+   },
+   "logA_season": {
+    "rho_p": -0.08608073017824622,
+    "p_FL": 0.657,
+    "p_rot": 0.7327724358974359,
+    "q_BH": 0.9539,
+    "n": 33,
+    "meets_block_rule": 1,
+    "changes_reading": 0,
+    "substantive_change": 0
+   }
+  },
+  "R5": {
+   "logA_null": {
+    "rho_p": 0.0413112338493278,
+    "p_FL": 0.8298,
+    "p_rot": 0.8569711538461539,
+    "q_BH": 0.8298,
+    "n": 33,
+    "meets_block_rule": 1,
+    "changes_reading": 0,
+    "substantive_change": 0
+   },
+   "logA_season": {
+    "rho_p": -0.11908323844314722,
+    "p_FL": 0.5312,
+    "p_rot": 0.6422275641025641,
+    "q_BH": 0.8298,
+    "n": 33,
+    "meets_block_rule": 1,
+    "changes_reading": 0,
+    "substantive_change": 0
+   }
+  },
+  "R7": {
+   "logA_null": {
+    "rho_p": 0.18021935001731718,
+    "p_FL": 0.3724,
+    "p_rot": 0.4735576923076923,
+    "q_BH": 0.7448,
+    "n": 33,
+    "meets_block_rule": 1,
+    "changes_reading": 0,
+    "substantive_change": 0
+   },
+   "logA_season": {
+    "rho_p": -0.0038854024420461077,
+    "p_FL": 0.9851,
+    "p_rot": 0.9883814102564102,
+    "q_BH": 0.9851,
+    "n": 33,
+    "meets_block_rule": 1,
+    "changes_reading": 0,
+    "substantive_change": 0
+   }
+  }
+ },
+ "r3": {
+  "mouths": 28,
+  "blocks": 21
+ },
+ "reading": {
+  "logA_null": {
+   "substantive": [],
+   "flag_only": [
+    "R1"
+   ]
+  },
+  "logA_season": {
+   "substantive": [
+    "R3"
+   ],
+   "flag_only": []
+  }
+ },
+ "review_status": {
+  "logA_null": "uninformative (reliability ratio -1.530 <= 0; bootstrap variance 2.53 times the between-block variance)",
+  "logA_season": "not detectable; attenuated MDE 0.582; substantive sensitivity changes ['R3']",
+  "theta_Q": "detected under the two-sided rule with the sign opposite to the pre-registered expectation (as in v1)"
+ },
+ "power": {
+  "n": 33,
+  "k": 3,
+  "mde_a05": 0.49235588997361723,
+  "mde_a025": 0.5322850887470398,
+  "r_crit_a05": 0.3610069077332332,
+  "r_crit_a025": 0.40853860750075893
+ },
+ "wording": {
+  "Family 3 f_D logA_null": "Uninformative: the P3 water-year bootstrap variance of the block means of ln A_null is 2.53 times their variance between blocks (reliability ratio −1.53), so the between-block differences lie within the estimation noise and no correlation can be detected; partial Spearman rho = 0.02, 90 % sampling interval −0.29 to 0.32. Not 'no effect' and not 'not detectable'.",
+  "Family 3 f_D logA_season": "No association of the shallow or swelling-clay soil share with ln A_season was detectable with 33 blocks (partial Spearman rho = −0.14, 90 % sampling interval −0.43 to 0.17; minimum detectable effect about 0.49 at 80 % power, 0.58 after attenuation by the noise of the block responses).",
+  "positive control theta_Q (P3 blocks)": "On the 33 blocks of the P3 analysis the shallow or swelling-clay soil share was associated with the discharge extremal index theta_Q (partial Spearman rho = −0.56, 90 % sampling interval −0.74 to −0.31, band −0.64 to −0.40, Freedman-Lane p = 0.002, rotation p = 0.008); the observed sign is negative, opposite to the positive sign expected in design note 12.5 (within-sea residual r: Black Sea −0.77, Aegean −0.88, Mediterranean 0.19). As for Family 1, a control detected with the sign opposite to the expectation does not confirm that f_D marks quick-responding catchments; whether it makes Family 3 informative is an author decision.",
+  "Family 4 f_dry": "Not tested: f_dry fails the testability gate on the P3 blocks (5 of 33 blocks at a share of 0.05 or more, variance inflation factor 1.53); Family 4 is empty."
+ },
+ "wording_rule": "templates of design note 12.6 with the review rules of script 113: 'uninformative' when the attenuated MDE is 1 or more; 'not detectable' otherwise when not detected, with the Fisher-z interval and the MDE; never 'no effect'; the soil share marks a catchment type; the author writes the text; Table 4 and Figure 10 are unchanged",
+ "label": {
+  "f_D": "shallow or swelling-clay soil share",
+  "note": "label of the review of 26 September 2026 (script 113); class D and the lookup unchanged"
+ },
+ "checks": [
+  {
+   "check": "P3 table from the real run (meta: synthetic_input false, g2_decision GO, gate real, pairs ['Q_TWLd', 'Q_S'])",
+   "ok": true,
+   "detail": "script code/80_p2_run_jrp.py, version 80_p2_run_jrp v7 (25 September 2026, gate G2: plan v5 through runner v7, inner-null count 1,000 of the author), created 2026-09-26 11:09:41, SHA-256 e293f78ce389f535"
+  },
+  {
+   "check": "S00 Q_TWLd 1yr combined rows: 59, one per set A mouth, in the mouth order of the table",
+   "ok": true,
+   "detail": "59 rows"
+  },
+  {
+   "check": "block and sea of every P3 row equal the S00 rows of the P2 mouth table (blocks of 3.7)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "upland_km2 of the P3 rows equals the master table",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A_null = T_AND_null / T_AND and A_season = T_AND_season / T_AND at every mouth (relative 1e-9)",
+   "ok": true,
+   "detail": "max relative differences 9.2e-12 and 5.6e-12"
+  },
+  {
+   "check": "B_boot 1,000 at every row",
+   "ok": true,
+   "detail": "[1000]"
+  },
+  {
+   "check": "P3 checkpoints: one configuration, kind and spec hash, equal to the S00 engine record of the run summary",
+   "ok": true,
+   "detail": "config_int 554378896, spec_hash 7dd9c611a2f29773f29bce68312d206f0e4da79b"
+  },
+  {
+   "check": "p2lib.jrp.jrp_bands of the unpacked replicates reproduces A_null_lo/hi and A_season_lo/hi of the table at all 59 mouths (relative 1e-09; fixes the layout and the mouth order of the checkpoints)",
+   "ok": true,
+   "detail": "max relative differences {'logA_null': '4.6e-12', 'logA_season': '4.8e-12'}"
+  },
+  {
+   "check": "block rule of 12.7: at least 20 blocks outside the Marmara and at least 4 per sea",
+   "ok": true,
+   "detail": "33 blocks remain outside the Marmara (Black Sea 12 of 18, Aegean 8 of 8, Mediterranean 13 of 13); Marmara 2 of 4; blocks dropped entirely: [0, 4, 10, 11, 12, 13, 14, 20]"
+  },
+  {
+   "check": "theta_Q of the remaining mouths equals the S00 mouth frame of script 110 (P2 bootstrap mouth order)",
+   "ok": true,
+   "detail": "max 0"
+  },
+  {
+   "check": "v2 holds the 105 rows of v1 unchanged in every v1 column (read back as text) and empty in the new columns",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "runtime_s": 3.6,
+ "python": "3.14.7",
+ "numpy": "2.5.2",
+ "pandas": "3.0.5"
+}

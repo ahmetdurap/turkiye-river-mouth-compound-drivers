@@ -1,0 +1,4219 @@
+{
+ "created": "2026-09-11 11:21:31",
+ "script": "code/73_p2_lagoon_candidates.py",
+ "task": "P1c",
+ "trial": false,
+ "g0": {
+  "date": "2026-09-11",
+  "spec": "design_spec_paper2_2026-09-11_r3.md",
+  "decisions": "D1 to D21 accepted as proposed (section 9)",
+  "schedule_D9": "P0 and P1 run now; P2 onward only after the author reports that companion reconstruction has been submitted"
+ },
+ "rule": "D21 (spec r3 3.5): lagoon_candidate_p1c = 1 when a densified point of the last 10 km of the HydroRIVERS main stem lies on an enclosed water body of the project land mask; enclosed = not reached from the open sea by 2 x 2 water blocks (passages one pixel wide, narrower than 500 m at 15 arcsec, stop them), at least one 2 x 2 block; lagoon if 8-connected to the open sea, lake otherwise",
+ "parameters": {
+  "trial": false,
+  "stem_km": 10.0,
+  "beside_km": 5.0,
+  "nearest_km": 25.0,
+  "window_km": 30.0,
+  "seed_inside_km": 3.0,
+  "step_km": 0.05
+ },
+ "implementation_choices_for_g1_review": [
+  "The 500 m inlet rule is applied at mask resolution: at 15 arcsec a passage below 500 m is one pixel wide and a passage of two pixels is 690 to 926 m wide, so passages between 500 and about 690 m cannot be represented (all are two pixels or more, so they pass).",
+  "A body must hold a 2 x 2 block of water (about 0.7 km2 or more); narrower water (river channels resolved in the mask, fringes, inlets) is not a body. This separates water bodies from channels; it is not stated in the spec.",
+  "Main stem = upstream reach with the largest UPLAND_SKM at each confluence (HydroRIVERS has no main-stem attribute); the 10 km are measured along the HydroRIVERS polylines from the downstream end of the outlet reach, without extension to the mask coastline.",
+  "A crossing of any length counts; the crossing length is reported so that the author can judge short crossings.",
+  "'Beside' uses a 5 km distance from the stem section and 'nearest' a 25 km radius around the mouth; both only describe geometry.",
+  "The 230 m sensitivity uses 3 x 3 blocks (passages up to 463 m north-south and 340 to 380 m east-west stop them; three pixels pass) in a 30 km window, seeded 3 km inside the project open sea; bodies that reach the window edge are flagged."
+ ],
+ "inputs": {
+  "mask": "<M2L_ROOT>/cache_coastmask.npz",
+  "emodnet_tif": "<EXTERNAL_ROOT>/bathymetry/emodnet/data/emodnet_dtm_230m.tif",
+  "hydrorivers": "<P1_ROOT>/HydroRIVERS_v10_eu_shp/HydroRIVERS_v10_eu.shp",
+  "reach_table": "<P1_ROOT>/cache/reach_table.npz",
+  "master_table": "<P2_ROOT>/tables/p2_outlets_master_v1.csv"
+ },
+ "outputs": {
+  "csv": "<P2_ROOT>/tables/p2_lagoon_candidates_v1.csv",
+  "meta": "<P2_ROOT>/tables/p2_lagoon_candidates_v1_meta.json",
+  "master_v2": "<P2_ROOT>/tables/p2_outlets_master_v2.csv",
+  "master_v2_meta": "<P2_ROOT>/tables/p2_outlets_master_v2_meta.json",
+  "log": "<P2_ROOT>/logs/73_p2_lagoon_candidates.log"
+ },
+ "checks": {
+  "body_type_consistent": {
+   "mixed_bodies": []
+  },
+  "project_mask": {
+   "key": "24.4_45.0_33.8_48.4",
+   "shape": [
+    3504,
+    4944
+   ],
+   "water_components_8_connected": 3051,
+   "block_components_2x2": 1642,
+   "open_sea_block_components": [
+    1,
+    132
+   ],
+   "open_sea_pixels": 5295410,
+   "enclosed_bodies": 1640,
+   "lagoon_bodies": 1133,
+   "lake_bodies": 507,
+   "straits_open": true,
+   "seed_points_in_open_sea": true
+  },
+  "pixel_size_m": {
+   "project_15_arcsec": {
+    "north_south": 463.3,
+    "east_west_at_35.5N": 377.2,
+    "east_west_at_42.5N": 341.6
+   },
+   "native_emodnet_230m": {
+    "north_south": 231.7,
+    "east_west_at_35.5N": 188.6,
+    "east_west_at_42.5N": 170.8
+   }
+  },
+  "main_stems": {
+   "record_id_mismatch": [],
+   "mouth_vertex_mismatch": [],
+   "junction_mismatch": [],
+   "short_stems": [
+    {
+     "hyriv": 20559574,
+     "traced_km": 5.611
+    }
+   ]
+  },
+  "csv_writer_reproduces_v1_bytes": true,
+  "master_v2_identity": {
+   "rows": 77,
+   "columns": 78,
+   "cells_changed": 77,
+   "changed_only_lagoon_candidate_p1c": true,
+   "header_identical": true
+  }
+ },
+ "counts": {
+  "rows": 131,
+  "candidates": {
+   "set_c": 8,
+   "set_b": 2,
+   "set_a_pre_g1": 1
+  },
+  "e230_candidates": {
+   "set_c": 6,
+   "set_b": 2,
+   "set_a_pre_g1": 1
+  }
+ },
+ "candidates": {
+  "set_c": [
+   {
+    "hyriv": 20559303,
+    "name": "",
+    "sea_r2": "Black Sea"
+   },
+   {
+    "hyriv": 20559574,
+    "name": "",
+    "sea_r2": "Black Sea"
+   },
+   {
+    "hyriv": 20561290,
+    "name": "Enguri",
+    "sea_r2": "Black Sea"
+   },
+   {
+    "hyriv": 20565620,
+    "name": "Rioni",
+    "sea_r2": "Black Sea"
+   },
+   {
+    "hyriv": 20571457,
+    "name": "",
+    "sea_r2": "Black Sea"
+   },
+   {
+    "hyriv": 20591931,
+    "name": "",
+    "sea_r2": "Aegean"
+   },
+   {
+    "hyriv": 20680532,
+    "name": "Koycegiz",
+    "sea_r2": "Mediterranean"
+   },
+   {
+    "hyriv": 20681925,
+    "name": "Seyhan",
+    "sea_r2": "Mediterranean"
+   }
+  ],
+  "set_b": [
+   {
+    "hyriv": 20680532,
+    "name": "Koycegiz",
+    "sea_r2": "Mediterranean"
+   },
+   {
+    "hyriv": 20681925,
+    "name": "Seyhan",
+    "sea_r2": "Mediterranean"
+   }
+  ],
+  "set_a_pre_g1": [
+   {
+    "hyriv": 20681925,
+    "name": "Seyhan",
+    "sea_r2": "Mediterranean"
+   }
+  ]
+ },
+ "e230_candidates": {
+  "set_c": [
+   {
+    "hyriv": 20559303,
+    "name": ""
+   },
+   {
+    "hyriv": 20559574,
+    "name": ""
+   },
+   {
+    "hyriv": 20565620,
+    "name": "Rioni"
+   },
+   {
+    "hyriv": 20591931,
+    "name": ""
+   },
+   {
+    "hyriv": 20644244,
+    "name": "Gediz"
+   },
+   {
+    "hyriv": 20680532,
+    "name": "Koycegiz"
+   }
+  ],
+  "set_b": [
+   {
+    "hyriv": 20644244,
+    "name": "Gediz"
+   },
+   {
+    "hyriv": 20680532,
+    "name": "Koycegiz"
+   }
+  ],
+  "set_a_pre_g1": [
+   {
+    "hyriv": 20644244,
+    "name": "Gediz"
+   }
+  ]
+ },
+ "e230_differs_from_project_mask": [
+  {
+   "hyriv": 20561290,
+   "name": "Enguri",
+   "project": 1,
+   "e230": 0
+  },
+  {
+   "hyriv": 20571457,
+   "name": "",
+   "project": 1,
+   "e230": 0
+  },
+  {
+   "hyriv": 20644244,
+   "name": "Gediz",
+   "project": 0,
+   "e230": 1
+  },
+  {
+   "hyriv": 20681925,
+   "name": "Seyhan",
+   "project": 1,
+   "e230": 0
+  }
+ ],
+ "spec_named_deltas": {
+  "20680532 Koycegiz": {
+   "name": "Koycegiz",
+   "set_a": "0",
+   "set_b": "1",
+   "candidate": 1,
+   "crossed": [
+    {
+     "id": 46,
+     "type": "lagoon_body",
+     "area_km2": 0.516,
+     "stem_km_inside": 0.785,
+     "first_entry_km": 0.0
+    },
+    {
+     "id": 52,
+     "type": "lake_body",
+     "area_km2": 50.63,
+     "stem_km_inside": 1.511,
+     "first_entry_km": 8.513
+    }
+   ],
+   "beside": [
+    {
+     "id": 43,
+     "type": "lagoon_body",
+     "area_km2": 0.688,
+     "stem_km": 0.371
+    },
+    {
+     "id": 42,
+     "type": "lagoon_body",
+     "area_km2": 0.859,
+     "stem_km": 1.187
+    },
+    {
+     "id": 47,
+     "type": "lagoon_body",
+     "area_km2": 0.687,
+     "stem_km": 1.555
+    },
+    {
+     "id": 39,
+     "type": "lagoon_body",
+     "area_km2": 2.75,
+     "stem_km": 2.274
+    }
+   ],
+   "nearest": {
+    "id": 46,
+    "type": "lagoon_body",
+    "area_km2": 0.516,
+    "mouth_km": 0.0,
+    "stem_km": 0.0
+   },
+   "mouth_pixel": "lagoon_body",
+   "mouth_nearest_water": "lagoon_body",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 23204,
+    "stem_km_land": 5.068,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 1.267,
+    "stem_km_narrow": 3.664,
+    "crossed_n": 1,
+    "crossed_types": "lake_body",
+    "crossed_max_area": 51.101,
+    "candidate": 1,
+    "nearest_stem_km": 0.0,
+    "nearest_type": "lake_body",
+    "nearest_area": 51.101,
+    "beside_n": 4,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": 0,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20688755 Goksu": {
+   "name": "Goksu",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 47500,
+    "stem_km_land": 9.655,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.345,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20681925 Seyhan": {
+   "name": "Seyhan",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 1,
+   "crossed": [
+    {
+     "id": 35,
+     "type": "lagoon_body",
+     "area_km2": 1.032,
+     "stem_km_inside": 0.594,
+     "first_entry_km": 0.81
+    }
+   ],
+   "beside": [
+    {
+     "id": 37,
+     "type": "lagoon_body",
+     "area_km2": 0.688,
+     "stem_km": 1.188
+    }
+   ],
+   "nearest": {
+    "id": 35,
+    "type": "lagoon_body",
+    "area_km2": 1.032,
+    "mouth_km": 0.927,
+    "stem_km": 0.0
+   },
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 38006,
+    "stem_km_land": 5.971,
+    "stem_km_open_sea": 0.255,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 3.774,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 4.933,
+    "nearest_type": "lake_body",
+    "nearest_area": 4.512,
+    "beside_n": 1,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20684612 Ceyhan": {
+   "name": "Ceyhan",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 33,
+    "type": "lagoon_body",
+    "area_km2": 0.688,
+    "mouth_km": 16.105,
+    "stem_km": 8.187
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 44409,
+    "stem_km_land": 9.678,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.322,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 8.239,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.645,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20644244 Gediz": {
+   "name": "Gediz",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 106,
+     "type": "lagoon_body",
+     "area_km2": 0.839,
+     "stem_km": 1.719
+    },
+    {
+     "id": 107,
+     "type": "lagoon_body",
+     "area_km2": 0.671,
+     "stem_km": 2.283
+    },
+    {
+     "id": 103,
+     "type": "lagoon_body",
+     "area_km2": 1.007,
+     "stem_km": 3.434
+    },
+    {
+     "id": 105,
+     "type": "lagoon_body",
+     "area_km2": 4.027,
+     "stem_km": 3.434
+    }
+   ],
+   "nearest": {
+    "id": 106,
+    "type": "lagoon_body",
+    "area_km2": 0.839,
+    "mouth_km": 1.719,
+    "stem_km": 1.719
+   },
+   "mouth_pixel": "narrow_water_sea_connected",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 19213,
+    "stem_km_land": 7.964,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.882,
+    "stem_km_narrow": 1.154,
+    "crossed_n": 1,
+    "crossed_types": "lagoon_body",
+    "crossed_max_area": 0.377,
+    "candidate": 1,
+    "nearest_stem_km": 0.0,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.377,
+    "beside_n": 3,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": 0,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20666197 Buyuk Menderes": {
+   "name": "Buyuk Menderes",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 76,
+     "type": "lagoon_body",
+     "area_km2": 19.901,
+     "stem_km": 1.853
+    }
+   ],
+   "nearest": {
+    "id": 76,
+    "type": "lagoon_body",
+    "area_km2": 19.901,
+    "mouth_km": 1.853,
+    "stem_km": 1.853
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_isolated",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 24289,
+    "stem_km_land": 8.74,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 1.26,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 2.085,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 19.773,
+    "beside_n": 3,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20576932 Kizilirmak": {
+   "name": "Kizilirmak",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 154,
+     "type": "lagoon_body",
+     "area_km2": 0.962,
+     "stem_km": 4.711
+    }
+   ],
+   "nearest": {
+    "id": 154,
+    "type": "lagoon_body",
+    "area_km2": 0.962,
+    "mouth_km": 4.741,
+    "stem_km": 4.711
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 58443,
+    "stem_km_land": 9.157,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.843,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 4.851,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 1.563,
+    "beside_n": 1,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20583911 Yesilirmak": {
+   "name": "Yesilirmak",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 148,
+    "type": "lake_body",
+    "area_km2": 1.29,
+    "mouth_km": 23.927,
+    "stem_km": 19.95
+   },
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 50350,
+    "stem_km_land": 8.978,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 1.022,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 19.362,
+    "nearest_type": "lake_body",
+    "nearest_area": 0.363,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  }
+ },
+ "mouths_with_bodies_beside": {
+  "20559574 ": [
+   {
+    "id": 205,
+    "type": "lagoon_body",
+    "area_km2": 4.429,
+    "stem_km": 3.667
+   },
+   {
+    "id": 204,
+    "type": "lagoon_body",
+    "area_km2": 0.475,
+    "stem_km": 3.85
+   }
+  ],
+  "20560290 Mandra-Burgas": [
+   {
+    "id": 202,
+    "type": "lake_body",
+    "area_km2": 27.064,
+    "stem_km": 3.094
+   }
+  ],
+  "20561290 Enguri": [
+   {
+    "id": 197,
+    "type": "lagoon_body",
+    "area_km2": 4.123,
+    "stem_km": 1.976
+   },
+   {
+    "id": 196,
+    "type": "lagoon_body",
+    "area_km2": 0.634,
+    "stem_km": 4.17
+   }
+  ],
+  "20564051 Khobi": [
+   {
+    "id": 185,
+    "type": "lagoon_body",
+    "area_km2": 2.7,
+    "stem_km": 0.463
+   },
+   {
+    "id": 184,
+    "type": "lake_body",
+    "area_km2": 2.224,
+    "stem_km": 0.927
+   },
+   {
+    "id": 179,
+    "type": "lagoon_body",
+    "area_km2": 12.398,
+    "stem_km": 1.39
+   },
+   {
+    "id": 186,
+    "type": "lagoon_body",
+    "area_km2": 1.905,
+    "stem_km": 2.12
+   },
+   {
+    "id": 181,
+    "type": "lagoon_body",
+    "area_km2": 2.225,
+    "stem_km": 2.801
+   },
+   {
+    "id": 188,
+    "type": "lagoon_body",
+    "area_km2": 0.953,
+    "stem_km": 2.801
+   },
+   {
+    "id": 183,
+    "type": "lake_body",
+    "area_km2": 0.636,
+    "stem_km": 3.243
+   },
+   {
+    "id": 187,
+    "type": "lagoon_body",
+    "area_km2": 2.54,
+    "stem_km": 3.243
+   },
+   {
+    "id": 189,
+    "type": "lake_body",
+    "area_km2": 0.952,
+    "stem_km": 3.841
+   },
+   {
+    "id": 182,
+    "type": "lagoon_body",
+    "area_km2": 0.954,
+    "stem_km": 4.084
+   },
+   {
+    "id": 191,
+    "type": "lagoon_body",
+    "area_km2": 0.794,
+    "stem_km": 4.17
+   },
+   {
+    "id": 190,
+    "type": "lagoon_body",
+    "area_km2": 0.635,
+    "stem_km": 4.295
+   },
+   {
+    "id": 193,
+    "type": "lagoon_body",
+    "area_km2": 0.952,
+    "stem_km": 4.633
+   },
+   {
+    "id": 180,
+    "type": "lagoon_body",
+    "area_km2": 0.636,
+    "stem_km": 4.646
+   },
+   {
+    "id": 192,
+    "type": "lagoon_body",
+    "area_km2": 0.476,
+    "stem_km": 4.684
+   }
+  ],
+  "20565620 Rioni": [
+   {
+    "id": 169,
+    "type": "lagoon_body",
+    "area_km2": 1.591,
+    "stem_km": 0.463
+   },
+   {
+    "id": 173,
+    "type": "lagoon_body",
+    "area_km2": 0.954,
+    "stem_km": 0.463
+   },
+   {
+    "id": 174,
+    "type": "lagoon_body",
+    "area_km2": 0.636,
+    "stem_km": 0.463
+   },
+   {
+    "id": 179,
+    "type": "lagoon_body",
+    "area_km2": 12.398,
+    "stem_km": 0.463
+   },
+   {
+    "id": 171,
+    "type": "lagoon_body",
+    "area_km2": 0.636,
+    "stem_km": 0.577
+   },
+   {
+    "id": 172,
+    "type": "lagoon_body",
+    "area_km2": 0.636,
+    "stem_km": 0.927
+   },
+   {
+    "id": 176,
+    "type": "lagoon_body",
+    "area_km2": 1.59,
+    "stem_km": 0.988
+   },
+   {
+    "id": 168,
+    "type": "lagoon_body",
+    "area_km2": 3.023,
+    "stem_km": 1.385
+   },
+   {
+    "id": 180,
+    "type": "lagoon_body",
+    "area_km2": 0.636,
+    "stem_km": 1.55
+   },
+   {
+    "id": 170,
+    "type": "lagoon_body",
+    "area_km2": 0.636,
+    "stem_km": 1.953
+   },
+   {
+    "id": 178,
+    "type": "lagoon_body",
+    "area_km2": 0.636,
+    "stem_km": 2.306
+   },
+   {
+    "id": 181,
+    "type": "lagoon_body",
+    "area_km2": 2.225,
+    "stem_km": 3.315
+   },
+   {
+    "id": 182,
+    "type": "lagoon_body",
+    "area_km2": 0.954,
+    "stem_km": 3.706
+   },
+   {
+    "id": 167,
+    "type": "lagoon_body",
+    "area_km2": 0.637,
+    "stem_km": 3.907
+   },
+   {
+    "id": 166,
+    "type": "lagoon_body",
+    "area_km2": 0.637,
+    "stem_km": 4.084
+   }
+  ],
+  "20569047 Supsa": [
+   {
+    "id": 159,
+    "type": "lagoon_body",
+    "area_km2": 0.638,
+    "stem_km": 2.317
+   },
+   {
+    "id": 158,
+    "type": "lagoon_body",
+    "area_km2": 0.638,
+    "stem_km": 2.529
+   },
+   {
+    "id": 160,
+    "type": "lagoon_body",
+    "area_km2": 1.275,
+    "stem_km": 3.523
+   }
+  ],
+  "20571457 ": [
+   {
+    "id": 156,
+    "type": "lake_body",
+    "area_km2": 0.639,
+    "stem_km": 4.646
+   }
+  ],
+  "20576932 Kizilirmak": [
+   {
+    "id": 154,
+    "type": "lagoon_body",
+    "area_km2": 0.962,
+    "stem_km": 4.711
+   }
+  ],
+  "20586462 ": [
+   {
+    "id": 147,
+    "type": "lagoon_body",
+    "area_km2": 0.968,
+    "stem_km": 0.927
+   }
+  ],
+  "20591931 ": [
+   {
+    "id": 134,
+    "type": "lagoon_body",
+    "area_km2": 1.459,
+    "stem_km": 2.78
+   }
+  ],
+  "20593006 ": [
+   {
+    "id": 135,
+    "type": "lake_body",
+    "area_km2": 1.296,
+    "stem_km": 3.127
+   }
+  ],
+  "20605822 Susurluk": [
+   {
+    "id": 127,
+    "type": "lagoon_body",
+    "area_km2": 1.962,
+    "stem_km": 0.582
+   },
+   {
+    "id": 126,
+    "type": "lagoon_body",
+    "area_km2": 0.818,
+    "stem_km": 1.156
+   }
+  ],
+  "20607896 Gonen": [
+   {
+    "id": 125,
+    "type": "lagoon_body",
+    "area_km2": 0.655,
+    "stem_km": 2.169
+   }
+  ],
+  "20639291 ": [
+   {
+    "id": 109,
+    "type": "lagoon_body",
+    "area_km2": 1.003,
+    "stem_km": 0.361
+   },
+   {
+    "id": 111,
+    "type": "lagoon_body",
+    "area_km2": 4.178,
+    "stem_km": 4.275
+   }
+  ],
+  "20644244 Gediz": [
+   {
+    "id": 106,
+    "type": "lagoon_body",
+    "area_km2": 0.839,
+    "stem_km": 1.719
+   },
+   {
+    "id": 107,
+    "type": "lagoon_body",
+    "area_km2": 0.671,
+    "stem_km": 2.283
+   },
+   {
+    "id": 103,
+    "type": "lagoon_body",
+    "area_km2": 1.007,
+    "stem_km": 3.434
+   },
+   {
+    "id": 105,
+    "type": "lagoon_body",
+    "area_km2": 4.027,
+    "stem_km": 3.434
+   }
+  ],
+  "20666197 Buyuk Menderes": [
+   {
+    "id": 76,
+    "type": "lagoon_body",
+    "area_km2": 19.901,
+    "stem_km": 1.853
+   }
+  ],
+  "20680532 Koycegiz": [
+   {
+    "id": 43,
+    "type": "lagoon_body",
+    "area_km2": 0.688,
+    "stem_km": 0.371
+   },
+   {
+    "id": 42,
+    "type": "lagoon_body",
+    "area_km2": 0.859,
+    "stem_km": 1.187
+   },
+   {
+    "id": 47,
+    "type": "lagoon_body",
+    "area_km2": 0.687,
+    "stem_km": 1.555
+   },
+   {
+    "id": 39,
+    "type": "lagoon_body",
+    "area_km2": 2.75,
+    "stem_km": 2.274
+   }
+  ],
+  "20681412 Berdan": [
+   {
+    "id": 37,
+    "type": "lagoon_body",
+    "area_km2": 0.688,
+    "stem_km": 0.927
+   },
+   {
+    "id": 40,
+    "type": "lake_body",
+    "area_km2": 4.469,
+    "stem_km": 1.206
+   },
+   {
+    "id": 35,
+    "type": "lagoon_body",
+    "area_km2": 1.032,
+    "stem_km": 2.162
+   },
+   {
+    "id": 44,
+    "type": "lake_body",
+    "area_km2": 0.688,
+    "stem_km": 4.149
+   }
+  ],
+  "20681925 Seyhan": [
+   {
+    "id": 37,
+    "type": "lagoon_body",
+    "area_km2": 0.688,
+    "stem_km": 1.188
+   }
+  ]
+ },
+ "mouths_whose_nearest_water_pixel_is_a_body": [
+  {
+   "hyriv": 20559303,
+   "name": "",
+   "mouth_pixel": "lake_body",
+   "nearest_water": "lake_body"
+  },
+  {
+   "hyriv": 20639291,
+   "name": "",
+   "mouth_pixel": "land",
+   "nearest_water": "lagoon_body"
+  },
+  {
+   "hyriv": 20680532,
+   "name": "Koycegiz",
+   "mouth_pixel": "lagoon_body",
+   "nearest_water": "lagoon_body"
+  }
+ ],
+ "per_mouth": {
+  "20559303": {
+   "name": "",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 1,
+   "crossed": [
+    {
+     "id": 202,
+     "type": "lake_body",
+     "area_km2": 27.064,
+     "stem_km_inside": 4.289,
+     "first_entry_km": 0.0
+    },
+    {
+     "id": 203,
+     "type": "lake_body",
+     "area_km2": 0.633,
+     "stem_km_inside": 0.683,
+     "first_entry_km": 4.313
+    }
+   ],
+   "beside": [],
+   "nearest": {
+    "id": 202,
+    "type": "lake_body",
+    "area_km2": 27.064,
+    "mouth_km": 0.0,
+    "stem_km": 0.0
+   },
+   "mouth_pixel": "lake_body",
+   "mouth_nearest_water": "lake_body",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 4422,
+    "stem_km_land": 5.174,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 4.241,
+    "stem_km_narrow": 0.585,
+    "crossed_n": 2,
+    "crossed_types": "lake_body",
+    "crossed_max_area": 25.086,
+    "candidate": 1,
+    "nearest_stem_km": 0.0,
+    "nearest_type": "lake_body",
+    "nearest_area": 25.086,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": 0,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20559574": {
+   "name": "",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 1,
+   "crossed": [
+    {
+     "id": 202,
+     "type": "lake_body",
+     "area_km2": 27.064,
+     "stem_km_inside": 4.747,
+     "first_entry_km": 0.888
+    }
+   ],
+   "beside": [
+    {
+     "id": 205,
+     "type": "lagoon_body",
+     "area_km2": 4.429,
+     "stem_km": 3.667
+    },
+    {
+     "id": 204,
+     "type": "lagoon_body",
+     "area_km2": 0.475,
+     "stem_km": 3.85
+    }
+   ],
+   "nearest": {
+    "id": 202,
+    "type": "lake_body",
+    "area_km2": 27.064,
+    "mouth_km": 1.125,
+    "stem_km": 0.0
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 9492,
+    "stem_km_land": 0.913,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 4.451,
+    "stem_km_narrow": 0.247,
+    "crossed_n": 1,
+    "crossed_types": "lake_body",
+    "crossed_max_area": 25.086,
+    "candidate": 1,
+    "nearest_stem_km": 0.0,
+    "nearest_type": "lake_body",
+    "nearest_area": 25.086,
+    "beside_n": 3,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": 0,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20560290": {
+   "name": "Mandra-Burgas",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 202,
+     "type": "lake_body",
+     "area_km2": 27.064,
+     "stem_km": 3.094
+    }
+   ],
+   "nearest": {
+    "id": 202,
+    "type": "lake_body",
+    "area_km2": 27.064,
+    "mouth_km": 3.094,
+    "stem_km": 3.094
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 9888,
+    "stem_km_land": 9.712,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.288,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 3.167,
+    "nearest_type": "lake_body",
+    "nearest_area": 25.086,
+    "beside_n": 1,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20561290": {
+   "name": "Enguri",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 1,
+   "crossed": [
+    {
+     "id": 198,
+     "type": "lagoon_body",
+     "area_km2": 1.902,
+     "stem_km_inside": 0.342,
+     "first_entry_km": 1.69
+    },
+    {
+     "id": 200,
+     "type": "lagoon_body",
+     "area_km2": 1.743,
+     "stem_km_inside": 0.435,
+     "first_entry_km": 1.254
+    }
+   ],
+   "beside": [
+    {
+     "id": 197,
+     "type": "lagoon_body",
+     "area_km2": 4.123,
+     "stem_km": 1.976
+    },
+    {
+     "id": 196,
+     "type": "lagoon_body",
+     "area_km2": 0.634,
+     "stem_km": 4.17
+    }
+   ],
+   "nearest": {
+    "id": 198,
+    "type": "lagoon_body",
+    "area_km2": 1.902,
+    "mouth_km": 0.684,
+    "stem_km": 0.0
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 43478,
+    "stem_km_land": 7.265,
+    "stem_km_open_sea": 0.024,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 2.71,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 0.691,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.753,
+    "beside_n": 6,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20564051": {
+   "name": "Khobi",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 185,
+     "type": "lagoon_body",
+     "area_km2": 2.7,
+     "stem_km": 0.463
+    },
+    {
+     "id": 184,
+     "type": "lake_body",
+     "area_km2": 2.224,
+     "stem_km": 0.927
+    },
+    {
+     "id": 179,
+     "type": "lagoon_body",
+     "area_km2": 12.398,
+     "stem_km": 1.39
+    },
+    {
+     "id": 186,
+     "type": "lagoon_body",
+     "area_km2": 1.905,
+     "stem_km": 2.12
+    },
+    {
+     "id": 181,
+     "type": "lagoon_body",
+     "area_km2": 2.225,
+     "stem_km": 2.801
+    },
+    {
+     "id": 188,
+     "type": "lagoon_body",
+     "area_km2": 0.953,
+     "stem_km": 2.801
+    },
+    {
+     "id": 183,
+     "type": "lake_body",
+     "area_km2": 0.636,
+     "stem_km": 3.243
+    },
+    {
+     "id": 187,
+     "type": "lagoon_body",
+     "area_km2": 2.54,
+     "stem_km": 3.243
+    },
+    {
+     "id": 189,
+     "type": "lake_body",
+     "area_km2": 0.952,
+     "stem_km": 3.841
+    },
+    {
+     "id": 182,
+     "type": "lagoon_body",
+     "area_km2": 0.954,
+     "stem_km": 4.084
+    },
+    {
+     "id": 191,
+     "type": "lagoon_body",
+     "area_km2": 0.794,
+     "stem_km": 4.17
+    },
+    {
+     "id": 190,
+     "type": "lagoon_body",
+     "area_km2": 0.635,
+     "stem_km": 4.295
+    },
+    {
+     "id": 193,
+     "type": "lagoon_body",
+     "area_km2": 0.952,
+     "stem_km": 4.633
+    },
+    {
+     "id": 180,
+     "type": "lagoon_body",
+     "area_km2": 0.636,
+     "stem_km": 4.646
+    },
+    {
+     "id": 192,
+     "type": "lagoon_body",
+     "area_km2": 0.476,
+     "stem_km": 4.684
+    }
+   ],
+   "nearest": {
+    "id": 185,
+    "type": "lagoon_body",
+    "area_km2": 2.7,
+    "mouth_km": 1.384,
+    "stem_km": 0.463
+   },
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 39232,
+    "stem_km_land": 7.402,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 2.598,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 0.927,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.318,
+    "beside_n": 20,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20565620": {
+   "name": "Rioni",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 1,
+   "crossed": [
+    {
+     "id": 175,
+     "type": "lagoon_body",
+     "area_km2": 0.636,
+     "stem_km_inside": 0.484,
+     "first_entry_km": 5.45
+    },
+    {
+     "id": 177,
+     "type": "lagoon_body",
+     "area_km2": 1.272,
+     "stem_km_inside": 0.048,
+     "first_entry_km": 1.208
+    }
+   ],
+   "beside": [
+    {
+     "id": 169,
+     "type": "lagoon_body",
+     "area_km2": 1.591,
+     "stem_km": 0.463
+    },
+    {
+     "id": 173,
+     "type": "lagoon_body",
+     "area_km2": 0.954,
+     "stem_km": 0.463
+    },
+    {
+     "id": 174,
+     "type": "lagoon_body",
+     "area_km2": 0.636,
+     "stem_km": 0.463
+    },
+    {
+     "id": 179,
+     "type": "lagoon_body",
+     "area_km2": 12.398,
+     "stem_km": 0.463
+    },
+    {
+     "id": 171,
+     "type": "lagoon_body",
+     "area_km2": 0.636,
+     "stem_km": 0.577
+    },
+    {
+     "id": 172,
+     "type": "lagoon_body",
+     "area_km2": 0.636,
+     "stem_km": 0.927
+    },
+    {
+     "id": 176,
+     "type": "lagoon_body",
+     "area_km2": 1.59,
+     "stem_km": 0.988
+    },
+    {
+     "id": 168,
+     "type": "lagoon_body",
+     "area_km2": 3.023,
+     "stem_km": 1.385
+    },
+    {
+     "id": 180,
+     "type": "lagoon_body",
+     "area_km2": 0.636,
+     "stem_km": 1.55
+    },
+    {
+     "id": 170,
+     "type": "lagoon_body",
+     "area_km2": 0.636,
+     "stem_km": 1.953
+    },
+    {
+     "id": 178,
+     "type": "lagoon_body",
+     "area_km2": 0.636,
+     "stem_km": 2.306
+    },
+    {
+     "id": 181,
+     "type": "lagoon_body",
+     "area_km2": 2.225,
+     "stem_km": 3.315
+    },
+    {
+     "id": 182,
+     "type": "lagoon_body",
+     "area_km2": 0.954,
+     "stem_km": 3.706
+    },
+    {
+     "id": 167,
+     "type": "lagoon_body",
+     "area_km2": 0.637,
+     "stem_km": 3.907
+    },
+    {
+     "id": 166,
+     "type": "lagoon_body",
+     "area_km2": 0.637,
+     "stem_km": 4.084
+    }
+   ],
+   "nearest": {
+    "id": 177,
+    "type": "lagoon_body",
+    "area_km2": 1.272,
+    "mouth_km": 0.988,
+    "stem_km": 0.0
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 42574,
+    "stem_km_land": 5.723,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.891,
+    "stem_km_narrow": 3.386,
+    "crossed_n": 2,
+    "crossed_types": "lagoon_body",
+    "crossed_max_area": 4.969,
+    "candidate": 1,
+    "nearest_stem_km": 0.0,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 4.969,
+    "beside_n": 16,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": 0,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20568433": {
+   "name": "Veleka",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 155,
+    "type": "lagoon_body",
+    "area_km2": 0.64,
+    "mouth_km": 23.168,
+    "stem_km": 21.646
+   },
+   "mouth_pixel": "narrow_water_sea_connected",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 44974,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 21.026,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.44,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20569047": {
+   "name": "Supsa",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 159,
+     "type": "lagoon_body",
+     "area_km2": 0.638,
+     "stem_km": 2.317
+    },
+    {
+     "id": 158,
+     "type": "lagoon_body",
+     "area_km2": 0.638,
+     "stem_km": 2.529
+    },
+    {
+     "id": 160,
+     "type": "lagoon_body",
+     "area_km2": 1.275,
+     "stem_km": 3.523
+    }
+   ],
+   "nearest": {
+    "id": 158,
+    "type": "lagoon_body",
+    "area_km2": 0.638,
+    "mouth_km": 3.315,
+    "stem_km": 2.529
+   },
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 36466,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 2.242,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.359,
+    "beside_n": 3,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20570150": {
+   "name": "",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 155,
+    "type": "lagoon_body",
+    "area_km2": 0.64,
+    "mouth_km": 14.395,
+    "stem_km": 12.973
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_isolated",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 46982,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 12.283,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.44,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20571271": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 37298,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20571457": {
+   "name": "",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 1,
+   "crossed": [
+    {
+     "id": 157,
+     "type": "lagoon_body",
+     "area_km2": 1.278,
+     "stem_km_inside": 1.175,
+     "first_entry_km": 0.542
+    }
+   ],
+   "beside": [
+    {
+     "id": 156,
+     "type": "lake_body",
+     "area_km2": 0.639,
+     "stem_km": 4.646
+    }
+   ],
+   "nearest": {
+    "id": 157,
+    "type": "lagoon_body",
+    "area_km2": 1.278,
+    "mouth_km": 0.69,
+    "stem_km": 0.0
+   },
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 35672,
+    "stem_km_land": 8.505,
+    "stem_km_open_sea": 0.025,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 1.47,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 15.387,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.359,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20571974": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 41346,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20573043": {
+   "name": "Devrekani",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 37598,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20576403": {
+   "name": "Bartin",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 42810,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20576415": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 33275,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20576932": {
+   "name": "Kizilirmak",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 154,
+     "type": "lagoon_body",
+     "area_km2": 0.962,
+     "stem_km": 4.711
+    }
+   ],
+   "nearest": {
+    "id": 154,
+    "type": "lagoon_body",
+    "area_km2": 0.962,
+    "mouth_km": 4.741,
+    "stem_km": 4.711
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 58443,
+    "stem_km_land": 9.157,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.843,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 4.851,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 1.563,
+    "beside_n": 1,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20578041": {
+   "name": "Coruh",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 41852,
+    "stem_km_land": 9.272,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.728,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20579031": {
+   "name": "Filyos",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 38718,
+    "stem_km_land": 9.492,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.508,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20583903": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 149,
+    "type": "lake_body",
+    "area_km2": 1.29,
+    "mouth_km": 11.885,
+    "stem_km": 11.885
+   },
+   "mouth_pixel": "narrow_water_sea_connected",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 37766,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 9.77,
+    "nearest_type": "lake_body",
+    "nearest_area": 0.484,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20583911": {
+   "name": "Yesilirmak",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 148,
+    "type": "lake_body",
+    "area_km2": 1.29,
+    "mouth_km": 23.927,
+    "stem_km": 19.95
+   },
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 50350,
+    "stem_km_land": 8.978,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 1.022,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 19.362,
+    "nearest_type": "lake_body",
+    "nearest_area": 0.363,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20585442": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 24690,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 2.047,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.363,
+    "beside_n": 1,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20586462": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 147,
+     "type": "lagoon_body",
+     "area_km2": 0.968,
+     "stem_km": 0.927
+    }
+   ],
+   "nearest": {
+    "id": 147,
+    "type": "lagoon_body",
+    "area_km2": 0.968,
+    "mouth_km": 0.927,
+    "stem_km": 0.927
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 40982,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 0.943,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.363,
+    "beside_n": 3,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20586478": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 29530,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 16.173,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.363,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20586758": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 148,
+    "type": "lake_body",
+    "area_km2": 1.29,
+    "mouth_km": 12.253,
+    "stem_km": 8.111
+   },
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 34582,
+    "stem_km_land": 9.758,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.242,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 6.384,
+    "nearest_type": "lake_body",
+    "nearest_area": 0.363,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20586950": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 146,
+    "type": "lagoon_body",
+    "area_km2": 1.293,
+    "mouth_km": 12.261,
+    "stem_km": 12.261
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 39598,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 11.595,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.081,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20588071": {
+   "name": "Firtina",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 37694,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20589050": {
+   "name": "Sakarya",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 40840,
+    "stem_km_land": 9.781,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.219,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20590047": {
+   "name": "Buyuk Melen",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 36810,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20591254": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_isolated",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 36872,
+    "stem_km_land": 9.526,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.474,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 33.626,
+    "nearest_type": "lake_body",
+    "nearest_area": 8.711,
+    "beside_n": 0,
+    "nearest_touches_edge": 1,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20591931": {
+   "name": "",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 1,
+   "crossed": [
+    {
+     "id": 136,
+     "type": "lake_body",
+     "area_km2": 47.276,
+     "stem_km_inside": 8.755,
+     "first_entry_km": 1.269
+    }
+   ],
+   "beside": [
+    {
+     "id": 134,
+     "type": "lagoon_body",
+     "area_km2": 1.459,
+     "stem_km": 2.78
+    }
+   ],
+   "nearest": {
+    "id": 136,
+    "type": "lake_body",
+    "area_km2": 47.276,
+    "mouth_km": 1.161,
+    "stem_km": 0.0
+   },
+   "mouth_pixel": "narrow_water_isolated",
+   "mouth_nearest_water": "narrow_water_isolated",
+   "e230": {
+    "window_clipped": 1,
+    "nan_pixels": 0,
+    "seed_pixels": 26043,
+    "stem_km_land": 1.649,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 8.002,
+    "stem_km_narrow": 0.349,
+    "crossed_n": 1,
+    "crossed_types": "lake_body",
+    "crossed_max_area": 43.714,
+    "candidate": 1,
+    "nearest_stem_km": 0.0,
+    "nearest_type": "lake_body",
+    "nearest_area": 43.714,
+    "beside_n": 3,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": 0,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20592049": {
+   "name": "Harsit",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "narrow_water_sea_connected",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 40876,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20592538": {
+   "name": "Iyidere",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 39822,
+    "stem_km_land": 9.976,
+    "stem_km_open_sea": 0.024,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20592628": {
+   "name": "Bolaman",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 27806,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 29.864,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.365,
+    "beside_n": 0,
+    "nearest_touches_edge": 1,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20593006": {
+   "name": "",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 135,
+     "type": "lake_body",
+     "area_km2": 1.296,
+     "stem_km": 3.127
+    }
+   ],
+   "nearest": {
+    "id": 135,
+    "type": "lake_body",
+    "area_km2": 1.296,
+    "mouth_km": 4.399,
+    "stem_km": 3.127
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 35332,
+    "stem_km_land": 9.976,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.024,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 2.903,
+    "nearest_type": "lake_body",
+    "nearest_area": 0.608,
+    "beside_n": 2,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20593767": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 35756,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20593770": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 34580,
+    "stem_km_land": 9.975,
+    "stem_km_open_sea": 0.025,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20593868": {
+   "name": "Degirmendere",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_isolated",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 39266,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20593973": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 35796,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20594078": {
+   "name": "Melet",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 34608,
+    "stem_km_land": 9.756,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.244,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20594643": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 35576,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20594828": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 38236,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20594831": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 35012,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20597551": {
+   "name": "",
+   "set_a": "0",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 556,
+    "stem_km_land": 9.976,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.024,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20597827": {
+   "name": "Meric",
+   "set_a": "0",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 129,
+    "type": "lake_body",
+    "area_km2": 3.412,
+    "mouth_km": 6.95,
+    "stem_km": 6.95
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 34164,
+    "stem_km_land": 9.617,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.383,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 7.005,
+    "nearest_type": "lake_body",
+    "nearest_area": 0.366,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20600865": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 12228,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20604859": {
+   "name": "Iznik-Karsak",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 7328,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 31.624,
+    "nearest_type": "lake_body",
+    "nearest_area": 0.732,
+    "beside_n": 0,
+    "nearest_touches_edge": 1,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20605822": {
+   "name": "Susurluk",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 127,
+     "type": "lagoon_body",
+     "area_km2": 1.962,
+     "stem_km": 0.582
+    },
+    {
+     "id": 126,
+     "type": "lagoon_body",
+     "area_km2": 0.818,
+     "stem_km": 1.156
+    }
+   ],
+   "nearest": {
+    "id": 127,
+    "type": "lagoon_body",
+    "area_km2": 1.962,
+    "mouth_km": 1.824,
+    "stem_km": 0.582
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 35562,
+    "stem_km_land": 8.346,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 1.654,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 0.578,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 2.534,
+    "beside_n": 1,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20606276": {
+   "name": "Biga",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 125,
+    "type": "lagoon_body",
+    "area_km2": 0.655,
+    "mouth_km": 24.646,
+    "stem_km": 24.646
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 22852,
+    "stem_km_land": 9.704,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.296,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 36.233,
+    "nearest_type": "lake_body",
+    "nearest_area": 0.611,
+    "beside_n": 0,
+    "nearest_touches_edge": 1,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20607896": {
+   "name": "Gonen",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 125,
+     "type": "lagoon_body",
+     "area_km2": 0.655,
+     "stem_km": 2.169
+    }
+   ],
+   "nearest": {
+    "id": 125,
+    "type": "lagoon_body",
+    "area_km2": 0.655,
+    "mouth_km": 2.64,
+    "stem_km": 2.169
+   },
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 17190,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20614993": {
+   "name": "Karamenderes",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 24980,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20624815": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 5696,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 23.416,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.207,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20637223": {
+   "name": "Bakircay",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 111,
+    "type": "lagoon_body",
+    "area_km2": 4.178,
+    "mouth_km": 8.339,
+    "stem_km": 7.796
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 18104,
+    "stem_km_land": 9.707,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.293,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 0.927,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.376,
+    "beside_n": 1,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20639291": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 109,
+     "type": "lagoon_body",
+     "area_km2": 1.003,
+     "stem_km": 0.361
+    },
+    {
+     "id": 111,
+     "type": "lagoon_body",
+     "area_km2": 4.178,
+     "stem_km": 4.275
+    }
+   ],
+   "nearest": {
+    "id": 109,
+    "type": "lagoon_body",
+    "area_km2": 1.003,
+    "mouth_km": 0.587,
+    "stem_km": 0.361
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "lagoon_body",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 15974,
+    "stem_km_land": 9.743,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.257,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 4.298,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 4.637,
+    "beside_n": 1,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20644244": {
+   "name": "Gediz",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 106,
+     "type": "lagoon_body",
+     "area_km2": 0.839,
+     "stem_km": 1.719
+    },
+    {
+     "id": 107,
+     "type": "lagoon_body",
+     "area_km2": 0.671,
+     "stem_km": 2.283
+    },
+    {
+     "id": 103,
+     "type": "lagoon_body",
+     "area_km2": 1.007,
+     "stem_km": 3.434
+    },
+    {
+     "id": 105,
+     "type": "lagoon_body",
+     "area_km2": 4.027,
+     "stem_km": 3.434
+    }
+   ],
+   "nearest": {
+    "id": 106,
+    "type": "lagoon_body",
+    "area_km2": 0.839,
+    "mouth_km": 1.719,
+    "stem_km": 1.719
+   },
+   "mouth_pixel": "narrow_water_sea_connected",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 19213,
+    "stem_km_land": 7.964,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.882,
+    "stem_km_narrow": 1.154,
+    "crossed_n": 1,
+    "crossed_types": "lagoon_body",
+    "crossed_max_area": 0.377,
+    "candidate": 1,
+    "nearest_stem_km": 0.0,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.377,
+    "beside_n": 3,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": 0,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20655321": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 28196,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 12.116,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.085,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20657259": {
+   "name": "Kucuk Menderes",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 14884,
+    "stem_km_land": 8.716,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 1.284,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 31.423,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.679,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20666197": {
+   "name": "Buyuk Menderes",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 76,
+     "type": "lagoon_body",
+     "area_km2": 19.901,
+     "stem_km": 1.853
+    }
+   ],
+   "nearest": {
+    "id": 76,
+    "type": "lagoon_body",
+    "area_km2": 19.901,
+    "mouth_km": 1.853,
+    "stem_km": 1.853
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_isolated",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 24289,
+    "stem_km_land": 8.74,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 1.26,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 2.085,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 19.773,
+    "beside_n": 3,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20671799": {
+   "name": "Saricay",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 68,
+    "type": "lake_body",
+    "area_km2": 0.684,
+    "mouth_km": 9.383,
+    "stem_km": 9.383
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 4152,
+    "stem_km_land": 9.507,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.493,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 9.102,
+    "nearest_type": "lake_body",
+    "nearest_area": 0.385,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20679511": {
+   "name": "Aksu Antalya",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 34935,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20679574": {
+   "name": "Bogacay",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 19969,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20679972": {
+   "name": "Koprucay",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 35400,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20680532": {
+   "name": "Koycegiz",
+   "set_a": "0",
+   "set_b": "1",
+   "candidate": 1,
+   "crossed": [
+    {
+     "id": 46,
+     "type": "lagoon_body",
+     "area_km2": 0.516,
+     "stem_km_inside": 0.785,
+     "first_entry_km": 0.0
+    },
+    {
+     "id": 52,
+     "type": "lake_body",
+     "area_km2": 50.63,
+     "stem_km_inside": 1.511,
+     "first_entry_km": 8.513
+    }
+   ],
+   "beside": [
+    {
+     "id": 43,
+     "type": "lagoon_body",
+     "area_km2": 0.688,
+     "stem_km": 0.371
+    },
+    {
+     "id": 42,
+     "type": "lagoon_body",
+     "area_km2": 0.859,
+     "stem_km": 1.187
+    },
+    {
+     "id": 47,
+     "type": "lagoon_body",
+     "area_km2": 0.687,
+     "stem_km": 1.555
+    },
+    {
+     "id": 39,
+     "type": "lagoon_body",
+     "area_km2": 2.75,
+     "stem_km": 2.274
+    }
+   ],
+   "nearest": {
+    "id": 46,
+    "type": "lagoon_body",
+    "area_km2": 0.516,
+    "mouth_km": 0.0,
+    "stem_km": 0.0
+   },
+   "mouth_pixel": "lagoon_body",
+   "mouth_nearest_water": "lagoon_body",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 23204,
+    "stem_km_land": 5.068,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 1.267,
+    "stem_km_narrow": 3.664,
+    "crossed_n": 1,
+    "crossed_types": "lake_body",
+    "crossed_max_area": 51.101,
+    "candidate": 1,
+    "nearest_stem_km": 0.0,
+    "nearest_type": "lake_body",
+    "nearest_area": 51.101,
+    "beside_n": 4,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": 0,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20681399": {
+   "name": "Manavgat",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 35602,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20681412": {
+   "name": "Berdan",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [
+    {
+     "id": 37,
+     "type": "lagoon_body",
+     "area_km2": 0.688,
+     "stem_km": 0.927
+    },
+    {
+     "id": 40,
+     "type": "lake_body",
+     "area_km2": 4.469,
+     "stem_km": 1.206
+    },
+    {
+     "id": 35,
+     "type": "lagoon_body",
+     "area_km2": 1.032,
+     "stem_km": 2.162
+    },
+    {
+     "id": 44,
+     "type": "lake_body",
+     "area_km2": 0.688,
+     "stem_km": 4.149
+    }
+   ],
+   "nearest": {
+    "id": 37,
+    "type": "lagoon_body",
+    "area_km2": 0.688,
+    "mouth_km": 1.206,
+    "stem_km": 0.927
+   },
+   "mouth_pixel": "narrow_water_isolated",
+   "mouth_nearest_water": "narrow_water_isolated",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 34076,
+    "stem_km_land": 9.756,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.244,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 0.778,
+    "nearest_type": "lake_body",
+    "nearest_area": 4.512,
+    "beside_n": 2,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20681925": {
+   "name": "Seyhan",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 1,
+   "crossed": [
+    {
+     "id": 35,
+     "type": "lagoon_body",
+     "area_km2": 1.032,
+     "stem_km_inside": 0.594,
+     "first_entry_km": 0.81
+    }
+   ],
+   "beside": [
+    {
+     "id": 37,
+     "type": "lagoon_body",
+     "area_km2": 0.688,
+     "stem_km": 1.188
+    }
+   ],
+   "nearest": {
+    "id": 35,
+    "type": "lagoon_body",
+    "area_km2": 1.032,
+    "mouth_km": 0.927,
+    "stem_km": 0.0
+   },
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 38006,
+    "stem_km_land": 5.971,
+    "stem_km_open_sea": 0.255,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 3.774,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 4.933,
+    "nearest_type": "lake_body",
+    "nearest_area": 4.512,
+    "beside_n": 1,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20682068": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "narrow_water_sea_connected",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 35868,
+    "stem_km_land": 9.975,
+    "stem_km_open_sea": 0.025,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20682231": {
+   "name": "Dalaman",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 27,
+    "type": "lake_body",
+    "area_km2": 1.033,
+    "mouth_km": 8.984,
+    "stem_km": 6.38
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 33758,
+    "stem_km_land": 9.977,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.023,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 6.231,
+    "nearest_type": "lake_body",
+    "nearest_area": 1.076,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20682949": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 37764,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20684612": {
+   "name": "Ceyhan",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 33,
+    "type": "lagoon_body",
+    "area_km2": 0.688,
+    "mouth_km": 16.105,
+    "stem_km": 8.187
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 44409,
+    "stem_km_land": 9.678,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.322,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 8.239,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.645,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20684826": {
+   "name": "Lamas",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 31749,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 40.171,
+    "nearest_type": "lake_body",
+    "nearest_area": 2.812,
+    "beside_n": 0,
+    "nearest_touches_edge": 1,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20688495": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 13,
+    "type": "lagoon_body",
+    "area_km2": 0.692,
+    "mouth_km": 20.554,
+    "stem_km": 20.554
+   },
+   "mouth_pixel": "open_sea",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 29338,
+    "stem_km_land": 9.727,
+    "stem_km_open_sea": 0.025,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.248,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 20.545,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.562,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20688755": {
+   "name": "Goksu",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 47500,
+    "stem_km_land": 9.655,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.345,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20688801": {
+   "name": "Esen",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "narrow_water_sea_connected",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 40036,
+    "stem_km_land": 9.304,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.696,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 11.339,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.346,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20689577": {
+   "name": "Demre",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 12,
+    "type": "lake_body",
+    "area_km2": 2.599,
+    "mouth_km": 15.25,
+    "stem_km": 14.204
+   },
+   "mouth_pixel": "narrow_water_sea_connected",
+   "mouth_nearest_water": "narrow_water_sea_connected",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 35414,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 13.694,
+    "nearest_type": "lake_body",
+    "nearest_area": 2.816,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20690687": {
+   "name": "",
+   "set_a": "1",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 34434,
+    "stem_km_land": 9.976,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.024,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20692476": {
+   "name": "Asi",
+   "set_a": "0",
+   "set_b": "1",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": null,
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 26362,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": null,
+    "nearest_type": "",
+    "nearest_area": null,
+    "beside_n": 0,
+    "nearest_touches_edge": null,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  },
+  "20700341": {
+   "name": "Nahr al-Kabir",
+   "set_a": "0",
+   "set_b": "0",
+   "candidate": 0,
+   "crossed": [],
+   "beside": [],
+   "nearest": {
+    "id": 10,
+    "type": "lagoon_body",
+    "area_km2": 0.699,
+    "mouth_km": 6.147,
+    "stem_km": 6.114
+   },
+   "mouth_pixel": "land",
+   "mouth_nearest_water": "open_sea",
+   "e230": {
+    "window_clipped": 0,
+    "nan_pixels": 0,
+    "seed_pixels": 39388,
+    "stem_km_land": 10.0,
+    "stem_km_open_sea": 0.0,
+    "stem_km_bodies": 0.0,
+    "stem_km_narrow": 0.0,
+    "crossed_n": 0,
+    "crossed_types": "",
+    "crossed_max_area": null,
+    "candidate": 0,
+    "nearest_stem_km": 6.034,
+    "nearest_type": "lagoon_body",
+    "nearest_area": 0.48,
+    "beside_n": 0,
+    "nearest_touches_edge": 0,
+    "crossed_touch_edge": null,
+    "stem_outside_window_km": 0.0
+   }
+  }
+ },
+ "columns": {
+  "hyriv": "HydroRIVERS HYRIV_ID of the outlet reach",
+  "river_basin_name": "basin name stored by companion reconstruction",
+  "lon_mouth": "mouth longitude (master table v1)",
+  "lat_mouth": "mouth latitude",
+  "upland_km2": null,
+  "in_turkiye": "1 if in Türkiye",
+  "set_a_pre_g1": "1 if in set A before the G1 lagoon decision",
+  "set_b": "1 if in set B",
+  "sea_r2": "r2 sea label",
+  "lagoon_flag_pre_g1": "master table v1: 1 for Köyceğiz only",
+  "spec_named_delta": "1 for the mouths named in spec 3.5 (Köyceğiz, Göksu, Seyhan, Ceyhan, Gediz, Büyük Menderes, Kızılırmak, Yeşilırmak)",
+  "lagoon_candidate_p1c": "D21 result on the project mask: 1 if the last 10 km of the main stem cross an enclosed body (lagoon or lake)",
+  "row_type": "crossed: body crossed by the stem section; beside: body within 5 km of the stem section, not crossed; none_within_5km: mouth with neither (one row)",
+  "body_id": "label of the enclosed body in the project mask (2 x 2 block component; deterministic for the cached mask)",
+  "body_type": "lagoon_body (connected to the open sea only through water narrower than 2 pixels) or lake_body (no water connection)",
+  "body_area_km2": "body area (km2, pixel areas on the sphere of scripts 67 and 68)",
+  "body_pixels": "body pixels",
+  "body_centroid_lon": "mean pixel longitude",
+  "body_centroid_lat": "mean pixel latitude",
+  "body_lon_min": "westernmost pixel centre",
+  "body_lon_max": "easternmost pixel centre",
+  "body_lat_min": "southernmost pixel centre",
+  "body_lat_max": "northernmost pixel centre",
+  "body_mouth_km": "distance from the mouth pixel to the nearest body pixel (km, pixel centres)",
+  "body_stem_km": "distance from the stem section to the nearest body pixel (km, pixel centres; 0 when crossed)",
+  "stem_km_inside_body": "stem length inside the body within the last 10 km (km)",
+  "stem_pixels_inside_body": "distinct mask pixels of the body on which stem points fall (a crossing on 1 or 2 pixels rests on the mask edge)",
+  "stem_first_entry_km": "stem distance from the mouth to the first point inside the body (km)",
+  "stem_traced_km": "main-stem length traced (km; below 10 only where the network ends)",
+  "stem_complete": "1 if 10 km were traced",
+  "stem_n_reaches": "HydroRIVERS reaches in the stem section",
+  "stem_reaches": "their HYRIV_IDs from the mouth upstream",
+  "stem_upstream_end_lon": "longitude of the upstream end of the stem section",
+  "stem_upstream_end_lat": "its latitude",
+  "stem_km_land": "stem length on land pixels (km)",
+  "stem_km_open_sea": "on open-sea pixels (km)",
+  "stem_km_lagoon_body": "on lagoon-body pixels (km)",
+  "stem_km_lake_body": "on lake-body pixels (km)",
+  "stem_km_narrow_water_sea_connected": "on narrow water connected to the open sea (km)",
+  "stem_km_narrow_water_isolated": "on narrow water without a connection (km)",
+  "mouth_pixel_class": "class of the pixel holding the mouth point",
+  "mouth_nearest_water_class": "class of the water pixel nearest to the mouth pixel (the mouth pixel itself if water)",
+  "mouth_nearest_water_km": "distance to that water pixel (km, pixel centres)",
+  "nearest_body_id": "nearest enclosed body within 25 km of the mouth",
+  "nearest_body_type": "its type",
+  "nearest_body_area_km2": "its area (km2)",
+  "nearest_body_mouth_km": "its distance from the mouth (km)",
+  "nearest_body_stem_km": "its distance from the stem section (km)",
+  "e230_candidate": "sensitivity on the native EMODnet DTM 230 m grid (3 x 3 blocks): 1 if the stem section crosses an enclosed body",
+  "e230_crossed_n": "bodies crossed on the 230 m grid",
+  "e230_crossed_types": "their types",
+  "e230_crossed_max_area_km2": "largest crossed body within the window (km2)",
+  "e230_crossed_touch_window_edge": "1 if a crossed body reaches the window edge (area and type then refer to the window only)",
+  "e230_stem_km_land": "230 m grid: stem length on land (km)",
+  "e230_stem_km_open_sea": "on open sea (km)",
+  "e230_stem_km_bodies": "on enclosed bodies (km)",
+  "e230_stem_km_narrow_water": "on narrow water (km)",
+  "e230_nearest_body_stem_km": "230 m grid: nearest body to the stem section within the window (km)",
+  "e230_nearest_body_type": "its type",
+  "e230_nearest_body_area_km2": "its area within the window (km2)",
+  "e230_nearest_body_touches_window_edge": "1 if it reaches the window edge",
+  "e230_bodies_beside_n": "230 m grid: bodies within 5 km of the stem section, not crossed",
+  "e230_window_clipped": "1 if the 30 km window extends beyond the EMODnet tile",
+  "e230_nan_pixels": "NaN pixels in the window (counted as land)"
+ },
+ "notes": [
+  "HydroLAKES is not on disk and GDW reservoir polygons do not cover coastal lagoons, so neither is used (spec 3.5).",
+  "In the land mask, water is elevation below 0 m; lakes and lagoons whose DTM surface lies at or above 0 m are land, and narrow lagoon strips below two pixels are narrow water.",
+  "The candidate flag changes no set membership. The author decides per mouth at G1, with a recorded reason; a mouth leaves set A only when its main stem passes through the water body (spec 3.5).",
+  "Numbers in the csv have no thousands separators, so the file stays machine-readable.",
+  "No P2 or later analysis is run (schedule D9)."
+ ],
+ "runtime_s": 3.4
+}

@@ -1,0 +1,75 @@
+{
+ "created": "2026-09-24 21:49:12",
+ "script": "94_p2_ijc_figS02_pairing_and_screen.py",
+ "figure": "figS02_pairing_and_screen_ijc",
+ "version": 4,
+ "journal": "journal (journal layout)",
+ "scope": "figure S02 of the IJC batch (supplement): (a) regional locator of the two zoom windows with the 12 set B mouths of the master table v4 inside 25.70 to 30.90° E, 39.85 to 41.65° N; (b) Gulf of Saros and (c) İzmit Bay, station pairing of the set B mouths inside each window and the GTSM stations within 25 km of a set B mouth; (d), (e) surge daily maximum at the 15 stations flagged by the surge rule of the spike screen on 22 April 1997 and 27 January 2001, 10 days before to 10 days after each date",
+ "gate": "descriptive statistics of the inputs and P4 validation tables only; no P2 or P3 result (gate G2)",
+ "definitions": {
+  "panel": "a to e",
+  "element": "locator_box, mouth, zoom_window, locator_letter, sea_label, strait_channel (panel a); mouth, p1_station, p2_station, previous_station, distance_label, same_sea_station_within_25_km, other_sea_station_within_25_km, sea_label, scale_bar, strait_channel (panels b, c); surge_dmax, screen, flagged_value_marker, band, annotation, count_text, axis (panels d, e)",
+  "quantity": "p1_km and p2_km: stored straight distance mouth to station of the master table v4; cache67_nearest_km: stored distance to the nearest station before re-pairing; label_centre: position of the distance label (lon, lat) with the distance as value; distance_to_nearest_set_b_mouth: haversine distance (Earth diameter 12,742 km) from the station to the nearest set B mouth within 25 km, whose hyriv is given; sea_fraction: sea share of the mask under the sea name; vertex: channel stroke vertex (value = index); surge_daily_maximum: surge_dmax of the station cache, not screened; flagged_value, station_p99, screen_threshold (max(5 p99, 0.5 m)), day_before, day_after: det_* records of the series v2 cache; x_offset_display: horizontal display offset of the flagged-value circle from day 0 (days; the value is drawn at its true height); p99_min, p99_max, threshold_min, threshold_max: smallest and largest value over the flagged stations of the date (band edges); km_per_degree_longitude: pi x EARTH_DIAMETER_KM / 360 x cos(latitude) at the window's middle latitude",
+  "date": "detected date (panels d, e)",
+  "day_offset": "days from the detected date",
+  "sea_r2": "r2 sea label (spec 2.4): mouths from the master table, P1 and P2 stations from p1_sea_r2 and p2_sea_r2 (equal to the coordinate rule), other stations by the coordinate rule p2_config.sea_r2",
+  "label": "zoom window title, sea name, distance label text (one decimal, km), annotation text, count text; for the stations within 25 km the sea label of the nearest set B mouth",
+  "colour": "hex colour drawn",
+  "drawn_as": "mark that shows the element in the figure (a station within 25 km that is also a P1, P2 or previous station is shown by that mark only)",
+  "stations_within_25_km": "GTSM stations of the script 67 cache (379 stations) within 25 km (haversine, Earth diameter 12,742 km) of a set B mouth: 329 distinct stations; Same-sea station within 25 km: the station carries the r2 sea label of that mouth (column p3_qualifying_stations of the master table v4, the P3 station set of spec 2.4), 324 distinct stations; Other-sea station within 25 km: the station carries another r2 sea label (coordinate rule p2_config.sea_r2), 5 distinct stations (6442, 6443, 6444, 6445, 27342), all within 25 km of the Saros mouth 20600865; no station is within 25 km of one mouth of its own sea and of another mouth of another sea. Per mouth the counts equal gtsm_n_within_25km (all) and gtsm_n_qualifying_within_25km (same sea) of the master table v4 (asserted for the 63 set B mouths). İzmit 20597551 has no station within 25 km. A station drawn with a P1, P2 or previous-station mark is not drawn again as a diamond",
+  "p1_p2": "Nearest same-sea station (P1): p1_station, the nearest station that shares the sea label of the mouth; Second same-sea station (P2): p2_station, the second nearest (spec 2.4). For 62 of the 63 set B mouths both lie within 25 km. İzmit 20597551 is the exception: its P1 station 27606 (37.811 km) and P2 station 6475 (51.495 km) are the two nearest stations with its Marmara label, outside the 379 stations of the script 67 cache and read from the raw GTSM files (p2_extra_stations cache); the mouth carries the distant pairing flag. Saros 20600865: P1 station 6433 (10.125 km) and P2 station 6434 (16.062 km) carry the Aegean label; the nearest station 6443 (10.030 km) carries the Marmara label",
+  "previous_station": "Nearest station before re-pairing: cache67_nearest_station of the master table v4, the nearest station of the script 67 cache whatever its sea label (İzmit 20597551: 6711, Black Sea label; Saros 20600865: 6443, Marmara label)"
+ },
+ "inputs": {
+  "outlets_master_v4": {
+   "path": "<P2_ROOT>/tables/p2_outlets_master_v4.csv",
+   "bytes": 47993,
+   "mtime": "2026-09-11 16:37:48",
+   "sha256": "afc8d05dc8444df58c07b03f3f49d8b36141b5fcda851da9c5cdf2cb073f5539"
+  },
+  "mouth_series_v2": {
+   "path": "<P2_ROOT>/cache/p2_mouth_series_v2.npz",
+   "bytes": 36133002,
+   "mtime": "2026-09-11 16:01:21",
+   "sha256": "0f29f341243b122d3928e7fb0305dfa8c700d9be9415140f7d1d1631ceb4de81"
+  },
+  "gtsm_mouth_stations_daily": {
+   "path": "<P2_ROOT>/cache/gtsm_mouth_stations_daily_1980_2024.npz",
+   "bytes": 13783867,
+   "mtime": "2026-09-10 19:55:25",
+   "sha256": "f44e64cdc723e7f8758aa20420b10e7e65ecf8f98d7974bc04701c0416416493"
+  },
+  "extra_stations_daily": {
+   "path": "<P2_ROOT>/cache/p2_extra_stations_daily_1980_2024_v1.npz",
+   "bytes": 118030,
+   "mtime": "2026-09-11 10:42:05",
+   "sha256": "bb011b5d816efa080f0f9b5ee324290e37228e6c6a7b671dfcdc0849006ba99d"
+  },
+  "coast_box": {
+   "path": "<P2_ROOT>/cache/p2_coast_box_v1.npz",
+   "bytes": 125303,
+   "mtime": "2026-09-11 19:41:59",
+   "sha256": "f72a90f3516122cf24523b01d17d5b8d8726db3046383c629526c53d7ec83fc3"
+  }
+ },
+ "n_rows": 574,
+ "columns": [
+  "panel",
+  "element",
+  "quantity",
+  "date",
+  "hyriv",
+  "station",
+  "sea_r2",
+  "day_offset",
+  "lon",
+  "lat",
+  "value",
+  "unit",
+  "label",
+  "colour",
+  "drawn_as"
+ ],
+ "csv_bytes": 56065,
+ "csv_sha256": "c33a05b421d243b4d13dc7294b06b07e6a27b1da0c9008abba0f9e0918762b35"
+}

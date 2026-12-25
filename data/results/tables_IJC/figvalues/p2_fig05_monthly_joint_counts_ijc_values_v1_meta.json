@@ -1,0 +1,121 @@
+{
+ "created": "2026-09-25 22:23:32",
+ "script": "code/98_p2_ijc_fig05_monthly_joint_counts.py",
+ "figure": "fig05_monthly_joint_counts_ijc",
+ "version": 1,
+ "journal": "journal (journal layout)",
+ "scope": "monthly joint event counts N_J of configuration S00 (MERRA-2, W1, set A, P1, level variable S) by sea and nationally (sum over the mouths, calendar month of t_H) with the N1 null 90 % interval and median of the same sums; mouth and block counts; month counts above and below the band (description, not a test)",
+ "gate": "P2 result (driver 79 tables of the real run) drawn for the author's gate G2 review; no P3 result",
+ "synthetic": false,
+ "definitions": {
+  "NJ_obs": "observed number of joint events N_J of the scope whose water-level cluster peak day t_H falls in the calendar month: sum over the mouths of the scope (unweighted) of the monthly N_J of each mouth over the whole window (S00: W1, water years 1981 to 2023); N_J = one-to-one matched pairs of an H cluster peak above u_H(0.95) and a Q cluster peak above u_Q(0.95) with t_Q - t_H in [-3, +10] d (spec 4.1; p2lib.events.mouth_chain and monthly_joint_counts; driver 79 month_rows)",
+  "NJ_N1_lo, NJ_N1_hi": "5th and 95th percentiles (90 % interval, numpy nanpercentile) of the same sum over the first B_band replicates of the N1 null (spec 4.3: water years of H permuted by a derangement); B_band = min(B_secondary, B of the S00 N1 null) from the meta of the month table, the replicates at depth full that carry the monthly counts; a replicate with a non-finite monthly count at any mouth of the scope is left out (driver 79 month_rows)",
+  "NJ_N1_median": "median of the same sum over the same N1 replicates",
+  "NJ_obs_total_window": "sum over the 12 months of NJ_obs (not drawn)",
+  "months_NJ_obs_above_NJ_N1_hi, months_NJ_obs_below_NJ_N1_lo": "number of months with NJ_obs above NJ_N1_hi or below NJ_N1_lo (count of months, a description of the drawn values, not a test; not drawn)",
+  "n_mouths, n_blocks": "mouths and hydrological blocks of the scope in S00 (p2_dependence_sea_v1.csv, first S00 row of the scope)",
+  "month": "calendar month of t_H (1 = January); wy_pos: position in the water year, 1 = September to 12 = August (drawn order)",
+  "panel": "a to d: drawn in that panel (Black Sea, Sea of Marmara, Aegean Sea, Mediterranean Sea); not_drawn: recorded only (national scope, totals, month counts, mouth and block counts)",
+  "scope": "sea label of the tables (Black Sea, Marmara, Aegean, Mediterranean) or national; sea_display: house name"
+ },
+ "inputs": {
+  "month": {
+   "path": "<P2_ROOT>/tables/p2_dependence_month_v1.csv",
+   "bytes": 17437,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "942f5ceba0ebb67287c156cf12561b5b8c428690e20a31c92fcbd16b7263722a"
+  },
+  "month_meta": {
+   "path": "<P2_ROOT>/tables/p2_dependence_month_v1_meta.json",
+   "bytes": 308131,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "b36c53959a8785d8ff8c31611cf2d007938753c5e98256b5683ef4eb0b754cef"
+  },
+  "sea": {
+   "path": "<P2_ROOT>/tables/p2_dependence_sea_v1.csv",
+   "bytes": 103343,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "29d8ec186b05e839005c2f7ddc9fb2852bf9e0fde5227a94102038e0add0b6db"
+  },
+  "sea_meta": {
+   "path": "<P2_ROOT>/tables/p2_dependence_sea_v1_meta.json",
+   "bytes": 310581,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "567acdc8459b6c97cad60ead356e69bca07182b646dd3d0451c9921d26f8236a"
+  }
+ },
+ "n_rows": 265,
+ "columns": [
+  "panel",
+  "quantity",
+  "config_id",
+  "member",
+  "window",
+  "mouth_set",
+  "level_var",
+  "scope",
+  "sea_display",
+  "month",
+  "wy_pos",
+  "value",
+  "unit",
+  "n_mouths",
+  "B_band"
+ ],
+ "csv_bytes": 25283,
+ "csv_sha256": "79eccb0ca036f6c67b555069982eb9a31b71a8bc3ca53e82c7984fbf3183a081",
+ "mode": "real",
+ "spec": "design_spec_paper2_2026-09-11_r10.md: retarget and page-budget sections, 2.5, 4.1, 4.3, 4.8, 4.9, 6",
+ "driver_tables": {
+  "version": "79_p2_run_dependence v4 (14 September 2026, verification-fix round: storm-scale sensitivity rows, tau null reuse)",
+  "created": "2026-09-25 22:18:51",
+  "paper1_submitted": "2026-09-11",
+  "k1_as_plan": true,
+  "configs_in_month_table": [
+   "S00",
+   "S01",
+   "S02",
+   "S03",
+   "S04"
+  ]
+ },
+ "band_replicates": {
+  "n_band": 199,
+  "B_secondary": 199,
+  "B_N1_S00": 999,
+  "rule": "first min(B_secondary, B_N1) N1 replicates (depth full; lever p2_secondary_b199)"
+ },
+ "primary": {
+  "config_id": "S00",
+  "member": "merra2",
+  "window": "W1",
+  "mouth_set": "set_a",
+  "resampling_unit": "water",
+  "station": "p1",
+  "level_var": "S"
+ },
+ "bench": null,
+ "version_note": "v1 (25 September 2026): first version; synthetic layout preview from the bench tables, real mode guarded",
+ "axes_drawn": {
+  "Black Sea": {
+   "step": 100,
+   "top": 400,
+   "bottom": -18.0
+  },
+  "Marmara": {
+   "step": 10,
+   "top": 50,
+   "bottom": -2.25
+  },
+  "Aegean": {
+   "step": 50,
+   "top": 200,
+   "bottom": -9.0
+  },
+  "Mediterranean": {
+   "step": 50,
+   "top": 250,
+   "bottom": -11.25
+  }
+ }
+}

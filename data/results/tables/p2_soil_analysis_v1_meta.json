@@ -1,0 +1,415 @@
+{
+ "created": "2026-09-26 00:32:09",
+ "script": "code/110_p2_soil_tests.py",
+ "version": "v1 (26 September 2026)",
+ "design_note": "review/soil_covariate_design_2026-09-25.md",
+ "table": "<P2_ROOT>/tables/p2_soil_analysis_v1.csv",
+ "sha256": "b031e5fce98ffa636a6fed135bb8ff3b2a11e3ae0c47fbf51abd4febb63e686b",
+ "n_rows": 105,
+ "row_types": {
+  "block": 43,
+  "sensitivity": 36,
+  "gate": 9,
+  "test": 8,
+  "collinearity": 5,
+  "calibration": 3,
+  "control": 1
+ },
+ "status": "Tests of the PROPOSED design (D22 to D24 not yet accepted or amended by the author). Designed after the P2 results were read at gate G2 (25 September 2026); the covariate table was built blind to the responses (script 109) and hashed before this run.",
+ "r12": {
+  "path": "<P2_ROOT>/design_spec_paper2_2026-09-11_r12.md",
+  "state": "absent",
+  "run_before_r12": true,
+  "note": "the design order is: r12 records the covariate hash, then script 110 runs; this run used --before-r12"
+ },
+ "frozen_covariates": {
+  "path": "<P2_ROOT>/tables/p2_catchment_soil_v1.csv",
+  "sha256": "a21b683dda36ece1fea8184318979628c6605062da742e0e2126212123ca90d1",
+  "expected": "a21b683dda36ece1fea8184318979628c6605062da742e0e2126212123ca90d1"
+ },
+ "inputs": {
+  "master": {
+   "path": "<P2_ROOT>/tables/p2_outlets_master_v4.csv",
+   "sha256": "afc8d05dc8444df58c07b03f3f49d8b36141b5fcda851da9c5cdf2cb073f5539"
+  },
+  "mouth": {
+   "path": "<P2_ROOT>/tables/p2_dependence_mouth_v1.csv",
+   "sha256": "d6773a77c701be336e9397c3771b0a37290226384d283fb85ff904710581d797"
+  },
+  "lag": {
+   "path": "<P2_ROOT>/tables/p2_dependence_lag_v1.csv",
+   "sha256": "86a4a2a86541ae4dfc8be1dd3d82e2ea54ae34c396ee5d2e3dd7af5f752aae24"
+  }
+ },
+ "bootstrap_chunks": [
+  {
+   "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk000_b0to100_v1.npz",
+   "sha256": "71961da87cce7d3e8601bdcfaec5437cf5895b7d1fb00696ca2d662f886b29d4",
+   "b0": 0,
+   "b1": 100,
+   "config_int": 554378896,
+   "kind_code": 5,
+   "spec_hash": "e109f23bb75e191f04119b98296662e67c3c1953"
+  },
+  {
+   "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk001_b100to200_v1.npz",
+   "sha256": "8bb5a1391f87d96703059553cb3f8d7d76eb8fe26306f1e1e8d7ccf005260688",
+   "b0": 100,
+   "b1": 200,
+   "config_int": 554378896,
+   "kind_code": 5,
+   "spec_hash": "e109f23bb75e191f04119b98296662e67c3c1953"
+  },
+  {
+   "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk002_b200to300_v1.npz",
+   "sha256": "5d217d895dafe1fc81517f4de11e86c0b395111bb23c6649823848f801275932",
+   "b0": 200,
+   "b1": 300,
+   "config_int": 554378896,
+   "kind_code": 5,
+   "spec_hash": "e109f23bb75e191f04119b98296662e67c3c1953"
+  },
+  {
+   "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk003_b300to400_v1.npz",
+   "sha256": "1e38f2a449919a5a80cdc3e2d8866ab54c7cb651194c5833e8f57c4064441972",
+   "b0": 300,
+   "b1": 400,
+   "config_int": 554378896,
+   "kind_code": 5,
+   "spec_hash": "e109f23bb75e191f04119b98296662e67c3c1953"
+  },
+  {
+   "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk004_b400to500_v1.npz",
+   "sha256": "477b488fb405b5ba146a7ad76b88e9d5134e2cba7b915f207cddec642f2fe691",
+   "b0": 400,
+   "b1": 500,
+   "config_int": 554378896,
+   "kind_code": 5,
+   "spec_hash": "e109f23bb75e191f04119b98296662e67c3c1953"
+  },
+  {
+   "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk005_b500to600_v1.npz",
+   "sha256": "541117e36bff7cf3df12e084c942846f85f7a2a28da8035a417539d3fb981479",
+   "b0": 500,
+   "b1": 600,
+   "config_int": 554378896,
+   "kind_code": 5,
+   "spec_hash": "e109f23bb75e191f04119b98296662e67c3c1953"
+  },
+  {
+   "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk006_b600to700_v1.npz",
+   "sha256": "d537df769ecd36eac811f755a5ddd45af3e6247d36597226f6be5bf4d7e49db7",
+   "b0": 600,
+   "b1": 700,
+   "config_int": 554378896,
+   "kind_code": 5,
+   "spec_hash": "e109f23bb75e191f04119b98296662e67c3c1953"
+  },
+  {
+   "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk007_b700to800_v1.npz",
+   "sha256": "af2c14f5564efa4ff49a0f7dc8a478f19f88862bad5c3b4974045004c20fc766",
+   "b0": 700,
+   "b1": 800,
+   "config_int": 554378896,
+   "kind_code": 5,
+   "spec_hash": "e109f23bb75e191f04119b98296662e67c3c1953"
+  },
+  {
+   "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk008_b800to900_v1.npz",
+   "sha256": "ece3bf3129f4dbf8ae0f21c717c0a43a78dde6481c4c2b6982a6a645ddd694a3",
+   "b0": 800,
+   "b1": 900,
+   "config_int": 554378896,
+   "kind_code": 5,
+   "spec_hash": "e109f23bb75e191f04119b98296662e67c3c1953"
+  },
+  {
+   "path": "<P2_ROOT>/cache/p2_p2_S00_BOOT_chunk009_b900to1000_v1.npz",
+   "sha256": "86f4e76c38e1ddf0c0926e1babcd14fbc753f670dc85b5a2389c540ce888f225",
+   "b0": 900,
+   "b1": 1000,
+   "config_int": 554378896,
+   "kind_code": 5,
+   "spec_hash": "e109f23bb75e191f04119b98296662e67c3c1953"
+  }
+ ],
+ "modules": {
+  "p2lib.inference": {
+   "path": "<P2_ROOT>/code/p2lib/inference.py",
+   "sha256": "4719f11db9ff0d5c07af58a606dbfbceb02ae5e7aa11cf0f5358ce897e2b789f"
+  },
+  "p2lib.events (parsed for SCALARS, not imported)": {
+   "path": "<P2_ROOT>/code/p2lib/events.py",
+   "sha256": "f2fe35f5a7f6da59b58d95422fdf5ffce3d3b835f68d3d93863f2c5113400ef4"
+  },
+  "p2_config": {
+   "path": "<P2_ROOT>/code/p2_config.py",
+   "sha256": "85a6b0e9f5c9c84a179116a83880975802d13d528de5a7f94e55afa1778b2faf"
+  },
+  "script": {
+   "path": "<P2_ROOT>/code/110_p2_soil_tests.py",
+   "sha256": "41f9b0833ffcead883d9af6001b9c5eadaf402ac3e4dbf4eb02e6b039147dbc2"
+  }
+ },
+ "design": {
+  "unit": "spatial blocks of set A, S00; 39 outside the Marmara (primary)",
+  "strata": [
+   "Black Sea",
+   "Aegean",
+   "Mediterranean"
+  ],
+  "reference_sea": "Black Sea",
+  "controls": "sea indicators and rank of the block mean ln(upland_km2)",
+  "statistic": "partial Spearman rho_p (average ranks)",
+  "permutation": "Freedman-Lane residual permutation within sea, B = 9999, two-sided, p = (1 + #{|rho_b| >= |rho_obs|}) / (B + 1)",
+  "rotation": "exact coastline rotation within each sea with a common reversal or none; p_rot = #{|rho| >= |rho_obs|} / arrangements",
+  "band": "90 % percentile band over the S00 water-year bootstrap replicates (1,000 for log E, log E_storm and theta_Q with the null means fixed; the first 199 full-depth replicates for tau and l_c)",
+  "families": {
+   "1": "confirmatory H6a: f_D x (log E, log E_storm, tau_adj_lc, l_c), BH q = 0.10",
+   "2": "exploratory: f_dry x the same, BH q = 0.10; empty when f_dry fails the testability gate"
+  },
+  "decision": {
+   "detected": "q_BH <= 0.10 AND band excludes 0 AND p_rot <= 0.10",
+   "material": "detected AND Delta R2 >= 0.05",
+   "control": "positive control detected when p_FL <= 0.10 and the band excludes 0"
+  },
+  "seeds": "numpy SeedSequence(20260925, spawn_key=(covariate code, response code, configuration code)); codes {'f_D': 1, 'f_dry': 2, 'f_shallow': 3, 'f_D_uncleaned': 4, 'f_D_reach': 5} {'logE': 1, 'logE_storm': 2, 'tau_adj_lc': 3, 'lc': 4, 'theta_Q': 5} {'primary': 0, 'R1': 1, 'R2': 2, 'R3': 3, 'R4': 4, 'R5': 5, 'R6': 6, 'R7': 7, 'R8_S01': 8, 'R8_S02': 9}; calibration spawn_key (90, phi index)"
+ },
+ "testability_gate": {
+  "f_D": {
+   "n_ge": 24,
+   "vif": 2.7378853862977364,
+   "r2s": 0.6347546157320213,
+   "rho_area": 0.14698869671964263,
+   "testable": true
+  },
+  "f_dry": {
+   "n_ge": 7,
+   "vif": 1.6107087598244756,
+   "r2s": 0.3791552980012517,
+   "rho_area": 0.5881591992414558,
+   "testable": false
+  },
+  "f_shallow": {
+   "n_ge": 23,
+   "vif": 2.5474268461408975,
+   "r2s": 0.6074470199154484,
+   "rho_area": 0.1819252128948254,
+   "testable": true
+  },
+  "f_D_uncleaned": {
+   "n_ge": 25,
+   "vif": 2.5355428934626025,
+   "r2s": 0.6056071452869904,
+   "rho_area": 0.15648208819941833,
+   "testable": true
+  },
+  "f_D_reach": {
+   "n_ge": 24,
+   "vif": 2.499957658947361,
+   "r2s": 0.5999932253168389,
+   "rho_area": 0.1768615554966135,
+   "testable": true
+  }
+ },
+ "positive_control": {
+  "detected": true,
+  "rho_p": -0.6577793789687587,
+  "p_FL": 0.0001,
+  "p_rot": 0.0037393162393162395,
+  "band": [
+   -0.6992213553102685,
+   -0.493352496688586
+  ],
+  "lambda_rel": 0.8191015475581773,
+  "expected_sign": "positive (design note 12.5: quick-responding catchments, less clustered discharge extremes, higher theta_Q)",
+  "outcome": "detected (two-sided rule); observed sign negative, opposite to the sign expected in design note 12.5"
+ },
+ "family1": {
+  "logE": {
+   "rho_p": -0.051518271535787884,
+   "delta_R2": 0.0010247163984796748,
+   "p_FL": 0.7746,
+   "q_BH": 0.9625,
+   "p_rot": 0.8151709401709402,
+   "band": [
+    -0.1003694814550885,
+    0.4157781889768646
+   ],
+   "lambda_rel": 0.19381019096299246,
+   "outcome": "not_detectable"
+  },
+  "logE_storm": {
+   "rho_p": 0.020397327681663257,
+   "delta_R2": 0.00011202240795615825,
+   "p_FL": 0.9005,
+   "q_BH": 0.9625,
+   "p_rot": 0.9340277777777778,
+   "band": [
+    -0.07797934766346631,
+    0.42473185014197173
+   ],
+   "lambda_rel": 0.45264898091347305,
+   "outcome": "not_detectable"
+  },
+  "tau_adj_lc": {
+   "rho_p": 0.008026804158490953,
+   "delta_R2": 2.270339108378927e-05,
+   "p_FL": 0.9625,
+   "q_BH": 0.9625,
+   "p_rot": 0.9743589743589743,
+   "band": [
+    -0.1393422552978845,
+    0.1010753811070514
+   ],
+   "lambda_rel": 0.9519884141872913,
+   "outcome": "not_detectable"
+  },
+  "lc": {
+   "rho_p": -0.4362690529119447,
+   "delta_R2": 0.10916356924514281,
+   "p_FL": 0.0067,
+   "q_BH": 0.0268,
+   "p_rot": 0.07585470085470085,
+   "band": [
+    -0.5308949989762347,
+    -0.3574318277681237
+   ],
+   "lambda_rel": 0.9505360941157903,
+   "outcome": "material"
+  }
+ },
+ "family2": "empty: f_dry failed the testability gate",
+ "calibration": {
+  "rows": [
+   {
+    "row_type": "calibration",
+    "analysis": "calibration",
+    "config_id": "synthetic",
+    "covariate": "f_D",
+    "phi": 0.0,
+    "n_series": 2000,
+    "B": 999,
+    "n_rot": 3744,
+    "n_blocks": 39,
+    "size_FL_05": 0.0505,
+    "size_FL_10": 0.1025,
+    "size_rot_05": 0.0485,
+    "size_rot_10": 0.1015,
+    "seed_entropy": 20260925,
+    "seed_spawn_key": "90,0",
+    "liberal_flag": 0
+   },
+   {
+    "row_type": "calibration",
+    "analysis": "calibration",
+    "config_id": "synthetic",
+    "covariate": "f_D",
+    "phi": 0.3,
+    "n_series": 2000,
+    "B": 999,
+    "n_rot": 3744,
+    "n_blocks": 39,
+    "size_FL_05": 0.089,
+    "size_FL_10": 0.158,
+    "size_rot_05": 0.0585,
+    "size_rot_10": 0.11,
+    "seed_entropy": 20260925,
+    "seed_spawn_key": "90,1",
+    "liberal_flag": 1
+   },
+   {
+    "row_type": "calibration",
+    "analysis": "calibration",
+    "config_id": "synthetic",
+    "covariate": "f_D",
+    "phi": 0.6,
+    "n_series": 2000,
+    "B": 999,
+    "n_rot": 3744,
+    "n_blocks": 39,
+    "size_FL_05": 0.142,
+    "size_FL_10": 0.2205,
+    "size_rot_05": 0.066,
+    "size_rot_10": 0.13,
+    "seed_entropy": 20260925,
+    "seed_spawn_key": "90,2",
+    "liberal_flag": 0
+   }
+  ],
+  "liberal_under_ar03": true,
+  "statement": "the within-sea permutation is liberal under along-coast autocorrelation; the rotation p carries the spatial check"
+ },
+ "power": {
+  "n": 39,
+  "k": 3,
+  "mde_a05": 0.4523837866965881,
+  "mde_a025": 0.49047498022591474,
+  "r_crit_a05": 0.3291110432228884,
+  "r_crit_a025": 0.37312865950157814,
+  "mde_R3_a05": 0.5556053417105351,
+  "n_R3": 26
+ },
+ "wording": {
+  "Family 1 f_D logE": "No association of the high-runoff soil share with log E (N1) was detectable with 39 blocks (partial Spearman rho = −0.05; minimum detectable effect about 0.45 at 80 % power).",
+  "Family 1 f_D logE_storm": "No association of the high-runoff soil share with log E_storm (N3) was detectable with 39 blocks (partial Spearman rho = 0.02; minimum detectable effect about 0.45 at 80 % power).",
+  "Family 1 f_D tau_adj_lc": "No association of the high-runoff soil share with adjusted Kendall tau at l_c was detectable with 39 blocks (partial Spearman rho = 0.01; minimum detectable effect about 0.45 at 80 % power).",
+  "Family 1 f_D lc": "Within seas and at equal upland area, blocks with a larger high-runoff soil share had lower centroid lag l_c (lc_unrounded) (partial Spearman rho = −0.44, 90 % band −0.53 to −0.36, q = 0.027). The soil share marks a catchment type; the association is not a soil mechanism.",
+  "Family 2 f_dry logE": "not tested (testability gate not met: 7 of 39 blocks >= 0.05, VIF 1.61); rho_p and band descriptive only",
+  "Family 2 f_dry logE_storm": "not tested (testability gate not met: 7 of 39 blocks >= 0.05, VIF 1.61); rho_p and band descriptive only",
+  "Family 2 f_dry tau_adj_lc": "not tested (testability gate not met: 7 of 39 blocks >= 0.05, VIF 1.61); rho_p and band descriptive only",
+  "Family 2 f_dry lc": "not tested (testability gate not met: 7 of 39 blocks >= 0.05, VIF 1.61); rho_p and band descriptive only"
+ },
+ "wording_rule": "templates of design note 12.6 filled with the numbers; the author writes the text; never 'no effect'; the H2 sea contrast is never attributed to soil",
+ "checks": [
+  {
+   "check": "S00 holds the 59 set A mouths of the master table",
+   "ok": true,
+   "detail": "59 mouths"
+  },
+  {
+   "check": "43 blocks in set A (Black Sea 18, Aegean 8, Mediterranean 13, Marmara 4)",
+   "ok": true,
+   "detail": "{'Black Sea': 18, 'Mediterranean': 13, 'Aegean': 8, 'Marmara': 4}"
+  },
+  {
+   "check": "y4 (block mean lc_unrounded) reproduces lc_block of the lag table to 1e-9",
+   "ok": true,
+   "detail": "max 7.5e-12"
+  },
+  {
+   "check": "block mean ln(upland_km2) of the master table reproduces log_area_block of the lag table to 1e-9",
+   "ok": true,
+   "detail": "max 3.54e-11"
+  },
+  {
+   "check": "bootstrap mouth order equals the S00 rows of the mouth table (tau_adj_lc_lo and theta_Q_lo reproduced to 1e-9; E_lo to 1e-4)",
+   "ok": true,
+   "detail": "tau 4.9e-13, theta 4.9e-13, E 7.8e-06"
+  },
+  {
+   "check": "full depth (depth 1) exactly in the first 199 replicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "S35 rerun 1 holds the 63 set B mouths with B_boot 1,000",
+   "ok": true,
+   "detail": "63 mouths, B_boot [1000]"
+  },
+  {
+   "check": "S01 holds the 59 set A mouths with the S00 blocks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "S02 holds the 59 set A mouths with the S00 blocks",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "runtime_s": 20.9,
+ "python": "3.14.7",
+ "numpy": "2.5.2",
+ "pandas": "3.0.5"
+}

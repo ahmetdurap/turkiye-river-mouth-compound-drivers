@@ -1,0 +1,112 @@
+{
+ "created": "2026-09-25 22:51:14",
+ "script": "code/92_p2_ijc_fig13_validation.py",
+ "figure": "fig13_validation_ijc",
+ "version": 9,
+ "journal": "journal (journal layout)",
+ "scope": "figure 13 (provisional) of the IJC batch: P4 validation of this study from the three P4 tables of the rerun of 25 September 2026 (script 81 v3, _v1_r2 tables; primary configuration S00, member MERRA-2, window W1, set A); descriptive columns of the master table v4 and the GESLA gauge list; calendar-day recompute of the surge skill from the inputs of script 81 (not drawn)",
+ "gate": "descriptive statistics of the inputs and P4 validation tables only; no P2 or P3 result (gate G2)",
+ "definitions": {
+  "panel": "panel letter of figure 13 (IJC batch, provisional number)",
+  "quantity": "name of the number; P4 column names where the number is copied from a P4 table; n_hits_table_count (hits of the calendar-day count of this script, which reproduces the P4 table), n_common_days_at_model_p95 (common days on which the model equals its p95; the rule of script 81 and of the meta, 'reaches', at or above, counts such a tie as a hit) and the step and day rows are the check of this script (not drawn); wy_max_day_diff_glofas_minus_merra2 (drawn in panel e) is minus wy_max_day_diff_median of the P4 table (GloFAS v4 minus MERRA-2, positive when the GloFAS v4 maximum comes later)",
+  "item": "variable (panel a), gauge display name (panel b), river name of the mouth in Turkish spelling (panels c to e), group median or count",
+  "radius_km": "radius of the consistency check around the set A mouths (10 km primary, 25 km sensitivity)",
+  "period": "episode period of the consistency check (2006 to 2023, split 2007 to 2015 by the year of the first event of the episode); W1 for panels b to e",
+  "member": "discharge member (the P4 tables hold the primary configuration S00 with member merra2 only)",
+  "sea": "sea label (sea_r2) of the gauge (tables/p2_gesla_gauges_v1.csv) or of the mouth (tables/p2_outlets_master_v4.csv)",
+  "dam_class": "natural (dam_flag 0) or regulated (dam_flag 1) in tables/p2_val_glofas_v1_r2.csv, equal to the master table v4",
+  "hyriv": "HydroRIVERS id of the mouth (panel b: the nearest set A mouth of the gauge)",
+  "gauge": "GESLA file name of the gauge",
+  "value": "the number (a date for first_common_day and last_common_day)",
+  "unit": "unit of the number",
+  "n": "episodes (panel a), common days (panel b, or valid W1 days for an omitted gauge), days of W1 (panels c to e) or mouths (medians and counts); B_perm for p_perm",
+  "drawn": "how the number is drawn: bar, open diamond, tick, text, key text, circle, square, triangle, bar right of the swarm (group median, v7; v5 and v6 two ticks), or no (context only)",
+  "source": "input file and column (v9: the _v1_r2 tables of the P4 rerun with script 81 v3 of 25 September 2026)"
+ },
+ "inputs": {
+  "consistency": {
+   "path": "<P2_ROOT>/tables/p2_val_consistency_v1_r2.csv",
+   "bytes": 69528,
+   "mtime": "2026-09-25 18:25:38",
+   "sha256": "7d7620e5c294e0c3524d88a717355c8922d60ecd1fdae18ba37ab14a760568e7"
+  },
+  "consistency_meta": {
+   "path": "<P2_ROOT>/tables/p2_val_consistency_v1_r2_meta.json",
+   "bytes": 119728,
+   "mtime": "2026-09-25 18:25:38",
+   "sha256": "0378de542f7eded86843d480146371536971ee387acdff642318c02de40bbca3"
+  },
+  "surge_skill": {
+   "path": "<P2_ROOT>/tables/p2_val_surge_skill_v1_r2.csv",
+   "bytes": 1212,
+   "mtime": "2026-09-25 18:25:38",
+   "sha256": "a432dcd8c0313a81e65fc32fda09e61ca3f0c8bcc0bc7987ea6a7c39558daa80"
+  },
+  "surge_skill_meta": {
+   "path": "<P2_ROOT>/tables/p2_val_surge_skill_v1_r2_meta.json",
+   "bytes": 117781,
+   "mtime": "2026-09-25 18:25:38",
+   "sha256": "85bfd43b6bc7710b3822a49abda15a258fd424befe715976c6a751ac517c987e"
+  },
+  "glofas": {
+   "path": "<P2_ROOT>/tables/p2_val_glofas_v1_r2.csv",
+   "bytes": 2976,
+   "mtime": "2026-09-25 18:25:38",
+   "sha256": "a3aa2e01a991aa088cc1ee3bec1b2b74a331ab6a2c3732dd6ac8fc394a76fef4"
+  },
+  "glofas_meta": {
+   "path": "<P2_ROOT>/tables/p2_val_glofas_v1_r2_meta.json",
+   "bytes": 117565,
+   "mtime": "2026-09-25 18:25:38",
+   "sha256": "15efe8ec43a41d1e0101238cb67d9f9603211cff0afee9c84b15fc8ad06c441f"
+  },
+  "master": {
+   "path": "<P2_ROOT>/tables/p2_outlets_master_v4.csv",
+   "bytes": 47993,
+   "mtime": "2026-09-11 16:37:48",
+   "sha256": "afc8d05dc8444df58c07b03f3f49d8b36141b5fcda851da9c5cdf2cb073f5539"
+  },
+  "gesla_gauges": {
+   "path": "<P2_ROOT>/tables/p2_gesla_gauges_v1.csv",
+   "bytes": 14208,
+   "mtime": "2026-09-11 11:21:36",
+   "sha256": "104576470013c73655ede586d7eb8e57c516d58ffb5b9548058d2ddc16f2e773"
+  },
+  "series": {
+   "path": "<P2_ROOT>/cache/p2_mouth_series_v2.npz",
+   "bytes": 36133002,
+   "mtime": "2026-09-11 16:01:21",
+   "sha256": "0f29f341243b122d3928e7fb0305dfa8c700d9be9415140f7d1d1631ceb4de81"
+  },
+  "gesla_npz": {
+   "path": "<EXTERNAL_ROOT>/Coastal Flooding/outputs/dao/surge_gesla_v2.npz",
+   "bytes": 225796,
+   "mtime": "2026-08-28 08:31:27",
+   "sha256": "a14cb3730d79e039685fee6a93fe9ea52dc563a4e8650f0135137b9ce0fe75f5"
+  }
+ },
+ "n_rows": 367,
+ "columns": [
+  "panel",
+  "item",
+  "radius_km",
+  "period",
+  "member",
+  "sea",
+  "dam_class",
+  "hyriv",
+  "gauge",
+  "quantity",
+  "value",
+  "unit",
+  "n",
+  "drawn",
+  "source"
+ ],
+ "csv_bytes": 78728,
+ "csv_sha256": "a40f11bd8ab09efcc8d99fa25f057af4e4b4755678567b62f7fecdc56f0dba39",
+ "script_version": "v9 (25 September 2026, P4 rerun r2 tables)",
+ "surge_day_rule": "panel b draws the values of tables/p2_val_surge_skill_v1_r2.csv; since script 81 v3 the runs separation (r = 3; a missing gauge day is a non-exceedance day of the separation, code design 9.1) and the ±1 d and ±3 d windows count calendar days; the check rows of this script (n_hits_table_count, n_common_days_at_model_p95, the step and day rows) come from a recompute under the same rule that reproduces the table at all 8 gauges (asserted); v9: the reading A, reading B and '>' rows of v4 to v8 are dropped",
+ "sign_panel_e": "panel e draws wy_max_day_diff_glofas_minus_merra2 = minus wy_max_day_diff_median of tables/p2_val_glofas_v1_r2.csv (GloFAS v4 minus MERRA-2, positive when the GloFAS v4 maximum comes later); both are in this table",
+ "counts_as_integers": "n_days, n_gauge_peaks, n_hits and the other counts are written as integers (v3)"
+}

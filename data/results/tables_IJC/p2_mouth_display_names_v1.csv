@@ -1,0 +1,4 @@
+hyriv,label,mouth_set,date,source
+20583903,Durusu outlet,A,2026-09-26,"author decision of 26 September 2026: named after Durusu (Terkos) Lake inland of the mouth; HydroRIVERS reach HYRIV 20583903 has no name attribute (hydrorivers_tr_bbox_attrs.csv: NEXT_DOWN 0, LENGTH_KM 2.08, UPLAND_SKM 723.9) and river_basin_name of p2_outlets_master_v4.csv is empty (mouth at 41.352° N, 28.627° E); the name replaces 'Karaburun outlet' (an OpenStreetMap-derived name; Figure 9 v2, Table 4 v3) and 'unnamed'; lake check: review/durusu_outlet_check_2026-09-26.md"
+20600865,Saros outlet,A,2026-09-11,spec 2.3 and 2.4 (design_spec_paper2_2026-09-11_r11.md): the unnamed set-A outlet on the Gulf of Saros
+20597551,İzmit Bay head outlet,B,2026-09-11,spec 2.4 (design_spec_paper2_2026-09-11_r11.md): the unnamed set-B outlet at the head of İzmit Bay

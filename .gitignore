@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.nbc
+*.nbi
+# folders created when the scripts are run (see tools/prepare_workspace.py)
+/cache/
+/tables/
+/figures/
+/logs/*
+!/logs/.gitkeep
+/revised/
+/bench/
+/review/
+/manuscript/
+/external/
+/data/gtsm/
+/data/landmask/
+# credentials are never committed
+.cdsapirc
+.env

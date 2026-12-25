@@ -1,0 +1,968 @@
+{
+ "created": "2026-09-11 15:54:58",
+ "script": "code/77_p2_g1_decisions.py",
+ "trial": false,
+ "g0": {
+  "date": "2026-09-11",
+  "spec": "design_spec_paper2_2026-09-11_r3.md",
+  "decisions": "D1 to D21 accepted as proposed (section 9)",
+  "schedule_D9": "P0 and P1 run now; P2 onward only after the author reports that companion reconstruction has been submitted",
+  "schedule_D9_note": "kept as written at G0; superseded by the D9 record of 11 September 2026 (p2_config.D9)"
+ },
+ "decision": {
+  "id": "G1-5",
+  "date": "2026-09-11",
+  "author_reply": "accept",
+  "text": "compute plan K1: secondary statistics at B = 199 through the levers p2_secondary_b199, p3_qs_b199 and p3_tk_b199 as defined in tables/p2_compute_trial_v2_meta.json; primary nulls and bootstraps at the spec counts; CV threshold grid unchanged (20 candidates, 1,000 draws); 20 % rerun share of screened sensitivities as in the central scenario; a fixed pool of 2 worker processes; projected 37.3 h at the minimum measured speed-up, within the 48 h limit of spec 4.9 (code/p2_compute_plan_g1.json)",
+  "spec": "design_spec_paper2_2026-09-11_r5.md (sections 4.9 and G1 decisions)"
+ },
+ "scope": "compute plan for P2 and P3 only. The v1 clause 'no P2 or later analysis before the author reports the companion reconstruction submission (D9)' is the state of 11 September 2026; the author reported the submission on 11 September 2026 (design_spec_paper2_2026-09-11_r7.md; record p2_config.D9), so D9 is met and the plan applies to a real run started with --paper1-submitted 2026-09-11",
+ "plan_key": "K1",
+ "plan_description": "K0 with reduced B for secondary statistics (levers p2_secondary_b199, p3_qs_b199, p3_tk_b199)",
+ "secondary_statistics_at_reduced_B": {
+  "B": 199,
+  "levers": {
+   "p2_secondary_b199": {
+    "definition": "P2: secondary statistics (adjusted tau, chi, chi-bar, CEP and LMF, lags) at B = 199, while T = N_J(0.95) keeps B = 999 and 1,000 through N_J-only replicates (primary nulls and bootstrap, member and window runs at full B, reruns)",
+    "B": 199,
+    "alone_single_process_central_h": 82.04694259072355,
+    "alone_saved_single_process_h": 5.4654833621236065,
+    "source": {
+     "csv_line": 644,
+     "meta_paths": [
+      "projection.levers.p2_secondary_b199",
+      "projection.lever_results.p2_secondary_b199"
+     ]
+    }
+   },
+   "p3_qs_b199": {
+    "definition": "P3: the (Q, S) pair of the primary water-year bootstrap at B = 199 (A for (Q, S) is reported beside (Q, TWLd), D3); (Q, TWLd) keeps B = 1,000",
+    "B": 199,
+    "alone_single_process_central_h": 81.40370788450548,
+    "alone_saved_single_process_h": 6.108718068341673,
+    "source": {
+     "csv_line": 645,
+     "meta_paths": [
+      "projection.levers.p3_qs_b199",
+      "projection.lever_results.p3_qs_b199"
+     ]
+    }
+   },
+   "p3_tk_b199": {
+    "definition": "P3: the Kendall return period T_K in 199 of the primary bootstrap replicates (T_AND, T_OR, AEP and A keep B = 1,000)",
+    "B": 199,
+    "alone_single_process_central_h": 80.2748991386869,
+    "alone_saved_single_process_h": 7.237526814160248,
+    "source": {
+     "csv_line": 646,
+     "meta_paths": [
+      "projection.levers.p3_tk_b199",
+      "projection.lever_results.p3_tk_b199"
+     ]
+    }
+   }
+  }
+ },
+ "replicate_counts_at_spec_values": {
+  "N1": 999,
+  "N2": 999,
+  "N3": 999,
+  "bootstrap": 1000,
+  "T_AND_null_median": 199,
+  "sensitivity_screening": 199,
+  "sensitivity_rerun_nulls": 999,
+  "sensitivity_rerun_bootstraps": 1000,
+  "parametric_cramer_von_mises_headline_rivers": 500,
+  "power_injections_per_effect_size": 100,
+  "source": "spec D12 and 4.9; tables/p2_compute_trial_v2_meta.json decisions_applied.D12",
+  "note": "primary nulls and bootstraps at the spec counts; only the three levers above reduce B"
+ },
+ "cv_threshold_grid": {
+  "candidates": 20,
+  "p_first": 0.9,
+  "p_last": 0.995,
+  "p_step": 0.005,
+  "posterior_draws": 1000,
+  "status": "unchanged (trial grid)",
+  "source": {
+   "meta_path": "cv_kernel.grid_assumption",
+   "csv_lines": {
+    "kernel cv2_20_1000": 474,
+    "projection_variant v2, single process": 627,
+    "projection_variant v2, 2 workers, min speed-up": 633
+   }
+  }
+ },
+ "sensitivity_reruns": {
+  "rerun_share_of_screened_sensitivities": 0.2,
+  "rerun_B": {
+   "nulls": 999,
+   "bootstraps": 1000
+  },
+  "status": "as in the central scenario of trial v2",
+  "source": {
+   "meta_path": "projection.scenarios.central",
+   "csv_lines": {
+    "P2 reruns (count_central 4.14237)": 572,
+    "P3 reruns (count_central 4.09947)": 612,
+    "lever no_reruns (not applied)": 647
+   }
+  }
+ },
+ "workers": {
+  "pool": "fixed",
+  "processes": 2,
+  "speedup_min": {
+   "P2": 1.8747959599372424,
+   "P3": 1.9663301404951514
+  },
+  "speedup_median": {
+   "P2": 1.965206525015424,
+   "P3": 1.9711618525537133
+  },
+  "rounds_run": 2,
+  "memory_gb": 0.5920333862304688,
+  "ram_min_gb": 0.741,
+  "memory_rule_met": true,
+  "source": {
+   "csv_line": 526,
+   "meta_path": "parallel.summary.2"
+  }
+ },
+ "projected_wall_hours": {
+  "single_process_central": {
+   "P2": 21.39809694754127,
+   "P3": 50.92136416776049,
+   "P2_plus_P3": 72.31946111530175
+  },
+  "two_workers_min_speedup_central": 37.31178023036388,
+  "two_workers_median_speedup_central": 36.721742045619976,
+  "limit_h": 48.0,
+  "limit_source": "spec 4.9 (D19)",
+  "within_limit_at_min_speedup": true,
+  "source": {
+   "csv_line": 692,
+   "meta_path": "projection.combinations.K1"
+  }
+ },
+ "reference_K0": {
+  "single_process_central_h": 87.51242595284715,
+  "two_workers_min_speedup_central_h": 45.1740454620942,
+  "source": {
+   "csv_line": 691,
+   "meta_path": "projection.combinations.K0"
+  },
+  "g1_status_csv_lines": [
+   696,
+   697
+  ]
+ },
+ "not_part_of_the_plan": [
+  "lever no_reruns (K2)",
+  "CV grids of 10 candidates or 500 draws (K3, K4)",
+  "3 to 6 workers (not measured, memory rule)",
+  "inner N1 null of the P3 bootstrap in a subset of the 1,000 replicates (lever p3_inner_null_b50 of plans v2 to v4, the first 50 of 1,000; not applied from plan v5: the author chose the full count at gate G2 on 25 September 2026, inner_null_schedule.author_decision)"
+ ],
+ "trial_assumptions": {
+  "meta_path": "projection.assumptions",
+  "p3_costs": "P3 costs come from kernels on synthetic samples sized by the largest set-A cluster counts; P3 code does not exist yet (spec 4.5 new code), so the P3 projection is an implementation-dependent estimate. The CV threshold kernel is a cost proxy of Northrop et al. (2017) in its v2 form; spec 4.1 fixes only the range p = 0.90 to 0.995, so the primary projection assumes 20 candidates and 1,000 posterior draws and the variants give 10 candidates and 500 draws.",
+  "parallel": "Parallel projections divide item hours by the speed-up measured for the same number of worker processes, as the minimum and the median over repeated rounds of short tasks with per-round single-worker baselines; long runs on this laptop may throttle further. The memory rule compares workers x the largest measured peak worker working set with 80 % of the lowest RAM available read before a pool."
+ },
+ "inputs": {
+  "compute_trial_v2_csv": {
+   "path": "<P2_ROOT>/tables/p2_compute_trial_v2.csv",
+   "bytes": 113528,
+   "mtime": "2026-09-11 14:07:29",
+   "sha256": "921d05fb03193eef27ffb200b8ffb29e0ffef8c1f4592c7ebb85b39e4c522037"
+  },
+  "compute_trial_v2_meta": {
+   "path": "<P2_ROOT>/tables/p2_compute_trial_v2_meta.json",
+   "bytes": 58733,
+   "mtime": "2026-09-11 14:07:29",
+   "sha256": "9ed8832ce5ee70d81961b3db9d47669c67e49aa880a09ef2022cacfeac4a007d"
+  }
+ },
+ "line_numbers": "csv line numbers count the header as line 1; each record occupies one line (checked)",
+ "plan_version": 5,
+ "written": "2026-09-25",
+ "supersedes": {
+  "path": "<P2_ROOT>/code/p2_compute_plan_g1_v4_2026-09-14.json",
+  "sha256": "313117e333fd34957dc9322d04756ba0b3a2c18154948997b2fa493cecd59028",
+  "note": "the v4 file of 14 September 2026 is kept unchanged; v5 sets inner_null_schedule to the author's count of gate G2 (lever p3_inner_null_full, B_inner_boot 1000, reduction factor 1.0, share 1.0, the new definition, author_decision, reason and status), keeps the v4 schedule, the v4 author_decision (not an author decision, review/erratum_plan_v4_inner_null_label_2026-09-24.md), reason and status under labelled keys, keeps every cost record of v3 and v4, replaces the one entry of not_part_of_the_plan on the full schedule, and adds projected_wall_hours_with_inner_null_v5. v1 (G1-5 as accepted), v2 and v3 are also kept unchanged"
+ },
+ "writer": "code/108_p2_plan_v5_inner_null_author.py (p2lib.runner.load_plan reads this file through runner.PLAN_PATH = p2_config OUTPUTS COMPUTE_PLAN_G1_V5, runner v7 of 25 September 2026)",
+ "inner_null_schedule": {
+  "lever": "p3_inner_null_full",
+  "B_inner_boot": 1000,
+  "definition": "P3: the inner N1 null of 99 replicates per bootstrap replicate at the headline rivers (spec 4.3 headline bands, D12) runs in every one of the 1,000 water-year bootstrap replicates (the full count, the reading of design 2.7 and D12); the bands that use it are A_null_inner. Every other statistic of the bootstrap keeps its plan K1 count; in the replicates b >= 199 the inner null runs for the pair computed there, (Q, TWLd), because the lever p3_qs_b199 computes the second pair (Q, S) only in b < 199",
+  "reduction_factor": 1.0,
+  "share_of_bootstrap_replicates": 1.0,
+  "author_decision": {
+   "date": "2026-09-25",
+   "B_inner_boot": 1000,
+   "source": "author, gate G2, chat of 25 September 2026",
+   "reason_as_given": "the author chose the recommended full count (about 40.7 to 42.2 h in total at 2 workers against about 37.9 h for 50)",
+   "corrects": "plan v4, which recorded 50 as an author decision the author had not made (review/erratum_plan_v4_inner_null_label_2026-09-24.md)"
+  },
+  "reason": "the author's decision at gate G2 (author_decision, 25 September 2026): the full count, 1,000 of 1,000, as the G2 summary recommended (review/g2_summary_2026-09-25.md). The count 50 of plan v2 to v4 (lever p3_inner_null_b50) is not applied: plan v4 recorded it as an author decision of 12 September 2026 that the author had not made (review/erratum_plan_v4_inner_null_label_2026-09-24.md). On the measured cost the full schedule gives about 40.7 to 42.2 h in total at 2 workers on the accepted K1 projection at the 20 % rerun share of plan K1 (block projected_wall_hours_with_inner_null_v5), inside the 48 h limit of spec 4.9 and D19",
+  "status": "count of plan K1 decided by the author (plan v5): driver 80 applies B_inner_boot 1000 by default (min(B_inner_boot, B_boot) replicates carry the inner null), runner.gate_inner_null_count lets a real P3 run start only with that count (runner v7, PLAN_PATH = p2_config OUTPUTS COMPUTE_PLAN_G1_V5), and every output meta carries levers_applied.inner_null, inner_null_schedule (with author_decision) and inner_null_count_gate; a compute choice, not a change of any estimator. The bands that use the inner null are A_null_inner",
+  "schedule_v4": {
+   "lever": "p3_inner_null_b50",
+   "B_inner_boot": 50,
+   "definition": "P3: the inner N1 null of 99 replicates per bootstrap replicate at the headline rivers (spec 4.3 headline bands, D12) runs in the first 50 of the 1,000 water-year bootstrap replicates, not in all of them; the bands that use it are A_null_inner. Every other statistic of the bootstrap keeps its plan K1 count",
+   "reduction_factor": 20.0,
+   "share_of_bootstrap_replicates": 0.05
+  },
+  "author_decision_v4_as_recorded": {
+   "date": "2026-09-12",
+   "B_inner_boot": 50,
+   "decided_by": "the author",
+   "record": "task instruction of the code-readiness round of the this study analysis code (12 September 2026): keep the reduced schedule the bench used (inner null in a fixed subset of bootstrap replicates, applied at the headline rivers) and record it as an explicit lever of plan K1 with its cost and the reduction factor; named there as a decision already settled by the author's accepted rules, to be applied and not asked again. Restated unchanged in the task of the readiness record v2 (14 September 2026)",
+   "count_applied": "the inner N1 null of 99 replicates at the headline rivers in the bootstrap replicates b < 50 of 1,000 (lever p3_inner_null_b50, reduction factor 20), the share of the bench schedule (5 of 99)",
+   "reason_as_given": "the full schedule costs about 54.2 h at 2 workers and breaches the 48 h ceiling the author accepted under D19",
+   "reason_status": "the cost in that reason is superseded: plan v3 and the verification of 14 September 2026 measured the full schedule at 3 to 5 h at 2 workers on top of the plan, inside 48 h at the 20 % rerun share of plan K1 (block cost_update_2026_09_14 below). The decision is recorded as the author gave it; the reason is kept as given and is not repeated as a fact. The headroom block below gives the rerun shares at which each count reaches the 48 h limit",
+   "recorded_by": "code/codeready_v2_2026-09-14/p2_plan_v4_writer.py (readiness record v2, 14 September 2026)"
+  },
+  "author_decision_v4_status": "not an author decision: the count 50 was proposed by the assistant on 12 September 2026 under the 48 h ceiling of D19 and recorded in plan v4 as the author's (review/erratum_plan_v4_inner_null_label_2026-09-24.md); kept here unchanged as the record of plan v4, superseded by author_decision of gate G2",
+  "reason_v4": "the author's decision of 12 September 2026 (author_decision): the reduced schedule of the bench, 50 of 1,000. The cost given with it (about 54.2 h at 2 workers for the full schedule) is superseded by plan v3 and by cost_update_2026_09_14; on the measured cost the full schedule fits the 48 h limit at the 20 % rerun share of plan K1 and reaches it at a rerun share of about 31 % (lever: about 39 %), see rerun_share_headroom",
+  "status_v4": "lever of plan K1 with the author's count recorded (plan v4): driver 80 applies B_inner_boot 50 by default, runner.gate_inner_null_count lets a real P3 run start only with that count, and every output meta carries levers_applied.inner_null, inner_null_schedule (with author_decision) and inner_null_count_gate; a compute choice, not a change of any estimator. The bands that use the inner null are A_null_inner",
+  "sources": {
+   "bench_report": "SCRATCH/p2bench/bench_auditfix_20260912/bench_report_20260911.json (15 of 15 checks ok, 1648.2 s, 2 workers), details.bench_units_scaled_s and the BOOT chunk timing files of its p3/cache folder",
+   "readiness_record": "review/p2_code_readiness_v1.md, sections 7 and 8 item 2 (the 90.3 h and 54.2 h figures of the full schedule and the 49.52 h and 33.44 h figures of the benched schedule)",
+   "limit": "design_spec_paper2_2026-09-11_r7.md section 4.9 and decision D19: 48 h"
+  },
+  "bench_schedule_that_measured_it": {
+   "B_p3_boot": 99,
+   "B_inner_boot": 5,
+   "N_inner": 19,
+   "headline_rivers": 6,
+   "set_a_mouths": 15
+  },
+  "cost_correction_2026_09_14": {
+   "method": "the inner-null cost per bootstrap replicate is the median time of the bench P3 bootstrap replicates that carried it (b = 1 to B_inner_boot - 1; b = 0 carries the worker warm-up) minus the median of those without it (b = B_inner_boot to B_secondary - 1, the same depth otherwise), both pairs, 99 inner replicates (jrp.N_INNER, which driver 80 always uses), at the 6 headline rivers of the bench; scaled by 8 / 6 to the headline rivers of the real run, because the inner null runs only there (jrp.jrp_replicate); the second pair (Q, S) runs only in b < 199 (lever p3_qs_b199), so replicates b >= 199 are charged one pair (half). Central value: mean of the two runs on a quiet machine; upper value: the run that shared the machine with two test suites. The 2-worker hours divide by the minimum measured P3 speed-up 1.9663 and are added to the bench-unit rebuild of the audit fix bench (33.44 h, which has no item for the P3 inner null) and to the accepted K1 projection of G1-5 (37.31 h, which has none either)",
+   "inner_null_s_per_bootstrap_replicate_bench": {
+    "quiet_runs": [
+     30.524,
+     29.524
+    ],
+    "central_quiet_mean": 30.024,
+    "shared_machine_run": [
+     42.869
+    ]
+   },
+   "inner_null_s_per_bootstrap_replicate_real_8_headline_both_pairs": {
+    "central": 40.03,
+    "upper": 57.16
+   },
+   "inner_null_s_per_headline_river_per_pair_per_inner_replicate": 0.0253,
+   "central": {
+    "full_schedule_1000": {
+     "B_inner_boot": 1000,
+     "inner_null_h_single_process": 6.67,
+     "inner_null_h_2_workers": 3.39,
+     "total_2_workers_bench_unit_rebuild_h": 36.83,
+     "total_2_workers_accepted_K1_projection_h": 40.7,
+     "within_48h_limit": true
+    },
+    "lever_b50": {
+     "B_inner_boot": 50,
+     "inner_null_h_single_process": 0.56,
+     "inner_null_h_2_workers": 0.28,
+     "total_2_workers_bench_unit_rebuild_h": 33.72,
+     "total_2_workers_accepted_K1_projection_h": 37.59,
+     "within_48h_limit": true
+    },
+    "lever_b100_alternative": {
+     "B_inner_boot": 100,
+     "inner_null_h_single_process": 1.11,
+     "inner_null_h_2_workers": 0.57,
+     "total_2_workers_bench_unit_rebuild_h": 34.01,
+     "total_2_workers_accepted_K1_projection_h": 37.88,
+     "within_48h_limit": true
+    },
+    "lever_b500_alternative": {
+     "B_inner_boot": 500,
+     "inner_null_h_single_process": 3.89,
+     "inner_null_h_2_workers": 1.98,
+     "total_2_workers_bench_unit_rebuild_h": 35.42,
+     "total_2_workers_accepted_K1_projection_h": 39.29,
+     "within_48h_limit": true
+    }
+   },
+   "upper": {
+    "full_schedule_1000": {
+     "B_inner_boot": 1000,
+     "inner_null_h_single_process": 9.52,
+     "inner_null_h_2_workers": 4.84,
+     "total_2_workers_bench_unit_rebuild_h": 38.28,
+     "total_2_workers_accepted_K1_projection_h": 42.15,
+     "within_48h_limit": true
+    },
+    "lever_b50": {
+     "B_inner_boot": 50,
+     "inner_null_h_single_process": 0.79,
+     "inner_null_h_2_workers": 0.4,
+     "total_2_workers_bench_unit_rebuild_h": 33.84,
+     "total_2_workers_accepted_K1_projection_h": 37.72,
+     "within_48h_limit": true
+    },
+    "lever_b100_alternative": {
+     "B_inner_boot": 100,
+     "inner_null_h_single_process": 1.59,
+     "inner_null_h_2_workers": 0.81,
+     "total_2_workers_bench_unit_rebuild_h": 34.25,
+     "total_2_workers_accepted_K1_projection_h": 38.12,
+     "within_48h_limit": true
+    },
+    "lever_b500_alternative": {
+     "B_inner_boot": 500,
+     "inner_null_h_single_process": 5.55,
+     "inner_null_h_2_workers": 2.82,
+     "total_2_workers_bench_unit_rebuild_h": 36.26,
+     "total_2_workers_accepted_K1_projection_h": 40.13,
+     "within_48h_limit": true
+    }
+   },
+   "measurements": [
+    {
+     "timing_file": "<SCRATCH>/p2bench/bench_auditfix_20260912/p3/cache/p2_p3_S00_BOOT_chunk000_b0to50_v1_timing.json",
+     "timing_sha256": "912c1a56dac8e5129017b87f18b5b118631e6d5950304804fe8f096b4a9aa0d1",
+     "seconds_b0_to_b48": [
+      43.771,
+      41.467,
+      40.942,
+      38.149,
+      40.107,
+      9.784,
+      11.025,
+      9.665,
+      10.074,
+      10.61,
+      8.563,
+      10.413,
+      11.236,
+      9.06,
+      9.676,
+      9.507,
+      12.274,
+      9.458,
+      12.455,
+      9.928,
+      9.899,
+      10.445,
+      10.819,
+      9.368,
+      9.734,
+      9.543,
+      10.352,
+      11.436,
+      11.625,
+      11.752,
+      9.461,
+      10.473,
+      9.573,
+      9.85,
+      9.908,
+      13.6,
+      9.324,
+      9.381,
+      9.71,
+      11.221,
+      10.75,
+      10.925,
+      12.073,
+      9.712,
+      10.128,
+      11.232,
+      10.288,
+      9.664,
+      9.406
+     ],
+     "B_inner_boot": 5,
+     "B_secondary": 49,
+     "pairs": [
+      "Q_TWLd",
+      "Q_S"
+     ],
+     "headline_rivers_bench": 6,
+     "median_s_with_inner_b1_to_b4": 40.525,
+     "median_s_without_inner_b5_to_b48": 10.001,
+     "inner_null_s_per_bootstrap_replicate_bench": 30.524,
+     "bench_k1_projection_2_workers_h": 33.44,
+     "label": "audit fix bench, 12 September 2026, quiet machine",
+     "run_folder": "<SCRATCH>/p2bench/bench_auditfix_20260912",
+     "machine": "quiet"
+    },
+    {
+     "timing_file": "<P2_ROOT>/bench/bench_20260912_20260912_053658/p3/cache/p2_p3_S00_BOOT_chunk000_b0to50_v1_timing.json",
+     "timing_sha256": "034da0b9fefc609adb7de9afc93827805a94df9fd5ecbfc90b3d34a7bc43d083",
+     "seconds_b0_to_b48": [
+      54.032,
+      59.904,
+      44.28,
+      54.088,
+      52.099,
+      10.079,
+      11.187,
+      12.855,
+      13.908,
+      14.106,
+      13.749,
+      10.676,
+      9.962,
+      10.383,
+      10.82,
+      9.071,
+      9.07,
+      10.529,
+      9.676,
+      9.993,
+      11.487,
+      10.538,
+      9.168,
+      11.448,
+      8.245,
+      9.032,
+      9.012,
+      11.002,
+      10.192,
+      10.258,
+      9.776,
+      11.206,
+      9.82,
+      9.668,
+      10.402,
+      10.084,
+      11.125,
+      9.922,
+      9.528,
+      10.518,
+      10.799,
+      10.074,
+      10.0,
+      10.997,
+      9.948,
+      10.54,
+      10.107,
+      10.777,
+      9.839
+     ],
+     "B_inner_boot": 5,
+     "B_secondary": 49,
+     "pairs": [
+      "Q_TWLd",
+      "Q_S"
+     ],
+     "headline_rivers_bench": 6,
+     "median_s_with_inner_b1_to_b4": 53.093,
+     "median_s_without_inner_b5_to_b48": 10.225,
+     "inner_null_s_per_bootstrap_replicate_bench": 42.869,
+     "bench_k1_projection_2_workers_h": 38.53,
+     "label": "durable bench, 12 September 2026, two test suites on the machine",
+     "run_folder": "<P2_ROOT>/bench/bench_20260912_20260912_053658",
+     "machine": "shared"
+    },
+    {
+     "timing_file": "<P2_ROOT>/bench/bench_20260912_20260914_121503/p3/cache/p2_p3_S00_BOOT_chunk000_b0to50_v1_timing.json",
+     "timing_sha256": "d71dc1a5f8f6a23595ad8ddbade34f6502a7e3a6a93d4635542ca3ea8dada64f",
+     "seconds_b0_to_b48": [
+      56.723,
+      39.313,
+      37.873,
+      47.027,
+      34.065,
+      8.664,
+      8.55,
+      8.589,
+      10.425,
+      10.527,
+      9.999,
+      10.609,
+      8.306,
+      9.64,
+      9.494,
+      9.192,
+      8.336,
+      8.719,
+      9.748,
+      8.482,
+      10.504,
+      10.418,
+      9.252,
+      11.378,
+      9.613,
+      9.068,
+      9.001,
+      9.041,
+      9.036,
+      8.929,
+      7.387,
+      9.932,
+      8.27,
+      8.2,
+      10.035,
+      8.612,
+      9.954,
+      7.736,
+      9.349,
+      8.408,
+      9.314,
+      8.235,
+      8.615,
+      9.292,
+      9.07,
+      9.059,
+      8.34,
+      9.991,
+      9.419
+     ],
+     "B_inner_boot": 5,
+     "B_secondary": 49,
+     "pairs": [
+      "Q_TWLd",
+      "Q_S"
+     ],
+     "headline_rivers_bench": 6,
+     "median_s_with_inner_b1_to_b4": 38.593,
+     "median_s_without_inner_b5_to_b48": 9.069,
+     "inner_null_s_per_bootstrap_replicate_bench": 29.524,
+     "bench_k1_projection_2_workers_h": 33.42,
+     "label": "records-round bench, 14 September 2026",
+     "run_folder": "<P2_ROOT>/bench/bench_20260912_20260914_121503",
+     "machine": "quiet"
+    }
+   ],
+   "why_v2_was_overstated": "(1) the bench option --N-inner 19 reaches driver 79 only, and driver 80 ran 99 inner replicates, so estimate (a) of v2 (1.607 s per inner replicate from a divisor of 19, 159.1 s per bootstrap replicate) is too large by 99/19 = 5.21; (2) estimate (b) of v2 back-solves from the readiness figures P3 90.3 h and 54.2 h at 2 workers, which cannot be reproduced from the recorded bench units; the only bench unit that contains the inner null, p3_inner_replicate (160.8 s in the audit fix bench), scales the whole replicate by the mouth ratio 59/15, while the inner null runs only at the headline rivers; the two estimates therefore agreed by coincidence, not by independent confirmation",
+   "superseded_v2_record": {
+    "cost_hours": {
+     "method": "two independent estimates of the cost of the inner null itself. (a) measured: the bench P3 bootstrap replicates that carried the inner null (b < 5, N_inner 19, 6 headline rivers) took 40.887 s each against 10.350 s for the replicates without it (5 <= b < 49), so one inner replicate costs 1.607 s; at the spec count N_inner = 99 that is 159.1 s per bootstrap replicate, 44.20 h over 1,000 replicates, or 58.9 h if the cost is scaled from the 6 headline rivers of the bench to the 8 of the real run. (b) recorded: the readiness record gives P3 90.3 h for the full schedule and 49.52 h for the benched schedule (5 of 99), which back-solves to 42.95 h for the inner null at 1,000 replicates and 47.35 h for P3 without it",
+     "inner_null_all_1000_h_single_process": {
+      "measured_bench_units": 44.2,
+      "measured_scaled_to_8_headline": 58.9,
+      "back_solved": 42.95
+     },
+     "inner_null_b50_h_single_process": {
+      "measured_bench_units": 2.21,
+      "measured_scaled_to_8_headline": 2.95,
+      "back_solved": 2.15
+     },
+     "saving_h_single_process": 40.8,
+     "saving_h_two_workers": 20.8,
+     "p3_without_inner_null_h_single_process": 47.35
+    },
+    "totals_h": {
+     "note": "P2 15.47 h from the bench-unit rebuild; the 2-worker figures divide by the minimum measured P3 speed-up 1.9663 of plan K1",
+     "full_schedule_1000": {
+      "P3_single_process": 90.3,
+      "total_single_process": 105.77,
+      "total_2_workers": 53.79,
+      "within_48h_limit": false
+     },
+     "lever_b50": {
+      "P3_single_process": 49.5,
+      "total_single_process": 64.97,
+      "total_2_workers": 33.04,
+      "within_48h_limit": true
+     },
+     "lever_b100_alternative": {
+      "P3_single_process": 51.65,
+      "total_single_process": 67.12,
+      "total_2_workers": 34.13,
+      "within_48h_limit": true
+     },
+     "lever_b500_alternative": {
+      "P3_single_process": 68.83,
+      "total_single_process": 84.3,
+      "total_2_workers": 42.87,
+      "within_48h_limit": true
+     }
+    },
+    "reason_v2": "the full schedule (inner null in all 1,000 replicates, the reading of design 2.7 and D12) was costed at about 54.2 h at 2 workers against the 48 h limit of spec 4.9 and D19, which it breaches; the reduced schedule is the one the end to end bench measured (inner null in 5 of 99 bootstrap replicates, the same 5 per cent share) and it leaves the plan inside the limit with a wide margin",
+    "status_v2": "lever of plan K1, applied by driver 80 as B_inner_boot and recorded in every output meta (levers_applied.inner_null and inner_null_schedule); it is a compute decision, not a change of any estimator, and the author may raise it up to about 500 of 1,000 and still sit inside the 48 h limit (42.9 h at 2 workers, see cost_hours below)"
+   }
+  },
+  "reason_v3": "recorded on 12 September 2026 as: the full schedule was costed at about 54.2 h at 2 workers against the 48 h limit of spec 4.9 and D19. That cost is overstated (see cost_correction_2026_09_14): measured again, the full schedule adds about 6.7 h single process (3.4 h at 2 workers) and the plan stays inside the 48 h limit with it (40.7 h at 2 workers on the accepted K1 projection). The lever is kept as applied in the code and in spec r8, and whether to keep it or to run the full schedule is for the author",
+  "status_v3": "lever of plan K1, applied by driver 80 as B_inner_boot and recorded in every output meta (levers_applied.inner_null and inner_null_schedule); a compute choice, not a change of any estimator. On the corrected cost every count from 50 to 1,000 fits the 48 h limit; the count awaits the author (spec r8, pre-run decision 2)",
+  "cost_update_2026_09_14": {
+   "method": "as cost_correction_2026_09_14 (plan v3): per bench run, the median time of the P3 bootstrap replicates b = 1 to B_inner_boot - 1 (with the inner null of 99 at the 6 headline rivers of the bench) minus the median of the replicates b = B_inner_boot to B_secondary - 1; scaled by 8 / 6 to the headline rivers of the real run; the second pair charged only in b < 199 (lever p3_qs_b199) except in the reading both_pairs_in_every_replicate; 2-worker hours at the minimum measured P3 speed-up 1.9663, added to the accepted K1 projection of G1-5 (37.31 h), which has no inner-null item. Every bench run on disk that timed the inner null is used (plan v3 used three), so the lowest, median and highest cost bracket the machine state (quiet or shared) of this laptop",
+   "inner_null_s_per_bootstrap_replicate_bench": {
+    "lowest": 28.182,
+    "median": 30.539,
+    "highest": 42.869,
+    "runs": 7
+   },
+   "bench_k1_rebuild_2_workers_h": {
+    "lowest": 32.64,
+    "highest": 39.4,
+    "runs": 7
+   },
+   "by_count": {
+    "lever_b50": {
+     "B_inner_boot": 50,
+     "lowest_bench": {
+      "inner_null_h_single_process": 0.52,
+      "inner_null_h_2_workers": 0.27,
+      "total_2_workers_on_accepted_K1_h": 37.58
+     },
+     "median_bench": {
+      "inner_null_h_single_process": 0.57,
+      "inner_null_h_2_workers": 0.29,
+      "total_2_workers_on_accepted_K1_h": 37.6
+     },
+     "highest_bench": {
+      "inner_null_h_single_process": 0.79,
+      "inner_null_h_2_workers": 0.4,
+      "total_2_workers_on_accepted_K1_h": 37.72
+     },
+     "highest_bench_both_pairs_in_every_replicate": {
+      "inner_null_h_2_workers": 0.4,
+      "total_2_workers_on_accepted_K1_h": 37.72,
+      "total_2_workers_on_slowest_bench_rebuild_h": 39.8
+     }
+    },
+    "b100": {
+     "B_inner_boot": 100,
+     "lowest_bench": {
+      "inner_null_h_single_process": 1.04,
+      "inner_null_h_2_workers": 0.53,
+      "total_2_workers_on_accepted_K1_h": 37.84
+     },
+     "median_bench": {
+      "inner_null_h_single_process": 1.13,
+      "inner_null_h_2_workers": 0.58,
+      "total_2_workers_on_accepted_K1_h": 37.89
+     },
+     "highest_bench": {
+      "inner_null_h_single_process": 1.59,
+      "inner_null_h_2_workers": 0.81,
+      "total_2_workers_on_accepted_K1_h": 38.12
+     },
+     "highest_bench_both_pairs_in_every_replicate": {
+      "inner_null_h_2_workers": 0.81,
+      "total_2_workers_on_accepted_K1_h": 38.12,
+      "total_2_workers_on_slowest_bench_rebuild_h": 40.21
+     }
+    },
+    "b500": {
+     "B_inner_boot": 500,
+     "lowest_bench": {
+      "inner_null_h_single_process": 3.65,
+      "inner_null_h_2_workers": 1.86,
+      "total_2_workers_on_accepted_K1_h": 39.17
+     },
+     "median_bench": {
+      "inner_null_h_single_process": 3.95,
+      "inner_null_h_2_workers": 2.01,
+      "total_2_workers_on_accepted_K1_h": 39.32
+     },
+     "highest_bench": {
+      "inner_null_h_single_process": 5.55,
+      "inner_null_h_2_workers": 2.82,
+      "total_2_workers_on_accepted_K1_h": 40.13
+     },
+     "highest_bench_both_pairs_in_every_replicate": {
+      "inner_null_h_2_workers": 4.04,
+      "total_2_workers_on_accepted_K1_h": 41.35,
+      "total_2_workers_on_slowest_bench_rebuild_h": 43.44
+     }
+    },
+    "full_schedule_1000": {
+     "B_inner_boot": 1000,
+     "lowest_bench": {
+      "inner_null_h_single_process": 6.26,
+      "inner_null_h_2_workers": 3.18,
+      "total_2_workers_on_accepted_K1_h": 40.49
+     },
+     "median_bench": {
+      "inner_null_h_single_process": 6.78,
+      "inner_null_h_2_workers": 3.45,
+      "total_2_workers_on_accepted_K1_h": 40.76
+     },
+     "highest_bench": {
+      "inner_null_h_single_process": 9.52,
+      "inner_null_h_2_workers": 4.84,
+      "total_2_workers_on_accepted_K1_h": 42.15
+     },
+     "highest_bench_both_pairs_in_every_replicate": {
+      "inner_null_h_2_workers": 8.07,
+      "total_2_workers_on_accepted_K1_h": 45.39,
+      "total_2_workers_on_slowest_bench_rebuild_h": 47.47
+     }
+    }
+   },
+   "measurements": [
+    {
+     "run_folder": "<P2_ROOT>/bench/bench_20260911_20260914_130616",
+     "timing_file": "<P2_ROOT>/bench/bench_20260911_20260914_130616/p3/cache/p2_p3_S00_BOOT_chunk000_b0to50_v1_timing.json",
+     "timing_sha256": "860745dcae98455a0a98d38d79e716c7e145ddeb5486b84bbad9d0053400683f",
+     "timing_written": "2026-09-14 13:37:55",
+     "B_inner_boot": 5,
+     "B_secondary": 49,
+     "pairs": [
+      "Q_TWLd",
+      "Q_S"
+     ],
+     "headline_rivers_bench": 6,
+     "median_s_with_inner": 48.026,
+     "median_s_without_inner": 11.403,
+     "inner_null_s_per_bootstrap_replicate_bench": 36.623,
+     "bench_k1_rebuild_2_workers_h": 39.4
+    },
+    {
+     "run_folder": "<P2_ROOT>/bench/bench_20260912_20260912_053658",
+     "timing_file": "<P2_ROOT>/bench/bench_20260912_20260912_053658/p3/cache/p2_p3_S00_BOOT_chunk000_b0to50_v1_timing.json",
+     "timing_sha256": "034da0b9fefc609adb7de9afc93827805a94df9fd5ecbfc90b3d34a7bc43d083",
+     "timing_written": "2026-09-12 06:05:49",
+     "B_inner_boot": 5,
+     "B_secondary": 49,
+     "pairs": [
+      "Q_TWLd",
+      "Q_S"
+     ],
+     "headline_rivers_bench": 6,
+     "median_s_with_inner": 53.093,
+     "median_s_without_inner": 10.225,
+     "inner_null_s_per_bootstrap_replicate_bench": 42.869,
+     "bench_k1_rebuild_2_workers_h": 38.53
+    },
+    {
+     "run_folder": "<P2_ROOT>/bench/bench_20260912_20260914_121503",
+     "timing_file": "<P2_ROOT>/bench/bench_20260912_20260914_121503/p3/cache/p2_p3_S00_BOOT_chunk000_b0to50_v1_timing.json",
+     "timing_sha256": "d71dc1a5f8f6a23595ad8ddbade34f6502a7e3a6a93d4635542ca3ea8dada64f",
+     "timing_written": "2026-09-14 12:40:57",
+     "B_inner_boot": 5,
+     "B_secondary": 49,
+     "pairs": [
+      "Q_TWLd",
+      "Q_S"
+     ],
+     "headline_rivers_bench": 6,
+     "median_s_with_inner": 38.593,
+     "median_s_without_inner": 9.069,
+     "inner_null_s_per_bootstrap_replicate_bench": 29.524,
+     "bench_k1_rebuild_2_workers_h": 33.42
+    },
+    {
+     "run_folder": "<SCRATCH>/p2bench/bench_20260911_20260914_151748",
+     "timing_file": "<SCRATCH>/p2bench/bench_20260911_20260914_151748/p3/cache/p2_p3_S00_BOOT_chunk000_b0to50_v1_timing.json",
+     "timing_sha256": "f9ad04eab66cb99fa15c4e7b911e2ffbf63c6d7652d9f9d7738322b0b363fd42",
+     "timing_written": "2026-09-14 15:44:31",
+     "B_inner_boot": 5,
+     "B_secondary": 49,
+     "pairs": [
+      "Q_TWLd",
+      "Q_S"
+     ],
+     "headline_rivers_bench": 6,
+     "median_s_with_inner": 42.015,
+     "median_s_without_inner": 10.081,
+     "inner_null_s_per_bootstrap_replicate_bench": 31.935,
+     "bench_k1_rebuild_2_workers_h": 36.76
+    },
+    {
+     "run_folder": "<SCRATCH>/p2bench/bench_20260911_r2",
+     "timing_file": "<SCRATCH>/p2bench/bench_20260911_r2/p3/cache/p2_p3_S00_BOOT_chunk000_b0to50_v1_timing.json",
+     "timing_sha256": "de69817352ff53df0a30810d792567a8f6413d653ff7a98f6e80352d3e566f23",
+     "timing_written": "2026-09-12 01:57:07",
+     "B_inner_boot": 5,
+     "B_secondary": 49,
+     "pairs": [
+      "Q_TWLd",
+      "Q_S"
+     ],
+     "headline_rivers_bench": 6,
+     "median_s_with_inner": 40.426,
+     "median_s_without_inner": 9.888,
+     "inner_null_s_per_bootstrap_replicate_bench": 30.539,
+     "bench_k1_rebuild_2_workers_h": 32.64
+    },
+    {
+     "run_folder": "<SCRATCH>/p2bench/bench_auditfix_20260912",
+     "timing_file": "<SCRATCH>/p2bench/bench_auditfix_20260912/p3/cache/p2_p3_S00_BOOT_chunk000_b0to50_v1_timing.json",
+     "timing_sha256": "912c1a56dac8e5129017b87f18b5b118631e6d5950304804fe8f096b4a9aa0d1",
+     "timing_written": "2026-09-12 04:06:31",
+     "B_inner_boot": 5,
+     "B_secondary": 49,
+     "pairs": [
+      "Q_TWLd",
+      "Q_S"
+     ],
+     "headline_rivers_bench": 6,
+     "median_s_with_inner": 40.525,
+     "median_s_without_inner": 10.001,
+     "inner_null_s_per_bootstrap_replicate_bench": 30.524,
+     "bench_k1_rebuild_2_workers_h": 33.44
+    },
+    {
+     "run_folder": "<SCRATCH>/p2bench/p2bench_check_20260912",
+     "timing_file": "<SCRATCH>/p2bench/p2bench_check_20260912/p3/cache/p2_p3_S00_BOOT_chunk000_b0to50_v1_timing.json",
+     "timing_sha256": "d97950d9af31eab3914769bc5f7b2fed3c1d2b2c746b30f15cf77de33b4ccb28",
+     "timing_written": "2026-09-12 02:28:58",
+     "B_inner_boot": 5,
+     "B_secondary": 49,
+     "pairs": [
+      "Q_TWLd",
+      "Q_S"
+     ],
+     "headline_rivers_bench": 6,
+     "median_s_with_inner": 38.205,
+     "median_s_without_inner": 10.023,
+     "inner_null_s_per_bootstrap_replicate_bench": 28.182,
+     "bench_k1_rebuild_2_workers_h": 32.69
+    }
+   ]
+  },
+  "rerun_share_headroom": {
+   "why": "screen_and_rerun (p2lib.runner) reruns every screened sensitivity with a material verdict or a sea-level p in [0.02, 0.10]; it has no cap, so the rerun share of plan K1 (20 %) is an assumption that only the real P2 run measures. Spec r9 item 1 adds the storm-scale statistics (pooled_E_storm, bh_share_N3) to the verdicts, which may raise it. The rerun items of the compute trial scale with the share",
+   "trial_rerun_items_at_20_percent": {
+    "P2": {
+     "csv_line": 572,
+     "item": "reruns of screened P2 sensitivities at B = 999 and 1,000",
+     "count_central": 4.14237,
+     "hours_central_single_process": 3.84304
+    },
+    "P3": {
+     "csv_line": 612,
+     "item": "reruns of screened P3 sensitivities at B = 1,000",
+     "count_central": 4.09947,
+     "hours_central_single_process": 16.1902
+    }
+   },
+   "per_10_percentage_points_of_rerun_share": {
+    "P2_2_workers_h": 1.025,
+    "P3_2_workers_h": 4.117,
+    "total_2_workers_h": 5.142
+   },
+   "S42_addition_2_workers_h": 0.28,
+   "totals": [
+    {
+     "count": "lever_b50",
+     "inner_null_cost": "median_bench",
+     "total_2_workers_at_20_percent_h": 37.88,
+     "total_2_workers_by_rerun_share_h": {
+      "20 %": 37.88,
+      "30 %": 43.02,
+      "40 %": 48.16,
+      "50 %": 53.31
+     },
+     "rerun_share_at_48h_limit": 0.397
+    },
+    {
+     "count": "lever_b50",
+     "inner_null_cost": "highest_bench",
+     "total_2_workers_at_20_percent_h": 38.0,
+     "total_2_workers_by_rerun_share_h": {
+      "20 %": 38.0,
+      "30 %": 43.14,
+      "40 %": 48.28,
+      "50 %": 53.43
+     },
+     "rerun_share_at_48h_limit": 0.394
+    },
+    {
+     "count": "full_schedule_1000",
+     "inner_null_cost": "median_bench",
+     "total_2_workers_at_20_percent_h": 41.04,
+     "total_2_workers_by_rerun_share_h": {
+      "20 %": 41.04,
+      "30 %": 46.18,
+      "40 %": 51.32,
+      "50 %": 56.47
+     },
+     "rerun_share_at_48h_limit": 0.335
+    },
+    {
+     "count": "full_schedule_1000",
+     "inner_null_cost": "highest_bench",
+     "total_2_workers_at_20_percent_h": 42.43,
+     "total_2_workers_by_rerun_share_h": {
+      "20 %": 42.43,
+      "30 %": 47.57,
+      "40 %": 52.71,
+      "50 %": 57.86
+     },
+     "rerun_share_at_48h_limit": 0.308
+    }
+   ],
+   "reading": "totals are the accepted K1 projection plus the inner null of the count plus S42 plus the change of the rerun items from the 20 % share, all at 2 workers; linear in the share; the bench-unit rebuilds of the benches (32.64 to 39.40 h) bracket the accepted projection (37.31 h)"
+  }
+ },
+ "projected_wall_hours_with_inner_null": {
+  "note": "the projection block projected_wall_hours is the accepted G1-5 projection of 11 September 2026 and is unchanged; it has no item for the P3 inner null. These values add the corrected inner-null cost (central estimate); the v2 values (33.04 h with the lever, 53.79 h for the full schedule) are superseded",
+  "two_workers_lever_b50_on_accepted_K1_h": 37.59,
+  "two_workers_full_schedule_on_accepted_K1_h": 40.7,
+  "two_workers_lever_b50_on_bench_rebuild_h": 33.72,
+  "two_workers_full_schedule_on_bench_rebuild_h": 36.83,
+  "two_workers_full_schedule_upper_on_accepted_K1_h": 42.15,
+  "limit_h": 48.0
+ },
+ "grid_change_since_v1": {
+  "configuration": "S42",
+  "factor": "null",
+  "level": "N3 shift per water year",
+  "reason": "blocking item B2: the spec 4.3 reading (one N3 shift per replicate) became the primary, so the per-water-year draw of the audit fix round runs as a named sensitivity with its own rows of p2_sensitivity_v1.csv",
+  "cost": "one screened P2 configuration (N1, N3 and bootstrap at B = 199): 0.23 h single process by the median of the 23 screened P2 sensitivity items of tables/p2_compute_trial_v2.csv (range 0.08 to 0.30 h), plus its share of the 20 per cent rerun rule; about 0.1 h at 2 workers, which the 48 h limit absorbs",
+  "not_included_in": "the projected_wall_hours block above, which is the accepted G1-5 projection of the 41-configuration grid"
+ },
+ "projected_wall_hours_with_inner_null_v4": {
+  "note": "accepted K1 projection (37.31 h at 2 workers, unchanged) plus the inner null of the recorded count and S42 at the 20 % rerun share; the v3 block projected_wall_hours_with_inner_null is kept beside it",
+  "two_workers_author_count_b50_h": 37.88,
+  "two_workers_author_count_b50_highest_cost_h": 38.0,
+  "two_workers_full_schedule_1000_h": 41.04,
+  "two_workers_full_schedule_1000_highest_cost_h": 42.43,
+  "limit_h": 48.0
+ },
+ "projected_wall_hours_with_inner_null_v5": {
+  "note": "plan v5 applies the full schedule (B_inner_boot 1000 of 1000). Totals at 2 workers read from the v3 and v4 cost records of this file (inner_null_schedule.cost_correction_2026_09_14, cost_update_2026_09_14 and rerun_share_headroom), added to the accepted K1 projection of G1-5 (37.31 h, block projected_wall_hours, unchanged), which covers P2 and P3 with every sensitivity of the 41-configuration grid at the 20 % rerun share and has no item for the P3 inner null; the v3 block projected_wall_hours_with_inner_null and the v4 block projected_wall_hours_with_inner_null_v4 are kept beside it",
+  "B_inner_boot": 1000,
+  "two_workers_full_schedule_on_accepted_K1_h": 40.7,
+  "two_workers_full_schedule_upper_on_accepted_K1_h": 42.15,
+  "two_workers_full_schedule_on_accepted_K1_by_bench_cost_h": {
+   "lowest_bench": 40.49,
+   "median_bench": 40.76,
+   "highest_bench": 42.15,
+   "bench_runs": 7
+  },
+  "two_workers_full_schedule_with_S42_at_20_percent_rerun_share_h": {
+   "median_bench": 41.04,
+   "highest_bench": 42.43
+  },
+  "two_workers_full_schedule_both_pairs_in_every_replicate_highest_cost_h": {
+   "on_accepted_K1": 45.39,
+   "on_slowest_bench_rebuild": 47.47
+  },
+  "two_workers_full_schedule_on_bench_rebuild_h": 36.83,
+  "inner_null_h_2_workers_full_schedule": {
+   "lowest_bench": 3.18,
+   "median_bench": 3.45,
+   "highest_bench": 4.84
+  },
+  "rerun_share_at_48h_limit_full_schedule": {
+   "median_bench": 0.335,
+   "highest_bench": 0.308
+  },
+  "for_comparison_count_50_h": {
+   "on_accepted_K1_central": 37.59,
+   "with_S42_median_bench": 37.88,
+   "with_S42_highest_bench": 38.0,
+   "median_bench_on_accepted_K1": 37.6
+  },
+  "range_2_workers_full_schedule_on_accepted_K1_h": [
+   40.49,
+   42.15
+  ],
+  "reading": "about 40.5 to 42.1 h in total at 2 workers for the full schedule on the accepted K1 projection (the range of the author's reason as given), 41.04 to 42.43 h with S42 at the 20 % rerun share, against 48 h; the limit is reached at a rerun share of about 31 to 34 %",
+  "limit_h": 48.0,
+  "within_limit_at_20_percent_rerun_share": true,
+  "sources": [
+   "inner_null_schedule.cost_correction_2026_09_14.central.full_schedule_1000",
+   "inner_null_schedule.cost_correction_2026_09_14.upper.full_schedule_1000",
+   "inner_null_schedule.cost_update_2026_09_14.by_count.full_schedule_1000",
+   "inner_null_schedule.rerun_share_headroom.totals",
+   "projected_wall_hours_with_inner_null",
+   "projected_wall_hours_with_inner_null_v4"
+  ]
+ },
+ "plan_version_note": "v5 (25 September 2026, gate G2): the author's count of the inner N1 null of the P3 bootstrap, 1,000 of 1,000, recorded in inner_null_schedule.author_decision; it replaces the count 50 that plan v4 mislabelled as an author decision. No other count, lever, speed-up or projection changes",
+ "written_at": "2026-09-25 22:54:35"
+}

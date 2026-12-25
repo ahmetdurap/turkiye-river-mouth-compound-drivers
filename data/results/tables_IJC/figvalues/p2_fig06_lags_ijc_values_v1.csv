@@ -1,0 +1,551 @@
+panel,quantity,config_id,member,window,sea_r2,hyriv,river,name_tr,block,x_quantity,x_value,x_drawn,x_unit,value,y_drawn,lo,hi,band_source,band_drawn,lo_lag_table,hi_lag_table,log_area_block,unit,n,drawn
+a,lc_unrounded,S00,merra2,W1,Black Sea,20571271,,unnamed,0,upland_km2,,,km2,1.900131,1.900131,1.408605,2.262652,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.408605,2.262652,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20571974,,unnamed,1,upland_km2,,,km2,4.829889,4.829889,4.159388,5.163007,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,4.159388,5.163007,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20573043,Devrekani,Devrekani,1,upland_km2,,,km2,5.192044,5.192044,4.246239,5.748142,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,4.246239,5.748142,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20576403,Bartin,Bartın,2,upland_km2,,,km2,6.152330,6.152330,4.807576,7.152435,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,4.807576,7.152435,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20576415,,unnamed,3,upland_km2,,,km2,1.987412,1.987412,1.451550,2.467118,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.451550,2.467118,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20576932,Kizilirmak,Kızılırmak,4,upland_km2,,,km2,4.616688,4.616688,4.166119,5.352022,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,4.166119,5.352022,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20579031,Filyos,Filyos,5,upland_km2,,,km2,6.359436,6.359436,5.352472,6.875917,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,5.352472,6.875917,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20583903,,unnamed,6,upland_km2,,,km2,2.488543,2.488543,1.813511,2.776806,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.813511,2.776806,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20583911,Yesilirmak,Yeşilırmak,7,upland_km2,,,km2,4.235325,4.235325,3.801381,4.583957,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,3.801381,4.583957,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20585442,,unnamed,4,upland_km2,,,km2,2.020765,2.020765,1.537243,2.490752,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.537243,2.490752,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20586462,,unnamed,8,upland_km2,,,km2,4.985012,4.985012,3.898007,5.505333,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,3.898007,5.505333,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20586478,,unnamed,4,upland_km2,,,km2,2.089511,2.089511,1.663138,2.501388,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.663138,2.501388,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20586758,,unnamed,9,upland_km2,,,km2,2.087809,2.087809,1.670943,2.426849,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.670943,2.426849,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20586950,,unnamed,10,upland_km2,,,km2,2.834421,2.834421,2.103077,3.064790,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.103077,3.064790,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20588071,Firtina,Fırtına,11,upland_km2,,,km2,1.167131,1.167131,0.996764,1.370955,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,0.996764,1.370955,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20589050,Sakarya,Sakarya,12,upland_km2,,,km2,4.778124,4.778124,4.490035,5.211708,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,4.490035,5.211708,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20590047,Buyuk Melen,Büyük Melen,13,upland_km2,,,km2,4.757815,4.757815,4.017360,5.380955,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,4.017360,5.380955,,d,43,marker
+b,lc_unrounded,S00,merra2,W1,Marmara,20591254,,unnamed,14,upland_km2,,,km2,2.242572,2.242572,1.356924,2.679623,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.356924,2.679623,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20592049,Harsit,Harşit,15,upland_km2,,,km2,2.266982,2.266982,1.799875,2.590358,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.799875,2.590358,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20592538,Iyidere,İyidere,16,upland_km2,,,km2,1.510835,1.510835,1.306366,1.723562,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.306366,1.723562,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20592628,Bolaman,Bolaman,17,upland_km2,,,km2,2.282630,2.282630,1.799210,2.663888,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.799210,2.663888,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20593767,,unnamed,15,upland_km2,,,km2,2.204753,2.204753,1.765658,2.474541,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.765658,2.474541,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20593770,,unnamed,16,upland_km2,,,km2,1.694565,1.694565,1.375729,1.946415,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.375729,1.946415,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20593868,Degirmendere,Değirmendere,16,upland_km2,,,km2,2.033249,2.033249,1.595900,2.291653,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.595900,2.291653,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20593973,,unnamed,15,upland_km2,,,km2,2.133450,2.133450,1.689833,2.403915,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.689833,2.403915,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20594078,Melet,Melet,18,upland_km2,,,km2,2.320662,2.320662,1.800721,2.646276,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.800721,2.646276,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20594643,,unnamed,16,upland_km2,,,km2,1.697103,1.697103,1.385208,1.975883,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.385208,1.975883,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20594828,,unnamed,18,upland_km2,,,km2,1.921396,1.921396,1.461568,2.263182,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.461568,2.263182,,d,43,marker
+a,lc_unrounded,S00,merra2,W1,Black Sea,20594831,,unnamed,15,upland_km2,,,km2,1.679985,1.679985,1.328200,2.074963,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.328200,2.074963,,d,43,marker
+c,lc_unrounded,S00,merra2,W1,Aegean,20600865,,Saros outlet,19,upland_km2,,,km2,2.763626,2.763626,2.522249,3.017472,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.522249,3.017472,,d,43,marker
+b,lc_unrounded,S00,merra2,W1,Marmara,20604859,Iznik-Karsak,İznik-Karsak,20,upland_km2,,,km2,2.791347,2.791347,2.388377,3.249764,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.388377,3.249764,,d,43,marker
+b,lc_unrounded,S00,merra2,W1,Marmara,20605822,Susurluk,Susurluk,21,upland_km2,,,km2,3.288032,3.288032,2.895068,3.601952,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.895068,3.601952,,d,43,marker
+b,lc_unrounded,S00,merra2,W1,Marmara,20606276,Biga,Biga,22,upland_km2,,,km2,2.416511,2.416511,1.761373,2.762927,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.761373,2.762927,,d,43,marker
+b,lc_unrounded,S00,merra2,W1,Marmara,20607896,Gonen,Gönen,22,upland_km2,,,km2,2.599026,2.599026,2.011171,2.935496,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.011171,2.935496,,d,43,marker
+c,lc_unrounded,S00,merra2,W1,Aegean,20614993,Karamenderes,Karamenderes,23,upland_km2,,,km2,2.773065,2.773065,2.505306,2.970625,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.505306,2.970625,,d,43,marker
+c,lc_unrounded,S00,merra2,W1,Aegean,20624815,,unnamed,24,upland_km2,,,km2,2.489407,2.489407,2.224867,2.676709,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.224867,2.676709,,d,43,marker
+c,lc_unrounded,S00,merra2,W1,Aegean,20637223,Bakircay,Bakırçay,25,upland_km2,,,km2,2.748350,2.748350,2.503340,2.920442,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.503340,2.920442,,d,43,marker
+c,lc_unrounded,S00,merra2,W1,Aegean,20639291,,unnamed,25,upland_km2,,,km2,2.405744,2.405744,2.127211,2.602724,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.127211,2.602724,,d,43,marker
+c,lc_unrounded,S00,merra2,W1,Aegean,20644244,Gediz,Gediz,26,upland_km2,,,km2,3.701488,3.701488,3.573497,3.908842,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,3.573497,3.908842,,d,43,marker
+c,lc_unrounded,S00,merra2,W1,Aegean,20655321,,unnamed,27,upland_km2,,,km2,2.358016,2.358016,1.974677,2.590612,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.974677,2.590612,,d,43,marker
+c,lc_unrounded,S00,merra2,W1,Aegean,20657259,Kucuk Menderes,Küçük Menderes,28,upland_km2,,,km2,2.626560,2.626560,2.298346,2.851625,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.298346,2.851625,,d,43,marker
+c,lc_unrounded,S00,merra2,W1,Aegean,20666197,Buyuk Menderes,Büyük Menderes,29,upland_km2,,,km2,3.882689,3.882689,3.737115,4.041639,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,3.737115,4.041639,,d,43,marker
+c,lc_unrounded,S00,merra2,W1,Aegean,20671799,Saricay,Sarıçay,29,upland_km2,,,km2,2.301757,2.301757,1.835101,2.593028,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.835101,2.593028,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20679511,Aksu Antalya,Aksu (Antalya),30,upland_km2,,,km2,3.024753,3.024753,2.680896,3.289781,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.680896,3.289781,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20679574,Bogacay,Boğaçay,30,upland_km2,,,km2,2.501220,2.501220,2.063490,2.794222,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.063490,2.794222,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20679972,Koprucay,Köprüçay,31,upland_km2,,,km2,2.464178,2.464178,2.010996,2.674664,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.010996,2.674664,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20681399,Manavgat,Manavgat,31,upland_km2,,,km2,2.427948,2.427948,2.004458,2.638646,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.004458,2.638646,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20681412,Berdan,Berdan,32,upland_km2,,,km2,2.714738,2.714738,2.227907,2.957871,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.227907,2.957871,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20681925,Seyhan,Seyhan,32,upland_km2,,,km2,4.455448,4.455448,4.090408,4.647054,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,4.090408,4.647054,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20682068,,unnamed,33,upland_km2,,,km2,2.306415,2.306415,1.885777,2.530674,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.885777,2.530674,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20682231,Dalaman,Dalaman,34,upland_km2,,,km2,2.898296,2.898296,2.524768,3.092031,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.524768,3.092031,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20682949,,unnamed,35,upland_km2,,,km2,2.483052,2.483052,2.128002,2.684457,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.128002,2.684457,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20684612,Ceyhan,Ceyhan,36,upland_km2,,,km2,4.681222,4.681222,4.349971,4.920213,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,4.349971,4.920213,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20684826,Lamas,Lamas,37,upland_km2,,,km2,2.290273,2.290273,1.827622,2.571714,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.827622,2.571714,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20688495,,unnamed,38,upland_km2,,,km2,2.191918,2.191918,1.686369,2.495931,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.686369,2.495931,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20688755,Goksu,Göksu,39,upland_km2,,,km2,3.124491,3.124491,2.871216,3.299018,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,2.871216,3.299018,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20688801,Esen,Eşen,40,upland_km2,,,km2,2.404300,2.404300,1.906407,2.654273,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.906407,2.654273,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20689577,Demre,Demre,41,upland_km2,,,km2,2.171809,2.171809,1.659933,2.451663,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.659933,2.451663,,d,43,marker
+d,lc_unrounded,S00,merra2,W1,Mediterranean,20690687,,unnamed,42,upland_km2,,,km2,2.255350,2.255350,1.912730,2.507306,"mouth table lc_lo, lc_hi (all B_boot replicates)",1,1.912730,2.507306,,d,43,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20571271,,unnamed,0,upland_km2,,,km2,0.649109,0.649109,0.285909,1.727042,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20571974,,unnamed,1,upland_km2,,,km2,4.189842,4.189842,2.773952,4.904025,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20573043,Devrekani,Devrekani,1,upland_km2,,,km2,5.101028,5.101028,3.124800,5.739513,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20576403,Bartin,Bartın,2,upland_km2,,,km2,7.011372,7.011372,4.319843,7.797023,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20576415,,unnamed,3,upland_km2,,,km2,0.817757,0.817757,0.629616,1.590236,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20576932,Kizilirmak,Kızılırmak,4,upland_km2,,,km2,3.381872,3.381872,2.822933,3.699352,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20579031,Filyos,Filyos,5,upland_km2,,,km2,5.461478,5.461478,4.282384,6.116154,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20583903,,unnamed,6,upland_km2,,,km2,1.791730,1.791730,0.917055,2.356577,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20583911,Yesilirmak,Yeşilırmak,7,upland_km2,,,km2,2.938499,2.938499,2.424624,3.343304,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20585442,,unnamed,4,upland_km2,,,km2,1.172900,1.172900,0.801308,1.873638,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20586462,,unnamed,8,upland_km2,,,km2,4.870579,4.870579,3.636008,5.691051,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20586478,,unnamed,4,upland_km2,,,km2,1.451813,1.451813,1.013032,2.114335,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20586758,,unnamed,9,upland_km2,,,km2,1.506641,1.506641,1.051387,1.998140,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20586950,,unnamed,10,upland_km2,,,km2,2.336924,2.336924,1.453576,2.752795,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20588071,Firtina,Fırtına,11,upland_km2,,,km2,0.598179,0.598179,0.459837,0.845915,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20589050,Sakarya,Sakarya,12,upland_km2,,,km2,4.665298,4.665298,4.238175,5.325575,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20590047,Buyuk Melen,Büyük Melen,13,upland_km2,,,km2,3.675976,3.675976,3.069261,4.431040,lag table (first B_secondary replicates),0,,,,d,26,marker
+b,lc_unrounded,S02,era5,W2,Marmara,20591254,,unnamed,14,upland_km2,,,km2,1.521544,1.521544,0.357707,2.243745,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20592049,Harsit,Harşit,15,upland_km2,,,km2,0.751498,0.751498,0.553351,1.082366,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20592538,Iyidere,İyidere,16,upland_km2,,,km2,0.377938,0.377938,0.240068,0.628484,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20592628,Bolaman,Bolaman,17,upland_km2,,,km2,1.184661,1.184661,0.905757,1.751559,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20593767,,unnamed,15,upland_km2,,,km2,0.816649,0.816649,0.692292,1.172525,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20593770,,unnamed,16,upland_km2,,,km2,0.633337,0.633337,0.532406,0.870299,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20593868,Degirmendere,Değirmendere,16,upland_km2,,,km2,0.581226,0.581226,0.452087,0.812199,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20593973,,unnamed,15,upland_km2,,,km2,0.707836,0.707836,0.598996,1.064728,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20594078,Melet,Melet,18,upland_km2,,,km2,1.051090,1.051090,0.884388,1.484456,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20594643,,unnamed,16,upland_km2,,,km2,0.560289,0.560289,0.457900,0.802334,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20594828,,unnamed,18,upland_km2,,,km2,0.576328,0.576328,0.467298,1.019476,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S02,era5,W2,Black Sea,20594831,,unnamed,15,upland_km2,,,km2,0.633860,0.633860,0.521389,1.075587,lag table (first B_secondary replicates),0,,,,d,26,marker
+c,lc_unrounded,S02,era5,W2,Aegean,20600865,,Saros outlet,19,upland_km2,,,km2,2.588758,2.588758,2.316338,2.855753,lag table (first B_secondary replicates),0,,,,d,26,marker
+b,lc_unrounded,S02,era5,W2,Marmara,20604859,Iznik-Karsak,İznik-Karsak,20,upland_km2,,,km2,2.300098,2.300098,1.646409,2.826766,lag table (first B_secondary replicates),0,,,,d,26,marker
+b,lc_unrounded,S02,era5,W2,Marmara,20605822,Susurluk,Susurluk,21,upland_km2,,,km2,2.798837,2.798837,2.329832,3.101471,lag table (first B_secondary replicates),0,,,,d,26,marker
+b,lc_unrounded,S02,era5,W2,Marmara,20606276,Biga,Biga,22,upland_km2,,,km2,1.873354,1.873354,1.367939,2.236727,lag table (first B_secondary replicates),0,,,,d,26,marker
+b,lc_unrounded,S02,era5,W2,Marmara,20607896,Gonen,Gönen,22,upland_km2,,,km2,2.141121,2.141121,1.641627,2.503299,lag table (first B_secondary replicates),0,,,,d,26,marker
+c,lc_unrounded,S02,era5,W2,Aegean,20614993,Karamenderes,Karamenderes,23,upland_km2,,,km2,2.638147,2.638147,2.376224,2.760107,lag table (first B_secondary replicates),0,,,,d,26,marker
+c,lc_unrounded,S02,era5,W2,Aegean,20624815,,unnamed,24,upland_km2,,,km2,2.271003,2.271003,1.994798,2.428765,lag table (first B_secondary replicates),0,,,,d,26,marker
+c,lc_unrounded,S02,era5,W2,Aegean,20637223,Bakircay,Bakırçay,25,upland_km2,,,km2,2.676440,2.676440,2.390101,2.897514,lag table (first B_secondary replicates),0,,,,d,26,marker
+c,lc_unrounded,S02,era5,W2,Aegean,20639291,,unnamed,25,upland_km2,,,km2,2.312780,2.312780,2.022298,2.553353,lag table (first B_secondary replicates),0,,,,d,26,marker
+c,lc_unrounded,S02,era5,W2,Aegean,20644244,Gediz,Gediz,26,upland_km2,,,km2,3.654326,3.654326,3.394304,3.910049,lag table (first B_secondary replicates),0,,,,d,26,marker
+c,lc_unrounded,S02,era5,W2,Aegean,20655321,,unnamed,27,upland_km2,,,km2,2.233312,2.233312,1.949157,2.497825,lag table (first B_secondary replicates),0,,,,d,26,marker
+c,lc_unrounded,S02,era5,W2,Aegean,20657259,Kucuk Menderes,Küçük Menderes,28,upland_km2,,,km2,2.724359,2.724359,2.432697,3.011452,lag table (first B_secondary replicates),0,,,,d,26,marker
+c,lc_unrounded,S02,era5,W2,Aegean,20666197,Buyuk Menderes,Büyük Menderes,29,upland_km2,,,km2,3.724339,3.724339,3.444997,3.978741,lag table (first B_secondary replicates),0,,,,d,26,marker
+c,lc_unrounded,S02,era5,W2,Aegean,20671799,Saricay,Sarıçay,29,upland_km2,,,km2,2.092788,2.092788,1.705152,2.407425,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20679511,Aksu Antalya,Aksu (Antalya),30,upland_km2,,,km2,2.815381,2.815381,2.475670,3.166944,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20679574,Bogacay,Boğaçay,30,upland_km2,,,km2,2.091917,2.091917,1.689130,2.424765,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20679972,Koprucay,Köprüçay,31,upland_km2,,,km2,2.432444,2.432444,1.938567,2.712012,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20681399,Manavgat,Manavgat,31,upland_km2,,,km2,2.325853,2.325853,1.796709,2.669337,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20681412,Berdan,Berdan,32,upland_km2,,,km2,2.310523,2.310523,1.693490,2.734185,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20681925,Seyhan,Seyhan,32,upland_km2,,,km2,3.903980,3.903980,3.502943,4.148678,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20682068,,unnamed,33,upland_km2,,,km2,2.064612,2.064612,1.596854,2.463016,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20682231,Dalaman,Dalaman,34,upland_km2,,,km2,2.514549,2.514549,2.094203,2.926536,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20682949,,unnamed,35,upland_km2,,,km2,1.946487,1.946487,1.491910,2.341213,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20684612,Ceyhan,Ceyhan,36,upland_km2,,,km2,4.482910,4.482910,4.192398,4.637738,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20684826,Lamas,Lamas,37,upland_km2,,,km2,1.795909,1.795909,1.283668,2.306163,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20688495,,unnamed,38,upland_km2,,,km2,1.736656,1.736656,1.318781,2.261664,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20688755,Goksu,Göksu,39,upland_km2,,,km2,2.854083,2.854083,2.400227,3.130220,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20688801,Esen,Eşen,40,upland_km2,,,km2,1.993021,1.993021,1.516087,2.463009,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20689577,Demre,Demre,41,upland_km2,,,km2,1.502046,1.502046,1.209886,2.138396,lag table (first B_secondary replicates),0,,,,d,26,marker
+d,lc_unrounded,S02,era5,W2,Mediterranean,20690687,,unnamed,42,upland_km2,,,km2,2.029071,2.029071,1.573373,2.339600,lag table (first B_secondary replicates),0,,,,d,26,marker
+a,lc_unrounded,S03,glofas,W1,Black Sea,20573043,Devrekani,Devrekani,1,upland_km2,,,km2,,-1.631552,0.237768,9.217198,lag table (first B_secondary replicates),0,,,,d,43,marker in the none strip (l_c undefined)
+a,lc_unrounded,S03,glofas,W1,Black Sea,20576403,Bartin,Bartın,2,upland_km2,,,km2,,-1.631552,7.912026,9.636558,lag table (first B_secondary replicates),0,,,,d,43,marker in the none strip (l_c undefined)
+a,lc_unrounded,S03,glofas,W1,Black Sea,20576932,Kizilirmak,Kızılırmak,4,upland_km2,,,km2,2.757220,2.757220,2.368939,3.711074,lag table (first B_secondary replicates),0,,,,d,43,marker
+a,lc_unrounded,S03,glofas,W1,Black Sea,20579031,Filyos,Filyos,5,upland_km2,,,km2,6.673923,6.673923,5.142667,7.692521,lag table (first B_secondary replicates),0,,,,d,43,marker
+a,lc_unrounded,S03,glofas,W1,Black Sea,20583911,Yesilirmak,Yeşilırmak,7,upland_km2,,,km2,4.179523,4.179523,3.121654,4.734762,lag table (first B_secondary replicates),0,,,,d,43,marker
+a,lc_unrounded,S03,glofas,W1,Black Sea,20588071,Firtina,Fırtına,11,upland_km2,,,km2,3.374259,3.374259,2.375898,3.541464,lag table (first B_secondary replicates),0,,,,d,43,marker
+a,lc_unrounded,S03,glofas,W1,Black Sea,20589050,Sakarya,Sakarya,12,upland_km2,,,km2,4.308400,4.308400,4.056542,4.685600,lag table (first B_secondary replicates),0,,,,d,43,marker
+a,lc_unrounded,S03,glofas,W1,Black Sea,20590047,Buyuk Melen,Büyük Melen,13,upland_km2,,,km2,5.461471,5.461471,4.766286,5.866353,lag table (first B_secondary replicates),0,,,,d,43,marker
+a,lc_unrounded,S03,glofas,W1,Black Sea,20592049,Harsit,Harşit,15,upland_km2,,,km2,3.371111,3.371111,2.521697,3.598050,lag table (first B_secondary replicates),0,,,,d,43,marker
+a,lc_unrounded,S03,glofas,W1,Black Sea,20592538,Iyidere,İyidere,16,upland_km2,,,km2,3.863909,3.863909,3.433585,4.040495,lag table (first B_secondary replicates),0,,,,d,43,marker
+a,lc_unrounded,S03,glofas,W1,Black Sea,20592628,Bolaman,Bolaman,17,upland_km2,,,km2,4.386438,4.386438,3.965972,4.583277,lag table (first B_secondary replicates),0,,,,d,43,marker
+a,lc_unrounded,S03,glofas,W1,Black Sea,20593868,Degirmendere,Değirmendere,16,upland_km2,,,km2,2.315897,2.315897,1.540138,2.629889,lag table (first B_secondary replicates),0,,,,d,43,marker
+a,lc_unrounded,S03,glofas,W1,Black Sea,20594078,Melet,Melet,18,upland_km2,,,km2,4.176022,4.176022,3.539828,4.416072,lag table (first B_secondary replicates),0,,,,d,43,marker
+b,lc_unrounded,S03,glofas,W1,Marmara,20604859,Iznik-Karsak,İznik-Karsak,20,upland_km2,,,km2,3.939800,3.939800,3.607950,4.265692,lag table (first B_secondary replicates),0,,,,d,43,marker
+b,lc_unrounded,S03,glofas,W1,Marmara,20605822,Susurluk,Susurluk,21,upland_km2,,,km2,4.374962,4.374962,4.069390,4.748052,lag table (first B_secondary replicates),0,,,,d,43,marker
+b,lc_unrounded,S03,glofas,W1,Marmara,20606276,Biga,Biga,22,upland_km2,,,km2,3.325829,3.325829,3.000076,3.524318,lag table (first B_secondary replicates),0,,,,d,43,marker
+b,lc_unrounded,S03,glofas,W1,Marmara,20607896,Gonen,Gönen,22,upland_km2,,,km2,3.455984,3.455984,3.114654,3.715135,lag table (first B_secondary replicates),0,,,,d,43,marker
+c,lc_unrounded,S03,glofas,W1,Aegean,20614993,Karamenderes,Karamenderes,23,upland_km2,,,km2,3.773576,3.773576,3.649883,3.941649,lag table (first B_secondary replicates),0,,,,d,43,marker
+c,lc_unrounded,S03,glofas,W1,Aegean,20637223,Bakircay,Bakırçay,25,upland_km2,,,km2,3.673693,3.673693,3.550181,3.841955,lag table (first B_secondary replicates),0,,,,d,43,marker
+c,lc_unrounded,S03,glofas,W1,Aegean,20644244,Gediz,Gediz,26,upland_km2,,,km2,3.806598,3.806598,3.701309,4.013701,lag table (first B_secondary replicates),0,,,,d,43,marker
+c,lc_unrounded,S03,glofas,W1,Aegean,20657259,Kucuk Menderes,Küçük Menderes,28,upland_km2,,,km2,3.655199,3.655199,3.542604,3.797493,lag table (first B_secondary replicates),0,,,,d,43,marker
+c,lc_unrounded,S03,glofas,W1,Aegean,20666197,Buyuk Menderes,Büyük Menderes,29,upland_km2,,,km2,3.924019,3.924019,3.813346,4.130763,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20679511,Aksu Antalya,Aksu (Antalya),30,upland_km2,,,km2,3.692536,3.692536,3.479769,3.941604,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20679574,Bogacay,Boğaçay,30,upland_km2,,,km2,3.737460,3.737460,3.545003,3.942911,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20679972,Koprucay,Köprüçay,31,upland_km2,,,km2,3.861840,3.861840,3.672162,4.032521,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20681399,Manavgat,Manavgat,31,upland_km2,,,km2,3.685832,3.685832,3.452919,3.867480,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20681412,Berdan,Berdan,32,upland_km2,,,km2,4.151371,4.151371,3.941907,4.414634,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20681925,Seyhan,Seyhan,32,upland_km2,,,km2,4.197865,4.197865,3.832273,4.376789,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20682231,Dalaman,Dalaman,34,upland_km2,,,km2,3.830165,3.830165,3.641032,4.111872,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20684612,Ceyhan,Ceyhan,36,upland_km2,,,km2,5.226846,5.226846,5.051760,5.413334,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20684826,Lamas,Lamas,37,upland_km2,,,km2,3.848154,3.848154,3.387660,4.156262,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20688755,Goksu,Göksu,39,upland_km2,,,km2,3.821232,3.821232,3.531284,4.029923,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20688801,Esen,Eşen,40,upland_km2,,,km2,3.159597,3.159597,2.944713,3.381998,lag table (first B_secondary replicates),0,,,,d,43,marker
+d,lc_unrounded,S03,glofas,W1,Mediterranean,20689577,Demre,Demre,41,upland_km2,,,km2,3.321589,3.321589,3.056195,3.574832,lag table (first B_secondary replicates),0,,,,d,43,marker
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20571271,,unnamed,0,upland_km2,,,km2,1.221327,1.221327,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20571271,,unnamed,0,,,,,1.870436,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20571271,,unnamed,0,,,,,0.649109,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20571974,,unnamed,1,upland_km2,,,km2,0.902629,0.902629,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20571974,,unnamed,1,,,,,5.092471,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20571974,,unnamed,1,,,,,4.189842,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20573043,Devrekani,Devrekani,1,upland_km2,,,km2,,-4.782512,,,"lag table (paired replicate differences, first B_secondary)",0,,,,d,43,triangle in the none strip (l_c undefined in one member)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20573043,Devrekani,Devrekani,1,upland_km2,,,km2,0.190596,0.190596,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20573043,Devrekani,Devrekani,1,,,,,5.291624,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20573043,Devrekani,Devrekani,1,,,,,5.101028,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20576403,Bartin,Bartın,2,upland_km2,,,km2,,-4.782512,,,"lag table (paired replicate differences, first B_secondary)",0,,,,d,43,triangle in the none strip (l_c undefined in one member)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20576403,Bartin,Bartın,2,upland_km2,,,km2,-0.570259,-0.570259,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20576403,Bartin,Bartın,2,,,,,6.441113,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20576403,Bartin,Bartın,2,,,,,7.011372,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20576415,,unnamed,3,upland_km2,,,km2,1.088924,1.088924,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20576415,,unnamed,3,,,,,1.906681,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20576415,,unnamed,3,,,,,0.817757,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20576932,Kizilirmak,Kızılırmak,4,upland_km2,,,km2,1.859469,1.859469,0.835273,2.747913,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20576932,Kizilirmak,Kızılırmak,4,upland_km2,,,km2,1.267695,1.267695,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20576932,Kizilirmak,Kızılırmak,4,,,,,4.649567,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20576932,Kizilirmak,Kızılırmak,4,,,,,3.381872,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20579031,Filyos,Filyos,5,upland_km2,,,km2,-0.314487,-0.314487,-1.573223,0.910898,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20579031,Filyos,Filyos,5,upland_km2,,,km2,1.220462,1.220462,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20579031,Filyos,Filyos,5,,,,,6.681940,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20579031,Filyos,Filyos,5,,,,,5.461478,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20583903,,unnamed,6,upland_km2,,,km2,0.518647,0.518647,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20583903,,unnamed,6,,,,,2.310377,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20583903,,unnamed,6,,,,,1.791730,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20583911,Yesilirmak,Yeşilırmak,7,upland_km2,,,km2,0.055802,0.055802,-0.549296,1.119166,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20583911,Yesilirmak,Yeşilırmak,7,upland_km2,,,km2,1.644328,1.644328,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20583911,Yesilirmak,Yeşilırmak,7,,,,,4.582827,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20583911,Yesilirmak,Yeşilırmak,7,,,,,2.938499,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20585442,,unnamed,4,upland_km2,,,km2,0.841983,0.841983,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20585442,,unnamed,4,,,,,2.014884,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20585442,,unnamed,4,,,,,1.172900,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20586462,,unnamed,8,upland_km2,,,km2,0.498890,0.498890,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20586462,,unnamed,8,,,,,5.369469,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20586462,,unnamed,8,,,,,4.870579,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20586478,,unnamed,4,upland_km2,,,km2,0.651795,0.651795,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20586478,,unnamed,4,,,,,2.103608,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20586478,,unnamed,4,,,,,1.451813,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20586758,,unnamed,9,upland_km2,,,km2,0.532063,0.532063,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20586758,,unnamed,9,,,,,2.038704,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20586758,,unnamed,9,,,,,1.506641,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20586950,,unnamed,10,upland_km2,,,km2,0.438952,0.438952,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20586950,,unnamed,10,,,,,2.775875,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20586950,,unnamed,10,,,,,2.336924,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20588071,Firtina,Fırtına,11,upland_km2,,,km2,-2.207128,-2.207128,-2.407297,-1.199476,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20588071,Firtina,Fırtına,11,upland_km2,,,km2,0.649401,0.649401,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20588071,Firtina,Fırtına,11,,,,,1.247580,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20588071,Firtina,Fırtına,11,,,,,0.598179,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20589050,Sakarya,Sakarya,12,upland_km2,,,km2,0.469724,0.469724,0.240144,0.798223,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20589050,Sakarya,Sakarya,12,upland_km2,,,km2,0.177084,0.177084,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20589050,Sakarya,Sakarya,12,,,,,4.842382,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20589050,Sakarya,Sakarya,12,,,,,4.665298,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20590047,Buyuk Melen,Büyük Melen,13,upland_km2,,,km2,-0.703657,-0.703657,-1.330314,0.021624,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20590047,Buyuk Melen,Büyük Melen,13,upland_km2,,,km2,1.612026,1.612026,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20590047,Buyuk Melen,Büyük Melen,13,,,,,5.288001,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20590047,Buyuk Melen,Büyük Melen,13,,,,,3.675976,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Marmara,20591254,,unnamed,14,upland_km2,,,km2,0.535616,0.535616,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Marmara,20591254,,unnamed,14,,,,,2.057160,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Marmara,20591254,,unnamed,14,,,,,1.521544,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20592049,Harsit,Harşit,15,upland_km2,,,km2,-1.104130,-1.104130,-1.481327,-0.443763,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20592049,Harsit,Harşit,15,upland_km2,,,km2,1.355174,1.355174,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20592049,Harsit,Harşit,15,,,,,2.106671,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20592049,Harsit,Harşit,15,,,,,0.751498,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20592538,Iyidere,İyidere,16,upland_km2,,,km2,-2.353074,-2.353074,-2.582481,-1.930333,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20592538,Iyidere,İyidere,16,upland_km2,,,km2,1.136930,1.136930,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20592538,Iyidere,İyidere,16,,,,,1.514868,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20592538,Iyidere,İyidere,16,,,,,0.377938,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20592628,Bolaman,Bolaman,17,upland_km2,,,km2,-2.103808,-2.103808,-2.374792,-1.675428,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20592628,Bolaman,Bolaman,17,upland_km2,,,km2,0.916878,0.916878,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20592628,Bolaman,Bolaman,17,,,,,2.101539,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20592628,Bolaman,Bolaman,17,,,,,1.184661,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20593767,,unnamed,15,upland_km2,,,km2,1.218760,1.218760,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20593767,,unnamed,15,,,,,2.035409,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20593767,,unnamed,15,,,,,0.816649,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20593770,,unnamed,16,upland_km2,,,km2,1.015257,1.015257,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20593770,,unnamed,16,,,,,1.648594,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20593770,,unnamed,16,,,,,0.633337,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20593868,Degirmendere,Değirmendere,16,upland_km2,,,km2,-0.282648,-0.282648,-0.688239,0.384396,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20593868,Degirmendere,Değirmendere,16,upland_km2,,,km2,1.398704,1.398704,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20593868,Degirmendere,Değirmendere,16,,,,,1.979931,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20593868,Degirmendere,Değirmendere,16,,,,,0.581226,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20593973,,unnamed,15,upland_km2,,,km2,1.252816,1.252816,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20593973,,unnamed,15,,,,,1.960652,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20593973,,unnamed,15,,,,,0.707836,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Black Sea,20594078,Melet,Melet,18,upland_km2,,,km2,-1.855360,-1.855360,-2.187460,-1.410129,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20594078,Melet,Melet,18,upland_km2,,,km2,0.996212,0.996212,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20594078,Melet,Melet,18,,,,,2.047302,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20594078,Melet,Melet,18,,,,,1.051090,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20594643,,unnamed,16,upland_km2,,,km2,1.130606,1.130606,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20594643,,unnamed,16,,,,,1.690895,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20594643,,unnamed,16,,,,,0.560289,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20594828,,unnamed,18,upland_km2,,,km2,1.078583,1.078583,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20594828,,unnamed,18,,,,,1.654912,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20594828,,unnamed,18,,,,,0.576328,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Black Sea,20594831,,unnamed,15,upland_km2,,,km2,0.918797,0.918797,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Black Sea,20594831,,unnamed,15,,,,,1.552658,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Black Sea,20594831,,unnamed,15,,,,,0.633860,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Aegean,20600865,,Saros outlet,19,upland_km2,,,km2,-0.012690,-0.012690,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Aegean,20600865,,Saros outlet,19,,,,,2.576068,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Aegean,20600865,,Saros outlet,19,,,,,2.588758,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Marmara,20604859,Iznik-Karsak,İznik-Karsak,20,upland_km2,,,km2,-1.148454,-1.148454,-1.537161,-0.762508,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Marmara,20604859,Iznik-Karsak,İznik-Karsak,20,upland_km2,,,km2,0.322967,0.322967,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Marmara,20604859,Iznik-Karsak,İznik-Karsak,20,,,,,2.623065,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Marmara,20604859,Iznik-Karsak,İznik-Karsak,20,,,,,2.300098,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Marmara,20605822,Susurluk,Susurluk,21,upland_km2,,,km2,-1.086930,-1.086930,-1.529909,-0.744583,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Marmara,20605822,Susurluk,Susurluk,21,upland_km2,,,km2,0.291350,0.291350,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Marmara,20605822,Susurluk,Susurluk,21,,,,,3.090187,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Marmara,20605822,Susurluk,Susurluk,21,,,,,2.798837,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Marmara,20606276,Biga,Biga,22,upland_km2,,,km2,-0.909318,-0.909318,-1.391253,-0.557824,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Marmara,20606276,Biga,Biga,22,upland_km2,,,km2,0.146746,0.146746,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Marmara,20606276,Biga,Biga,22,,,,,2.020101,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Marmara,20606276,Biga,Biga,22,,,,,1.873354,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Marmara,20607896,Gonen,Gönen,22,upland_km2,,,km2,-0.856958,-0.856958,-1.374681,-0.536845,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Marmara,20607896,Gonen,Gönen,22,upland_km2,,,km2,0.033176,0.033176,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Marmara,20607896,Gonen,Gönen,22,,,,,2.174297,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Marmara,20607896,Gonen,Gönen,22,,,,,2.141121,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Aegean,20614993,Karamenderes,Karamenderes,23,upland_km2,,,km2,-1.000511,-1.000511,-1.281845,-0.824168,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Aegean,20614993,Karamenderes,Karamenderes,23,upland_km2,,,km2,-0.169233,-0.169233,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Aegean,20614993,Karamenderes,Karamenderes,23,,,,,2.468914,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Aegean,20614993,Karamenderes,Karamenderes,23,,,,,2.638147,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Aegean,20624815,,unnamed,24,upland_km2,,,km2,0.007658,0.007658,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Aegean,20624815,,unnamed,24,,,,,2.278661,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Aegean,20624815,,unnamed,24,,,,,2.271003,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Aegean,20637223,Bakircay,Bakırçay,25,upland_km2,,,km2,-0.925343,-0.925343,-1.188590,-0.742174,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Aegean,20637223,Bakircay,Bakırçay,25,upland_km2,,,km2,-0.050979,-0.050979,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Aegean,20637223,Bakircay,Bakırçay,25,,,,,2.625461,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Aegean,20637223,Bakircay,Bakırçay,25,,,,,2.676440,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Aegean,20639291,,unnamed,25,upland_km2,,,km2,-0.118349,-0.118349,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Aegean,20639291,,unnamed,25,,,,,2.194431,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Aegean,20639291,,unnamed,25,,,,,2.312780,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Aegean,20644244,Gediz,Gediz,26,upland_km2,,,km2,-0.105109,-0.105109,-0.318984,0.068511,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Aegean,20644244,Gediz,Gediz,26,upland_km2,,,km2,0.002006,0.002006,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Aegean,20644244,Gediz,Gediz,26,,,,,3.656332,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Aegean,20644244,Gediz,Gediz,26,,,,,3.654326,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Aegean,20655321,,unnamed,27,upland_km2,,,km2,0.003348,0.003348,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Aegean,20655321,,unnamed,27,,,,,2.236661,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Aegean,20655321,,unnamed,27,,,,,2.233312,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Aegean,20657259,Kucuk Menderes,Küçük Menderes,28,upland_km2,,,km2,-1.028640,-1.028640,-1.394645,-0.814842,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Aegean,20657259,Kucuk Menderes,Küçük Menderes,28,upland_km2,,,km2,-0.177509,-0.177509,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Aegean,20657259,Kucuk Menderes,Küçük Menderes,28,,,,,2.546850,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Aegean,20657259,Kucuk Menderes,Küçük Menderes,28,,,,,2.724359,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Aegean,20666197,Buyuk Menderes,Büyük Menderes,29,upland_km2,,,km2,-0.041329,-0.041329,-0.227474,0.069844,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Aegean,20666197,Buyuk Menderes,Büyük Menderes,29,upland_km2,,,km2,0.065768,0.065768,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Aegean,20666197,Buyuk Menderes,Büyük Menderes,29,,,,,3.790107,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Aegean,20666197,Buyuk Menderes,Büyük Menderes,29,,,,,3.724339,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Aegean,20671799,Saricay,Sarıçay,29,upland_km2,,,km2,0.162877,0.162877,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Aegean,20671799,Saricay,Sarıçay,29,,,,,2.255666,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Aegean,20671799,Saricay,Sarıçay,29,,,,,2.092788,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20679511,Aksu Antalya,Aksu (Antalya),30,upland_km2,,,km2,-0.667783,-0.667783,-1.018728,-0.407351,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20679511,Aksu Antalya,Aksu (Antalya),30,upland_km2,,,km2,0.164766,0.164766,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20679511,Aksu Antalya,Aksu (Antalya),30,,,,,2.980147,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20679511,Aksu Antalya,Aksu (Antalya),30,,,,,2.815381,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20679574,Bogacay,Boğaçay,30,upland_km2,,,km2,-1.236240,-1.236240,-1.681270,-0.977406,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20679574,Bogacay,Boğaçay,30,upland_km2,,,km2,0.454358,0.454358,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20679574,Bogacay,Boğaçay,30,,,,,2.546275,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20679574,Bogacay,Boğaçay,30,,,,,2.091917,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20679972,Koprucay,Köprüçay,31,upland_km2,,,km2,-1.397662,-1.397662,-1.847060,-1.117946,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20679972,Koprucay,Köprüçay,31,upland_km2,,,km2,0.109268,0.109268,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20679972,Koprucay,Köprüçay,31,,,,,2.541712,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20679972,Koprucay,Köprüçay,31,,,,,2.432444,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20681399,Manavgat,Manavgat,31,upland_km2,,,km2,-1.257884,-1.257884,-1.714942,-0.939973,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20681399,Manavgat,Manavgat,31,upland_km2,,,km2,0.196711,0.196711,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20681399,Manavgat,Manavgat,31,,,,,2.522564,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20681399,Manavgat,Manavgat,31,,,,,2.325853,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20681412,Berdan,Berdan,32,upland_km2,,,km2,-1.436634,-1.436634,-1.881930,-1.206725,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20681412,Berdan,Berdan,32,upland_km2,,,km2,0.741995,0.741995,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20681412,Berdan,Berdan,32,,,,,3.052518,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20681412,Berdan,Berdan,32,,,,,2.310523,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20681925,Seyhan,Seyhan,32,upland_km2,,,km2,0.257583,0.257583,-0.070502,0.572647,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20681925,Seyhan,Seyhan,32,upland_km2,,,km2,0.888728,0.888728,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20681925,Seyhan,Seyhan,32,,,,,4.792708,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20681925,Seyhan,Seyhan,32,,,,,3.903980,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20682068,,unnamed,33,upland_km2,,,km2,0.321621,0.321621,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20682068,,unnamed,33,,,,,2.386232,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20682068,,unnamed,33,,,,,2.064612,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20682231,Dalaman,Dalaman,34,upland_km2,,,km2,-0.931869,-0.931869,-1.268999,-0.736426,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20682231,Dalaman,Dalaman,34,upland_km2,,,km2,0.345985,0.345985,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20682231,Dalaman,Dalaman,34,,,,,2.860534,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20682231,Dalaman,Dalaman,34,,,,,2.514549,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20682949,,unnamed,35,upland_km2,,,km2,0.633079,0.633079,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20682949,,unnamed,35,,,,,2.579565,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20682949,,unnamed,35,,,,,1.946487,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20684612,Ceyhan,Ceyhan,36,upland_km2,,,km2,-0.545624,-0.545624,-0.784534,-0.350241,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20684612,Ceyhan,Ceyhan,36,upland_km2,,,km2,0.582867,0.582867,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20684612,Ceyhan,Ceyhan,36,,,,,5.065777,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20684612,Ceyhan,Ceyhan,36,,,,,4.482910,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20684826,Lamas,Lamas,37,upland_km2,,,km2,-1.557881,-1.557881,-1.904704,-1.106434,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20684826,Lamas,Lamas,37,upland_km2,,,km2,0.712254,0.712254,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20684826,Lamas,Lamas,37,,,,,2.508163,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20684826,Lamas,Lamas,37,,,,,1.795909,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20688495,,unnamed,38,upland_km2,,,km2,0.563632,0.563632,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20688495,,unnamed,38,,,,,2.300289,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20688495,,unnamed,38,,,,,1.736656,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20688755,Goksu,Göksu,39,upland_km2,,,km2,-0.696741,-0.696741,-0.943596,-0.448188,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20688755,Goksu,Göksu,39,upland_km2,,,km2,0.488049,0.488049,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20688755,Goksu,Göksu,39,,,,,3.342131,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20688755,Goksu,Göksu,39,,,,,2.854083,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20688801,Esen,Eşen,40,upland_km2,,,km2,-0.755297,-0.755297,-1.134952,-0.562973,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20688801,Esen,Eşen,40,upland_km2,,,km2,0.417862,0.417862,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20688801,Esen,Eşen,40,,,,,2.410884,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20688801,Esen,Eşen,40,,,,,1.993021,,,,,,,,,d,26,recorded (term of the panel f difference)
+e,lc_diff_merra2_glofas,S00 minus S03,merra2 minus glofas,W1,Mediterranean,20689577,Demre,Demre,41,upland_km2,,,km2,-1.149780,-1.149780,-1.593267,-0.925414,"lag table (paired replicate differences, first B_secondary)",1,,,,d,43,"triangle, sea colour"
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20689577,Demre,Demre,41,upland_km2,,,km2,0.729907,0.729907,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20689577,Demre,Demre,41,,,,,2.231953,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20689577,Demre,Demre,41,,,,,1.502046,,,,,,,,,d,26,recorded (term of the panel f difference)
+f,lc_unrounded S01 minus S02,S01 minus S02,merra2 minus era5,W2,Mediterranean,20690687,,unnamed,42,upland_km2,,,km2,0.296685,0.296685,,,none (no paired replicates in the tables),0,,,,d,26,"square, sea colour"
+f_component,lc_unrounded,S01,merra2,W2,Mediterranean,20690687,,unnamed,42,,,,,2.325756,,,,,,,,,d,26,recorded (term of the panel f difference)
+f_component,lc_unrounded,S02,era5,W2,Mediterranean,20690687,,unnamed,42,,,,,2.029071,,,,,,,,,d,26,recorded (term of the panel f difference)
+g,lc_block,S00,merra2,W1,Black Sea,,,,0,exp(log_area_block),666.000000,666.000000,km2,1.900131,1.900131,,,,,,,6.501290,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,1,exp(log_area_block),1148.378017,1148.378017,km2,5.010967,5.010967,,,,,,,7.046106,d,2,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,2,exp(log_area_block),2113.100000,2113.100000,km2,6.152330,6.152330,,,,,,,7.655911,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,3,exp(log_area_block),531.200000,531.200000,km2,1.987412,1.987412,,,,,,,6.275139,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,4,exp(log_area_block),3456.416199,3456.416199,km2,2.908988,2.908988,,,,,,,8.147988,d,3,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,5,exp(log_area_block),13339.000000,13339.000000,km2,6.359436,6.359436,,,,,,,9.498447,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,6,exp(log_area_block),723.900000,723.900000,km2,2.488543,2.488543,,,,,,,6.584653,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,7,exp(log_area_block),36321.600000,36321.600000,km2,4.235325,4.235325,,,,,,,10.500168,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,8,exp(log_area_block),685.200000,685.200000,km2,4.985012,4.985012,,,,,,,6.529711,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,9,exp(log_area_block),506.900000,506.900000,km2,2.087809,2.087809,,,,,,,6.228314,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,10,exp(log_area_block),846.600000,846.600000,km2,2.834421,2.834421,,,,,,,6.741228,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,11,exp(log_area_block),1153.800000,1153.800000,km2,1.167131,1.167131,,,,,,,7.050816,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,12,exp(log_area_block),62798.499999,62798.499999,km2,4.778124,4.778124,,,,,,,11.047686,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,13,exp(log_area_block),2414.100000,2414.100000,km2,4.757815,4.757815,,,,,,,7.789082,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Marmara,,,,14,exp(log_area_block),633.900000,633.900000,km2,2.242572,2.242572,,,,,,,6.451891,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,15,exp(log_area_block),1094.405521,1094.405521,km2,2.071292,2.071292,,,,,,,6.997967,d,4,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,16,exp(log_area_block),888.141816,888.141816,km2,1.733938,1.733938,,,,,,,6.789131,d,4,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,17,exp(log_area_block),1231.000000,1231.000000,km2,2.282630,2.282630,,,,,,,7.115582,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Black Sea,,,,18,exp(log_area_block),1243.578152,1243.578152,km2,2.121029,2.121029,,,,,,,7.125748,d,2,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Aegean,,,,19,exp(log_area_block),753.000000,753.000000,km2,2.763626,2.763626,,,,,,,6.624065,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Marmara,,,,20,exp(log_area_block),1394.700000,1394.700000,km2,2.791347,2.791347,,,,,,,7.240435,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Marmara,,,,21,exp(log_area_block),23744.700001,23744.700001,km2,3.288032,3.288032,,,,,,,10.075115,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Marmara,,,,22,exp(log_area_block),2181.523954,2181.523954,km2,2.507768,2.507768,,,,,,,7.687779,d,2,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Aegean,,,,23,exp(log_area_block),1866.900000,1866.900000,km2,2.773065,2.773065,,,,,,,7.532035,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Aegean,,,,24,exp(log_area_block),549.000000,549.000000,km2,2.489407,2.489407,,,,,,,6.308098,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Aegean,,,,25,exp(log_area_block),1457.047206,1457.047206,km2,2.577047,2.577047,,,,,,,7.284167,d,2,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Aegean,,,,26,exp(log_area_block),16759.000000,16759.000000,km2,3.701488,3.701488,,,,,,,9.726691,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Aegean,,,,27,exp(log_area_block),568.900000,568.900000,km2,2.358016,2.358016,,,,,,,6.343705,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Aegean,,,,28,exp(log_area_block),3419.100000,3419.100000,km2,2.626560,2.626560,,,,,,,8.137133,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Aegean,,,,29,exp(log_area_block),5241.654747,5241.654747,km2,3.092223,3.092223,,,,,,,8.564393,d,2,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,30,exp(log_area_block),4388.205761,4388.205761,km2,2.762986,2.762986,,,,,,,8.386676,d,2,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,31,exp(log_area_block),1834.485116,1834.485116,km2,2.446063,2.446063,,,,,,,7.514519,d,2,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,32,exp(log_area_block),6465.023091,6465.023091,km2,3.585093,3.585093,,,,,,,8.774162,d,2,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,33,exp(log_area_block),597.800000,597.800000,km2,2.306415,2.306415,,,,,,,6.393256,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,34,exp(log_area_block),4803.300000,4803.300000,km2,2.898296,2.898296,,,,,,,8.477058,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,35,exp(log_area_block),993.300000,993.300000,km2,2.483052,2.483052,,,,,,,6.901033,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,36,exp(log_area_block),21248.500000,21248.500000,km2,4.681222,4.681222,,,,,,,9.964042,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,37,exp(log_area_block),1296.000000,1296.000000,km2,2.290273,2.290273,,,,,,,7.167038,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,38,exp(log_area_block),734.100000,734.100000,km2,2.191918,2.191918,,,,,,,6.598645,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,39,exp(log_area_block),10384.900000,10384.900000,km2,3.124491,3.124491,,,,,,,9.248108,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,40,exp(log_area_block),2611.500000,2611.500000,km2,2.404300,2.404300,,,,,,,7.867680,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,41,exp(log_area_block),1043.900000,1043.900000,km2,2.171809,2.171809,,,,,,,6.950719,d,1,"diamond, sea colour"
+g,lc_block,S00,merra2,W1,Mediterranean,,,,42,exp(log_area_block),550.900000,550.900000,km2,2.255350,2.255350,,,,,,,6.311553,d,1,"diamond, sea colour"
+g,spearman_area,S00,merra2,W1,,,,,,,,,,0.654183,,,,,,,,,1,43,text below the panel (n in the panel title)
+g,p_perm_area,S00,merra2,W1,,,,,,,,,,0.001000,,,,,,,,,1,43,text below the panel (n in the panel title)
+h,lc_block,S00,merra2,W1,Black Sea,,,,0,travel_time_d_block,0.549769,0.549769,days,1.900131,1.900131,,,,,,,6.501290,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,1,travel_time_d_block,1.253472,1.253472,days,5.010967,5.010967,,,,,,,7.046106,d,2,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,2,travel_time_d_block,1.081019,1.081019,days,6.152330,6.152330,,,,,,,7.655911,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,3,travel_time_d_block,0.600694,0.600694,days,1.987412,1.987412,,,,,,,6.275139,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,4,travel_time_d_block,5.137731,5.137731,days,2.908988,2.908988,,,,,,,8.147988,d,3,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,5,travel_time_d_block,4.021991,4.021991,days,6.359436,6.359436,,,,,,,9.498447,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,6,travel_time_d_block,0.718750,0.718750,days,2.488543,2.488543,,,,,,,6.584653,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,7,travel_time_d_block,5.706019,5.706019,days,4.235325,4.235325,,,,,,,10.500168,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,8,travel_time_d_block,0.789352,0.789352,days,4.985012,4.985012,,,,,,,6.529711,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,9,travel_time_d_block,0.734954,0.734954,days,2.087809,2.087809,,,,,,,6.228314,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,10,travel_time_d_block,0.724537,0.724537,days,2.834421,2.834421,,,,,,,6.741228,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,11,travel_time_d_block,0.783565,0.783565,days,1.167131,1.167131,,,,,,,7.050816,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,12,travel_time_d_block,9.625000,9.625000,days,4.778124,4.778124,,,,,,,11.047686,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,13,travel_time_d_block,1.417824,1.417824,days,4.757815,4.757815,,,,,,,7.789082,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Marmara,,,,14,travel_time_d_block,0.579861,0.579861,days,2.242572,2.242572,,,,,,,6.451891,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,15,travel_time_d_block,1.069155,1.069155,days,2.071292,2.071292,,,,,,,6.997967,d,4,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,16,travel_time_d_block,0.776910,0.776910,days,1.733938,1.733938,,,,,,,6.789131,d,4,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,17,travel_time_d_block,0.878472,0.878472,days,2.282630,2.282630,,,,,,,7.115582,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Black Sea,,,,18,travel_time_d_block,1.201389,1.201389,days,2.121029,2.121029,,,,,,,7.125748,d,2,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Aegean,,,,19,travel_time_d_block,0.688657,0.688657,days,2.763626,2.763626,,,,,,,6.624065,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Marmara,,,,20,travel_time_d_block,0.993056,0.993056,days,2.791347,2.791347,,,,,,,7.240435,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Marmara,,,,21,travel_time_d_block,3.798611,3.798611,days,3.288032,3.288032,,,,,,,10.075115,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Marmara,,,,22,travel_time_d_block,1.251157,1.251157,days,2.507768,2.507768,,,,,,,7.687779,d,2,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Aegean,,,,23,travel_time_d_block,1.173611,1.173611,days,2.773065,2.773065,,,,,,,7.532035,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Aegean,,,,24,travel_time_d_block,0.554398,0.554398,days,2.489407,2.489407,,,,,,,6.308098,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Aegean,,,,25,travel_time_d_block,1.015046,1.015046,days,2.577047,2.577047,,,,,,,7.284167,d,2,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Aegean,,,,26,travel_time_d_block,4.277778,4.277778,days,3.701488,3.701488,,,,,,,9.726691,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Aegean,,,,27,travel_time_d_block,0.659722,0.659722,days,2.358016,2.358016,,,,,,,6.343705,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Aegean,,,,28,travel_time_d_block,1.576389,1.576389,days,2.626560,2.626560,,,,,,,8.137133,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Aegean,,,,29,travel_time_d_block,3.011574,3.011574,days,3.092223,3.092223,,,,,,,8.564393,d,2,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,30,travel_time_d_block,2.250579,2.250579,days,2.762986,2.762986,,,,,,,8.386676,d,2,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,31,travel_time_d_block,1.542245,1.542245,days,2.446063,2.446063,,,,,,,7.514519,d,2,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,32,travel_time_d_block,3.675926,3.675926,days,3.585093,3.585093,,,,,,,8.774162,d,2,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,33,travel_time_d_block,0.664352,0.664352,days,2.306415,2.306415,,,,,,,6.393256,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,34,travel_time_d_block,2.274306,2.274306,days,2.898296,2.898296,,,,,,,8.477058,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,35,travel_time_d_block,0.974537,0.974537,days,2.483052,2.483052,,,,,,,6.901033,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,36,travel_time_d_block,5.601852,5.601852,days,4.681222,4.681222,,,,,,,9.964042,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,37,travel_time_d_block,1.043981,1.043981,days,2.290273,2.290273,,,,,,,7.167038,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,38,travel_time_d_block,0.899306,0.899306,days,2.191918,2.191918,,,,,,,6.598645,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,39,travel_time_d_block,3.232639,3.232639,days,3.124491,3.124491,,,,,,,9.248108,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,40,travel_time_d_block,1.489583,1.489583,days,2.404300,2.404300,,,,,,,7.867680,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,41,travel_time_d_block,0.782407,0.782407,days,2.171809,2.171809,,,,,,,6.950719,d,1,"diamond, sea colour"
+h,lc_block,S00,merra2,W1,Mediterranean,,,,42,travel_time_d_block,0.531250,0.531250,days,2.255350,2.255350,,,,,,,6.311553,d,1,"diamond, sea colour"
+h,spearman_travel,S00,merra2,W1,,,,,,,,,,0.663697,,,,,,,,,1,43,text below the panel (n in the panel title)
+h,p_perm_travel,S00,merra2,W1,,,,,,,,,,0.001000,,,,,,,,,1,43,text below the panel (n in the panel title)
+not_drawn,x_limits_area,,,,,,,,,,,,,,,333.538114,115013.789235,,,,,,,,x limits of panels a to g
+not_drawn,x_limits_tt,,,,,,,,,,,,,,,0.458985,11.140409,,,,,,,,x limits of panel h
+not_drawn,n_blocks,,,,,,,,,,,,,43.000000,,,,,,,,,blocks,43,"recorded (summary row: blocks with a defined block mean, area test)"
+not_drawn,B_perm,,,,,,,,,,,,,999.000000,,,,,,,,,permutations,,recorded
+not_drawn,travel_time_d,S00,,,Black Sea,20571271,,unnamed,0,upland_km2,,,km2,0.549769,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20571974,,unnamed,1,upland_km2,,,km2,0.846065,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20573043,Devrekani,Devrekani,1,upland_km2,,,km2,1.660880,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20576403,Bartin,Bartın,2,upland_km2,,,km2,1.081019,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20576415,,unnamed,3,upland_km2,,,km2,0.600694,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20576932,Kizilirmak,Kızılırmak,4,upland_km2,,,km2,13.805556,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20579031,Filyos,Filyos,5,upland_km2,,,km2,4.021991,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20583903,,unnamed,6,upland_km2,,,km2,0.718750,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20583911,Yesilirmak,Yeşilırmak,7,upland_km2,,,km2,5.706019,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20585442,,unnamed,4,upland_km2,,,km2,0.740741,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20586462,,unnamed,8,upland_km2,,,km2,0.789352,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20586478,,unnamed,4,upland_km2,,,km2,0.866898,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20586758,,unnamed,9,upland_km2,,,km2,0.734954,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20586950,,unnamed,10,upland_km2,,,km2,0.724537,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20588071,Firtina,Fırtına,11,upland_km2,,,km2,0.783565,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20589050,Sakarya,Sakarya,12,upland_km2,,,km2,9.625000,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20590047,Buyuk Melen,Büyük Melen,13,upland_km2,,,km2,1.417824,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Marmara,20591254,,unnamed,14,upland_km2,,,km2,0.579861,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20592049,Harsit,Harşit,15,upland_km2,,,km2,1.788194,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20592538,Iyidere,İyidere,16,upland_km2,,,km2,0.876157,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20592628,Bolaman,Bolaman,17,upland_km2,,,km2,0.878472,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20593767,,unnamed,15,upland_km2,,,km2,0.789352,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20593770,,unnamed,16,upland_km2,,,km2,0.750000,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20593868,Degirmendere,Değirmendere,16,upland_km2,,,km2,0.717593,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20593973,,unnamed,15,upland_km2,,,km2,0.877315,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20594078,Melet,Melet,18,upland_km2,,,km2,1.630787,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20594643,,unnamed,16,upland_km2,,,km2,0.763889,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20594828,,unnamed,18,upland_km2,,,km2,0.771991,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Black Sea,20594831,,unnamed,15,upland_km2,,,km2,0.821759,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Aegean,20600865,,Saros outlet,19,upland_km2,,,km2,0.688657,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Marmara,20604859,Iznik-Karsak,İznik-Karsak,20,upland_km2,,,km2,0.993056,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Marmara,20605822,Susurluk,Susurluk,21,upland_km2,,,km2,3.798611,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Marmara,20606276,Biga,Biga,22,upland_km2,,,km2,1.086806,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Marmara,20607896,Gonen,Gönen,22,upland_km2,,,km2,1.415509,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Aegean,20614993,Karamenderes,Karamenderes,23,upland_km2,,,km2,1.173611,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Aegean,20624815,,unnamed,24,upland_km2,,,km2,0.554398,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Aegean,20637223,Bakircay,Bakırçay,25,upland_km2,,,km2,1.423611,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Aegean,20639291,,unnamed,25,upland_km2,,,km2,0.606481,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Aegean,20644244,Gediz,Gediz,26,upland_km2,,,km2,4.277778,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Aegean,20655321,,unnamed,27,upland_km2,,,km2,0.659722,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Aegean,20657259,Kucuk Menderes,Küçük Menderes,28,upland_km2,,,km2,1.576389,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Aegean,20666197,Buyuk Menderes,Büyük Menderes,29,upland_km2,,,km2,5.334491,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Aegean,20671799,Saricay,Sarıçay,29,upland_km2,,,km2,0.688657,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20679511,Aksu Antalya,Aksu (Antalya),30,upland_km2,,,km2,2.710648,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20679574,Bogacay,Boğaçay,30,upland_km2,,,km2,1.790509,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20679972,Koprucay,Köprüçay,31,upland_km2,,,km2,1.923611,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20681399,Manavgat,Manavgat,31,upland_km2,,,km2,1.160880,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20681412,Berdan,Berdan,32,upland_km2,,,km2,1.375000,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20681925,Seyhan,Seyhan,32,upland_km2,,,km2,5.976852,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20682068,,unnamed,33,upland_km2,,,km2,0.664352,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20682231,Dalaman,Dalaman,34,upland_km2,,,km2,2.274306,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20682949,,unnamed,35,upland_km2,,,km2,0.974537,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20684612,Ceyhan,Ceyhan,36,upland_km2,,,km2,5.601852,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20684826,Lamas,Lamas,37,upland_km2,,,km2,1.043981,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20688495,,unnamed,38,upland_km2,,,km2,0.899306,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20688755,Goksu,Göksu,39,upland_km2,,,km2,3.232639,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20688801,Esen,Eşen,40,upland_km2,,,km2,1.489583,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20689577,Demre,Demre,41,upland_km2,,,km2,0.782407,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+not_drawn,travel_time_d,S00,,,Mediterranean,20690687,,unnamed,42,upland_km2,,,km2,0.531250,,,,,,,,,d,,recorded (per-mouth travel time; enters panel h through the block means)
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20573043,Devrekani,Devrekani,1,,,,,4.435213,,1.348634,6.965323,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20576403,Bartin,Bartın,2,,,,,8.105125,,1.602884,8.892720,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20576932,Kizilirmak,Kızılırmak,4,,,,,3.522836,,2.629366,3.817040,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20579031,Filyos,Filyos,5,,,,,5.484275,,4.276624,7.009170,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20583911,Yesilirmak,Yeşilırmak,7,,,,,4.634013,,3.889518,4.866258,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20588071,Firtina,Fırtına,11,,,,,3.564755,,2.687024,3.866135,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20589050,Sakarya,Sakarya,12,,,,,4.400653,,3.891393,4.857785,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20590047,Buyuk Melen,Büyük Melen,13,,,,,5.028484,,4.225415,5.693490,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20592049,Harsit,Harşit,15,,,,,3.521396,,2.699718,3.857450,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20592538,Iyidere,İyidere,16,,,,,3.837323,,3.407482,4.119067,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20592628,Bolaman,Bolaman,17,,,,,4.473806,,3.975469,4.639832,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20593868,Degirmendere,Değirmendere,16,,,,,2.648293,,1.763332,2.993756,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Black Sea,20594078,Melet,Melet,18,,,,,4.289170,,3.683588,4.469636,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Marmara,20604859,Iznik-Karsak,İznik-Karsak,20,,,,,3.720491,,3.262154,4.170929,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Marmara,20605822,Susurluk,Susurluk,21,,,,,4.178027,,3.878335,4.613255,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Marmara,20606276,Biga,Biga,22,,,,,3.439012,,3.092724,3.691797,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Marmara,20607896,Gonen,Gönen,22,,,,,3.602303,,3.167649,3.923568,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Aegean,20614993,Karamenderes,Karamenderes,23,,,,,3.782544,,3.664992,4.003697,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Aegean,20637223,Bakircay,Bakırçay,25,,,,,3.725073,,3.545515,3.995318,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Aegean,20644244,Gediz,Gediz,26,,,,,3.838306,,3.628352,4.144817,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Aegean,20657259,Kucuk Menderes,Küçük Menderes,28,,,,,3.685863,,3.499866,3.922995,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Aegean,20666197,Buyuk Menderes,Büyük Menderes,29,,,,,3.904484,,3.732092,4.109537,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20679511,Aksu Antalya,Aksu (Antalya),30,,,,,3.807182,,3.429167,4.008988,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20679574,Bogacay,Boğaçay,30,,,,,3.748883,,3.439502,3.943337,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20679972,Koprucay,Köprüçay,31,,,,,3.906746,,3.609448,4.023727,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20681399,Manavgat,Manavgat,31,,,,,3.842676,,3.531367,3.959959,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20681412,Berdan,Berdan,32,,,,,4.290214,,3.724040,4.588960,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20681925,Seyhan,Seyhan,32,,,,,4.209802,,3.725046,4.397727,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20682231,Dalaman,Dalaman,34,,,,,3.785009,,3.487324,3.971369,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20684612,Ceyhan,Ceyhan,36,,,,,5.396063,,5.080659,5.536990,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20684826,Lamas,Lamas,37,,,,,4.012273,,3.327785,4.353753,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20688755,Goksu,Göksu,39,,,,,3.750725,,3.364721,3.991826,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20688801,Esen,Eşen,40,,,,,3.015808,,2.634599,3.343417,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded
+control_not_drawn,lc_unrounded,S04,glofas,W2,Mediterranean,20689577,Demre,Demre,41,,,,,3.182234,,2.847037,3.486398,"mouth table lc_lo, lc_hi (all B_boot replicates of the run)",,,,,d,26,recorded

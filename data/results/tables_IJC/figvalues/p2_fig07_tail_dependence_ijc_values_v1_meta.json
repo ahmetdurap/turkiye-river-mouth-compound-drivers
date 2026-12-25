@@ -1,0 +1,99 @@
+{
+ "created": "2026-09-25 22:24:29",
+ "script": "code/100_p2_ijc_fig07_tail_dependence.py",
+ "figure": "fig07_tail_dependence_ijc",
+ "version": 1,
+ "journal": "journal (journal layout)",
+ "scope": "figure 7 (provisional) of the IJC batch 2: tail dependence chi(u) and chi-bar(u) by sea, raw and seasonally adjusted, u = 0.90, 0.95, 0.98, primary configuration S00 (MERRA-2, W1, water years, set A, P1 station, S); real P2 tables of driver 79",
+ "gate": "real P2 result of driver 79 (meta synthetic_input false, gate real true); author G2 decision in the meta: None",
+ "definitions": {
+  "panel": "panel letter of figure 7 (IJC batch 2, provisional number): (a) to (d) chi(u), (e) to (h) chi-bar(u), columns Black Sea, Sea of Marmara, Aegean Sea, Mediterranean Sea; 'check' for the not-drawn comparison with the sea table",
+  "measure": "chi (chi(u) = 2 - log C_n(u, u) / log u) or chibar (chi-bar(u) = 2 log(1 - u) / log(1 - 2u + C_n(u, u)) - 1), spec 4.2 item 5, on 3-day block maxima aligned at l_c (p2lib/events.py chi_chibar)",
+  "kind": "raw (on Q and H) or adj (seasonally adjusted: on the day-of-year PIT a(t) of spec 4.1)",
+  "u": "threshold quantile u (0.90, 0.95, 0.98)",
+  "x_drawn": "x position on the u axis (raw at u - 0.0035, adjusted at u + 0.0035; single mouths at u - 0.0074 and u + 0.0074)",
+  "sea": "house sea name (Black Sea, Sea of Marmara, Aegean Sea, Mediterranean Sea)",
+  "sea_label": "sea label of the P2 tables (r2 rule: Black Sea, Marmara, Aegean, Mediterranean)",
+  "quantity": "median_of_mouths (marker and line: unweighted median over the sea's S00 mouths of the mouth estimates, finite values), median_of_mouth_lo and median_of_mouth_hi (whisker ends: medians over the same mouths of the mouth 90 % bootstrap bounds _lo and _hi; not a bootstrap interval of the sea median), q25_of_mouths, q75_of_mouths, min_of_mouths, max_of_mouths (not drawn), mouth_value (grey dot), mouth_lo and mouth_hi (mouth bootstrap bounds, not drawn), sea_table and recomputed (check rows at u = 0.95, not drawn)",
+  "column": "source column of the P2 table (p2_dependence_mouth_v1.csv or p2_dependence_sea_v1.csv)",
+  "hyriv": "HydroRIVERS id of the mouth (mouth rows only)",
+  "river": "river_basin_name of the mouth table (mouth rows only)",
+  "value": "the number (dimensionless)",
+  "unit": "unit of the number ('1': dimensionless)",
+  "n": "mouths with a finite value behind a summary (mouths with finite _lo and _hi for the whisker ends); 1 for a mouth row",
+  "drawn": "how the number is drawn: marker and line, whisker end, grey dot, or no"
+ },
+ "inputs": {
+  "mouth": {
+   "path": "<P2_ROOT>/tables/p2_dependence_mouth_v1.csv",
+   "bytes": 4204317,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "d6773a77c701be336e9397c3771b0a37290226384d283fb85ff904710581d797"
+  },
+  "mouth_meta": {
+   "path": "<P2_ROOT>/tables/p2_dependence_mouth_v1_meta.json",
+   "bytes": 317823,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "480ba40814aa9dc7b2da8c6c117278dc0a0e9933eb6c83dc58ed37551d951239"
+  },
+  "sea": {
+   "path": "<P2_ROOT>/tables/p2_dependence_sea_v1.csv",
+   "bytes": 103343,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "29d8ec186b05e839005c2f7ddc9fb2852bf9e0fde5227a94102038e0add0b6db"
+  },
+  "sea_meta": {
+   "path": "<P2_ROOT>/tables/p2_dependence_sea_v1_meta.json",
+   "bytes": 310581,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "567acdc8459b6c97cad60ead356e69bca07182b646dd3d0451c9921d26f8236a"
+  }
+ },
+ "n_rows": 2484,
+ "columns": [
+  "panel",
+  "measure",
+  "kind",
+  "u",
+  "x_drawn",
+  "sea",
+  "sea_label",
+  "quantity",
+  "column",
+  "hyriv",
+  "river",
+  "value",
+  "unit",
+  "n",
+  "drawn"
+ ],
+ "csv_bytes": 259479,
+ "csv_sha256": "4a3c97ba186611d2e368f89982e5395b88d8d0ca021020d7c9864a02eb78e183",
+ "script_version": "v1 (25 September 2026)",
+ "mode": "real",
+ "synthetic_input": false,
+ "watermark": "none",
+ "band_rule": "mouth 90 % water-year bootstrap percentile intervals (driver 79 mouth_stats: nanpercentile 5 and 95 over the bootstrap replicates); chi and chi-bar exist only in the replicates at full depth, so the bands rest on the first 199 of the B_boot = 1000 replicates (meta B_counts_applied B_secondary 199, B_used S00 BOOT 1000, lever p2_secondary_b199: depth full for b < 199, nj beyond)",
+ "sea_summary_rule": "sea summary = unweighted median over the sea's set A mouths of the S00 mouth estimates (finite values only), the rule of driver 79 sea_rows for chi_095_raw_median, chi_095_adj_median and chibar_095_adj_median; whisker = median over the same mouths of the mouth lower bounds to the median of the upper bounds of the mouth 90 % water-year bootstrap intervals, a summary of the mouth intervals and not a bootstrap interval of the sea median (no sea-level bootstrap of chi or chi-bar exists in the P2 tables)",
+ "sea_table_check": "the recomputed medians at u = 0.95 equal the sea table columns chi_095_raw_median, chi_095_adj_median, chibar_095_adj_median for all four seas (12 comparisons, largest absolute difference 5e-13) and n_mouths matches",
+ "dropped_mouths": "0 S00 mouth rows with a non-empty dropped_reason left out",
+ "spec_code_disagreements": [
+  "spec 6 (Figure 6 of the earlier layout list, IJC Figure 7) asks for chi(u) and chi-bar(u) by sea with bootstrap bands; driver 79 writes bootstrap bands per mouth only (chi_<u>_<raw|adj>_lo/_hi, chibar_...) and sea medians only at u = 0.95 with no band, so the whisker drawn is the median of the mouth bounds, not a sea-level band",
+  "spec 4.3 pools sea summaries of E and tau with block weights w_i = 1 / (mouths in the block of i); driver 79 summarises chi and chi-bar by sea with the unweighted median over the mouths; the figure follows the code",
+  "spec 6 Table 3 lists chi-bar by sea, but the sea table has no raw chi-bar median (only chibar_095_adj_median); the raw chi-bar medians drawn are computed from the mouth rows by the same rule"
+ ],
+ "input_meta": {
+  "p2_dependence_mouth_v1": {
+   "created": "2026-09-25 22:18:50",
+   "version": "79_p2_run_dependence v4 (14 September 2026, verification-fix round: storm-scale sensitivity rows, tau null reuse)",
+   "synthetic_input": false,
+   "g2_decision": null
+  },
+  "p2_dependence_sea_v1": {
+   "created": "2026-09-25 22:18:51",
+   "version": "79_p2_run_dependence v4 (14 September 2026, verification-fix round: storm-scale sensitivity rows, tau null reuse)",
+   "synthetic_input": false,
+   "g2_decision": null
+  }
+ }
+}

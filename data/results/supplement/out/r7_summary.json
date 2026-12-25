@@ -1,0 +1,20 @@
+{
+ "surge_clim_med_jan_cm": -1.6450544327289298,
+ "surge_clim_med_jul_cm": 8.861098106284846,
+ "surge_clim_ae_jan_cm": -0.7373948997264523,
+ "surge_clim_ae_jul_cm": 6.0355213944330695,
+ "surge_clim_bs_jan_cm": 1.8318291560119877,
+ "surge_clim_bs_jul_cm": 1.1859795339022643,
+ "surge_exc_med_jul": 0.07258064516129033,
+ "surge_exc_med_jan": 0.07445611402850713,
+ "surge_p95_med_cm_median": 13.199999928474426,
+ "twld_clim_med_jan_cm": 16.67753264346311,
+ "twld_clim_med_jul_cm": 28.86690586827701,
+ "surge_events_med_jul_n": 659,
+ "surge_events_med_jul_joint": 0,
+ "surge_events_med_winter_n": 3107,
+ "surge_events_med_winter_joint": 824,
+ "surge_clim_med_range_cm": 10.506152539013776,
+ "surge_clim_ae_range_cm": 6.772916294159522,
+ "surge_clim_bs_range_cm": 1.2502977761533414
+}

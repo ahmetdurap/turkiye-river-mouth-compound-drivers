@@ -1,0 +1,621 @@
+key,block,label,set,sea_r2,column,statistic,value,unit,n_basis,display,shown_in_table,source
+n_set_a,Mouths,Set A (primary),A,Black Sea,Black Sea,count,28,,28,28,1,master v4 set_a_pre_g1 = 1
+n_set_a,Mouths,Set A (primary),A,Marmara,Sea of Marmara,count,5,,5,5,1,master v4 set_a_pre_g1 = 1
+n_set_a,Mouths,Set A (primary),A,Aegean,Aegean Sea,count,10,,10,10,1,master v4 set_a_pre_g1 = 1
+n_set_a,Mouths,Set A (primary),A,Mediterranean,Mediterranean Sea,count,16,,16,16,1,master v4 set_a_pre_g1 = 1
+n_set_a,Mouths,Set A (primary),A,All seas,All seas,count,59,,59,59,1,master v4 set_a_pre_g1 = 1
+n_set_b,Mouths,Set B (in Türkiye),B,Black Sea,Black Sea,count,28,,28,28,1,master v4 set_b = 1
+n_set_b,Mouths,Set B (in Türkiye),B,Marmara,Sea of Marmara,count,6,,6,6,1,master v4 set_b = 1
+n_set_b,Mouths,Set B (in Türkiye),B,Aegean,Aegean Sea,count,11,,11,11,1,master v4 set_b = 1
+n_set_b,Mouths,Set B (in Türkiye),B,Mediterranean,Mediterranean Sea,count,18,,18,18,1,master v4 set_b = 1
+n_set_b,Mouths,Set B (in Türkiye),B,All seas,All seas,count,63,,63,63,1,master v4 set_b = 1
+n_set_c,Mouths,Set C (all sea-like outlets),C,Black Sea,Black Sea,count,39,,39,39,1,master v4 set_c = 1
+n_set_c,Mouths,Set C (all sea-like outlets),C,Marmara,Sea of Marmara,count,6,,6,6,1,master v4 set_c = 1
+n_set_c,Mouths,Set C (all sea-like outlets),C,Aegean,Aegean Sea,count,13,,13,13,1,master v4 set_c = 1
+n_set_c,Mouths,Set C (all sea-like outlets),C,Mediterranean,Mediterranean Sea,count,19,,19,19,1,master v4 set_c = 1
+n_set_c,Mouths,Set C (all sea-like outlets),C,All seas,All seas,count,77,,77,77,1,master v4 set_c = 1
+n_dam,Flags in set B,Dam-regulated,B,Black Sea,Black Sea,count,5,,28,5,1,master v4 dam_flag = 1
+n_dam,Flags in set B,Dam-regulated,B,Marmara,Sea of Marmara,count,1,,6,1,1,master v4 dam_flag = 1
+n_dam,Flags in set B,Dam-regulated,B,Aegean,Aegean Sea,count,3,,11,3,1,master v4 dam_flag = 1
+n_dam,Flags in set B,Dam-regulated,B,Mediterranean,Mediterranean Sea,count,5,,18,5,1,master v4 dam_flag = 1
+n_dam,Flags in set B,Dam-regulated,B,All seas,All seas,count,14,,63,14,1,master v4 dam_flag = 1
+n_lagoon_excluded,Flags in set B,"Lake or lagoon, outside set A",B,Black Sea,Black Sea,count,0,,28,0,1,master v4 lagoon_decision_g1 = exclude
+n_lagoon_excluded,Flags in set B,"Lake or lagoon, outside set A",B,Marmara,Sea of Marmara,count,0,,6,0,1,master v4 lagoon_decision_g1 = exclude
+n_lagoon_excluded,Flags in set B,"Lake or lagoon, outside set A",B,Aegean,Aegean Sea,count,0,,11,0,1,master v4 lagoon_decision_g1 = exclude
+n_lagoon_excluded,Flags in set B,"Lake or lagoon, outside set A",B,Mediterranean,Mediterranean Sea,count,1,,18,1,1,master v4 lagoon_decision_g1 = exclude
+n_lagoon_excluded,Flags in set B,"Lake or lagoon, outside set A",B,All seas,All seas,count,1,,63,1,1,master v4 lagoon_decision_g1 = exclude
+n_lagoon_sensitivity,Flags in set B,"Lake or lagoon, kept in set A",B,Black Sea,Black Sea,count,0,,28,0,1,master v4 lagoon_sens_excluded_from_set_a = 1
+n_lagoon_sensitivity,Flags in set B,"Lake or lagoon, kept in set A",B,Marmara,Sea of Marmara,count,0,,6,0,1,master v4 lagoon_sens_excluded_from_set_a = 1
+n_lagoon_sensitivity,Flags in set B,"Lake or lagoon, kept in set A",B,Aegean,Aegean Sea,count,1,,11,1,1,master v4 lagoon_sens_excluded_from_set_a = 1
+n_lagoon_sensitivity,Flags in set B,"Lake or lagoon, kept in set A",B,Mediterranean,Mediterranean Sea,count,1,,18,1,1,master v4 lagoon_sens_excluded_from_set_a = 1
+n_lagoon_sensitivity,Flags in set B,"Lake or lagoon, kept in set A",B,All seas,All seas,count,2,,63,2,1,master v4 lagoon_sens_excluded_from_set_a = 1
+n_incomplete,Flags in set B,Incomplete basin,B,Black Sea,Black Sea,count,0,,28,0,1,master v4 incomplete_basin_flag = 1
+n_incomplete,Flags in set B,Incomplete basin,B,Marmara,Sea of Marmara,count,0,,6,0,1,master v4 incomplete_basin_flag = 1
+n_incomplete,Flags in set B,Incomplete basin,B,Aegean,Aegean Sea,count,1,,11,1,1,master v4 incomplete_basin_flag = 1
+n_incomplete,Flags in set B,Incomplete basin,B,Mediterranean,Mediterranean Sea,count,1,,18,1,1,master v4 incomplete_basin_flag = 1
+n_incomplete,Flags in set B,Incomplete basin,B,All seas,All seas,count,2,,63,2,1,master v4 incomplete_basin_flag = 1
+n_distant,Flags in set B,"Distant pairing, no P1 tide",B,Black Sea,Black Sea,count,0,,28,0,1,master v4 distant_pairing_flag = 1 (equal to p1_tide_available = 0)
+n_distant,Flags in set B,"Distant pairing, no P1 tide",B,Marmara,Sea of Marmara,count,1,,6,1,1,master v4 distant_pairing_flag = 1 (equal to p1_tide_available = 0)
+n_distant,Flags in set B,"Distant pairing, no P1 tide",B,Aegean,Aegean Sea,count,0,,11,0,1,master v4 distant_pairing_flag = 1 (equal to p1_tide_available = 0)
+n_distant,Flags in set B,"Distant pairing, no P1 tide",B,Mediterranean,Mediterranean Sea,count,0,,18,0,1,master v4 distant_pairing_flag = 1 (equal to p1_tide_available = 0)
+n_distant,Flags in set B,"Distant pairing, no P1 tide",B,All seas,All seas,count,1,,63,1,1,master v4 distant_pairing_flag = 1 (equal to p1_tide_available = 0)
+upland_median,"Basins, set A","Upland area, median (km²)",A,Black Sea,Black Sea,median,873,km²,28,873,1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_median,"Basins, set A","Upland area, median (km²)",A,Marmara,Sea of Marmara,median,2061.8,km²,5,"2,062",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_median,"Basins, set A","Upland area, median (km²)",A,Aegean,Aegean Sea,median,1497.3,km²,10,"1,497",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_median,"Basins, set A","Upland area, median (km²)",A,Mediterranean,Mediterranean Sea,median,2293.2,km²,16,"2,293",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_median,"Basins, set A","Upland area, median (km²)",A,All seas,All seas,median,1231,km²,59,"1,231",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_range_min,"Basins, set A","Upland area, range (km²)",A,Black Sea,Black Sea,minimum,506.9,km²,28,"507 to 75,679",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_range_max,"Basins, set A","Upland area, range (km²)",A,Black Sea,Black Sea,maximum,75678.6,km²,28,"507 to 75,679",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_range_min,"Basins, set A","Upland area, range (km²)",A,Marmara,Sea of Marmara,minimum,633.9,km²,5,"634 to 23,745",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_range_max,"Basins, set A","Upland area, range (km²)",A,Marmara,Sea of Marmara,maximum,23744.7,km²,5,"634 to 23,745",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_range_min,"Basins, set A","Upland area, range (km²)",A,Aegean,Aegean Sea,minimum,549,km²,10,"549 to 24,364",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_range_max,"Basins, set A","Upland area, range (km²)",A,Aegean,Aegean Sea,maximum,24363.7,km²,10,"549 to 24,364",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_range_min,"Basins, set A","Upland area, range (km²)",A,Mediterranean,Mediterranean Sea,minimum,550.9,km²,16,"551 to 21,249",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_range_max,"Basins, set A","Upland area, range (km²)",A,Mediterranean,Mediterranean Sea,maximum,21248.5,km²,16,"551 to 21,249",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_range_min,"Basins, set A","Upland area, range (km²)",A,All seas,All seas,minimum,506.9,km²,59,"507 to 75,679",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_range_max,"Basins, set A","Upland area, range (km²)",A,All seas,All seas,maximum,75678.6,km²,59,"507 to 75,679",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_total,"Basins, set A","Upland area, total (km²)",A,Black Sea,Black Sea,sum,215348,km²,28,"215,348",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_total,"Basins, set A","Upland area, total (km²)",A,Marmara,Sea of Marmara,sum,30143.3,km²,5,"30,143",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_total,"Basins, set A","Upland area, total (km²)",A,Aegean,Aegean Sea,sum,53414.1,km²,10,"53,414",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_total,"Basins, set A","Upland area, total (km²)",A,Mediterranean,Mediterranean Sea,sum,80508,km²,16,"80,508",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+upland_total,"Basins, set A","Upland area, total (km²)",A,All seas,All seas,sum,379413.4,km²,59,"379,413",1,master v4 upland_km2 (HydroRIVERS UPLAND_SKM)
+dis_median,"Basins, set A","Mean discharge, median (m³ s⁻¹)",A,Black Sea,Black Sea,median,13.23882099,m³ s⁻¹,28,13,1,"mouth series v2 Q_merra2 (companion reconstruction v1d3, MERRA-2 forcing), mean over W1 on the screened days"
+dis_median,"Basins, set A","Mean discharge, median (m³ s⁻¹)",A,Marmara,Sea of Marmara,median,21.60807123,m³ s⁻¹,5,22,1,"mouth series v2 Q_merra2 (companion reconstruction v1d3, MERRA-2 forcing), mean over W1 on the screened days"
+dis_median,"Basins, set A","Mean discharge, median (m³ s⁻¹)",A,Aegean,Aegean Sea,median,13.95696952,m³ s⁻¹,10,14,1,"mouth series v2 Q_merra2 (companion reconstruction v1d3, MERRA-2 forcing), mean over W1 on the screened days"
+dis_median,"Basins, set A","Mean discharge, median (m³ s⁻¹)",A,Mediterranean,Mediterranean Sea,median,19.6811183,m³ s⁻¹,16,20,1,"mouth series v2 Q_merra2 (companion reconstruction v1d3, MERRA-2 forcing), mean over W1 on the screened days"
+dis_median,"Basins, set A","Mean discharge, median (m³ s⁻¹)",A,All seas,All seas,median,15.8160959,m³ s⁻¹,59,16,1,"mouth series v2 Q_merra2 (companion reconstruction v1d3, MERRA-2 forcing), mean over W1 on the screened days"
+p1_median,"Pairing, set A","Distance to P1, median (km)",A,Black Sea,Black Sea,median,3.5875,km,28,3.6,1,master v4 p1_km
+p1_median,"Pairing, set A","Distance to P1, median (km)",A,Marmara,Sea of Marmara,median,4.652,km,5,4.7,1,master v4 p1_km
+p1_median,"Pairing, set A","Distance to P1, median (km)",A,Aegean,Aegean Sea,median,5.3725,km,10,5.4,1,master v4 p1_km
+p1_median,"Pairing, set A","Distance to P1, median (km)",A,Mediterranean,Mediterranean Sea,median,1.4345,km,16,1.4,1,master v4 p1_km
+p1_median,"Pairing, set A","Distance to P1, median (km)",A,All seas,All seas,median,3.423,km,59,3.4,1,master v4 p1_km
+p1_max,"Pairing, set A","Distance to P1, maximum (km)",A,Black Sea,Black Sea,maximum,6.401,km,28,6.4,1,master v4 p1_km
+p1_max,"Pairing, set A","Distance to P1, maximum (km)",A,Marmara,Sea of Marmara,maximum,10.669,km,5,10.7,1,master v4 p1_km
+p1_max,"Pairing, set A","Distance to P1, maximum (km)",A,Aegean,Aegean Sea,maximum,10.125,km,10,10.1,1,master v4 p1_km
+p1_max,"Pairing, set A","Distance to P1, maximum (km)",A,Mediterranean,Mediterranean Sea,maximum,4.093,km,16,4.1,1,master v4 p1_km
+p1_max,"Pairing, set A","Distance to P1, maximum (km)",A,All seas,All seas,maximum,10.669,km,59,10.7,1,master v4 p1_km
+p2_median,"Pairing, set A","Distance to P2, median (km)",A,Black Sea,Black Sea,median,7.356,km,28,7.4,1,master v4 p2_km
+p2_median,"Pairing, set A","Distance to P2, median (km)",A,Marmara,Sea of Marmara,median,11.027,km,5,11.0,1,master v4 p2_km
+p2_median,"Pairing, set A","Distance to P2, median (km)",A,Aegean,Aegean Sea,median,9.146,km,10,9.1,1,master v4 p2_km
+p2_median,"Pairing, set A","Distance to P2, median (km)",A,Mediterranean,Mediterranean Sea,median,6.847,km,16,6.8,1,master v4 p2_km
+p2_median,"Pairing, set A","Distance to P2, median (km)",A,All seas,All seas,median,7.36,km,59,7.4,1,master v4 p2_km
+p2_max,"Pairing, set A","Distance to P2, maximum (km)",A,Black Sea,Black Sea,maximum,12.958,km,28,13.0,1,master v4 p2_km
+p2_max,"Pairing, set A","Distance to P2, maximum (km)",A,Marmara,Sea of Marmara,maximum,13.072,km,5,13.1,1,master v4 p2_km
+p2_max,"Pairing, set A","Distance to P2, maximum (km)",A,Aegean,Aegean Sea,maximum,16.062,km,10,16.1,1,master v4 p2_km
+p2_max,"Pairing, set A","Distance to P2, maximum (km)",A,Mediterranean,Mediterranean Sea,maximum,8.134,km,16,8.1,1,master v4 p2_km
+p2_max,"Pairing, set A","Distance to P2, maximum (km)",A,All seas,All seas,maximum,16.062,km,59,16.1,1,master v4 p2_km
+n_p1_stations,"Pairing, set A",Distinct P1 stations,A,Black Sea,Black Sea,count,26,,28,26,1,master v4 p1_station (distinct values)
+n_p1_stations,"Pairing, set A",Distinct P1 stations,A,Marmara,Sea of Marmara,count,5,,5,5,1,master v4 p1_station (distinct values)
+n_p1_stations,"Pairing, set A",Distinct P1 stations,A,Aegean,Aegean Sea,count,10,,10,10,1,master v4 p1_station (distinct values)
+n_p1_stations,"Pairing, set A",Distinct P1 stations,A,Mediterranean,Mediterranean Sea,count,15,,16,15,1,master v4 p1_station (distinct values)
+n_p1_stations,"Pairing, set A",Distinct P1 stations,A,All seas,All seas,count,56,,59,56,1,master v4 p1_station (distinct values)
+n_glofas,"Pairing, set A",Paired with GloFAS v4,A,Black Sea,Black Sea,count,13,,28,13,1,master v4 glofas_paired = 1
+n_glofas,"Pairing, set A",Paired with GloFAS v4,A,Marmara,Sea of Marmara,count,4,,5,4,1,master v4 glofas_paired = 1
+n_glofas,"Pairing, set A",Paired with GloFAS v4,A,Aegean,Aegean Sea,count,5,,10,5,1,master v4 glofas_paired = 1
+n_glofas,"Pairing, set A",Paired with GloFAS v4,A,Mediterranean,Mediterranean Sea,count,12,,16,12,1,master v4 glofas_paired = 1
+n_glofas,"Pairing, set A",Paired with GloFAS v4,A,All seas,All seas,count,34,,59,34,1,master v4 glofas_paired = 1
+tide_median,"Tide p99, set A",Median over P1 stations (cm),A,Black Sea,Black Sea,median,3.77,cm,26,3.8,1,"tide p99 v1 sea_summary scope set_a_pre_g1, median_m (x 100)"
+tide_median,"Tide p99, set A",Median over P1 stations (cm),A,Marmara,Sea of Marmara,median,0.84,cm,5,0.8,1,"tide p99 v1 sea_summary scope set_a_pre_g1, median_m (x 100)"
+tide_median,"Tide p99, set A",Median over P1 stations (cm),A,Aegean,Aegean Sea,median,15.41,cm,10,15.4,1,"tide p99 v1 sea_summary scope set_a_pre_g1, median_m (x 100)"
+tide_median,"Tide p99, set A",Median over P1 stations (cm),A,Mediterranean,Mediterranean Sea,median,17.83,cm,15,17.8,1,"tide p99 v1 sea_summary scope set_a_pre_g1, median_m (x 100)"
+tide_median,"Tide p99, set A",Median over P1 stations (cm),A,All seas,All seas,median,5.55,cm,56,5.6,1,"tide p99 v1 sea_summary scope set_a_pre_g1, median_m (x 100)"
+tide_max,"Tide p99, set A",Maximum over P1 stations (cm),A,Black Sea,Black Sea,maximum,7,cm,26,7.0,1,"tide p99 v1 sea_summary scope set_a_pre_g1, max_m (x 100)"
+tide_max,"Tide p99, set A",Maximum over P1 stations (cm),A,Marmara,Sea of Marmara,maximum,1.21,cm,5,1.2,1,"tide p99 v1 sea_summary scope set_a_pre_g1, max_m (x 100)"
+tide_max,"Tide p99, set A",Maximum over P1 stations (cm),A,Aegean,Aegean Sea,maximum,21.4,cm,10,21.4,1,"tide p99 v1 sea_summary scope set_a_pre_g1, max_m (x 100)"
+tide_max,"Tide p99, set A",Maximum over P1 stations (cm),A,Mediterranean,Mediterranean Sea,maximum,25.61,cm,15,25.6,1,"tide p99 v1 sea_summary scope set_a_pre_g1, max_m (x 100)"
+tide_max,"Tide p99, set A",Maximum over P1 stations (cm),A,All seas,All seas,maximum,25.61,cm,56,25.6,1,"tide p99 v1 sea_summary scope set_a_pre_g1, max_m (x 100)"
+n_tide_ge_0p15,"Tide p99, set A",Mouths at or above 15 cm,A,Black Sea,Black Sea,count,0,,28,0,1,"tide p99 v1 sea_summary scope set_a_pre_g1, n_mouths_ge_0p15m"
+n_tide_ge_0p15,"Tide p99, set A",Mouths at or above 15 cm,A,Marmara,Sea of Marmara,count,0,,5,0,1,"tide p99 v1 sea_summary scope set_a_pre_g1, n_mouths_ge_0p15m"
+n_tide_ge_0p15,"Tide p99, set A",Mouths at or above 15 cm,A,Aegean,Aegean Sea,count,6,,10,6,1,"tide p99 v1 sea_summary scope set_a_pre_g1, n_mouths_ge_0p15m"
+n_tide_ge_0p15,"Tide p99, set A",Mouths at or above 15 cm,A,Mediterranean,Mediterranean Sea,count,14,,16,14,1,"tide p99 v1 sea_summary scope set_a_pre_g1, n_mouths_ge_0p15m"
+n_tide_ge_0p15,"Tide p99, set A",Mouths at or above 15 cm,A,All seas,All seas,count,20,,59,20,1,"tide p99 v1 sea_summary scope set_a_pre_g1, n_mouths_ge_0p15m"
+surge_median,"Surge p99, set A",Median over P1 stations (cm),A,Black Sea,Black Sea,median,7.15,cm,26,7.2,1,"mouth series v2 S_p1 over W1 on the screened days, p99 per distinct P1 station"
+surge_median,"Surge p99, set A",Median over P1 stations (cm),A,Marmara,Sea of Marmara,median,11,cm,5,11.0,1,"mouth series v2 S_p1 over W1 on the screened days, p99 per distinct P1 station"
+surge_median,"Surge p99, set A",Median over P1 stations (cm),A,Aegean,Aegean Sea,median,25.4,cm,10,25.4,1,"mouth series v2 S_p1 over W1 on the screened days, p99 per distinct P1 station"
+surge_median,"Surge p99, set A",Median over P1 stations (cm),A,Mediterranean,Mediterranean Sea,median,19.194,cm,15,19.2,1,"mouth series v2 S_p1 over W1 on the screened days, p99 per distinct P1 station"
+surge_median,"Surge p99, set A",Median over P1 stations (cm),A,All seas,All seas,median,11.15,cm,56,11.2,1,"mouth series v2 S_p1 over W1 on the screened days, p99 per distinct P1 station"
+surge_max,"Surge p99, set A",Maximum over P1 stations (cm),A,Black Sea,Black Sea,maximum,17.4,cm,26,17.4,1,"mouth series v2 S_p1 over W1 on the screened days, p99 per distinct P1 station"
+surge_max,"Surge p99, set A",Maximum over P1 stations (cm),A,Marmara,Sea of Marmara,maximum,11.3,cm,5,11.3,1,"mouth series v2 S_p1 over W1 on the screened days, p99 per distinct P1 station"
+surge_max,"Surge p99, set A",Maximum over P1 stations (cm),A,Aegean,Aegean Sea,maximum,30.6,cm,10,30.6,1,"mouth series v2 S_p1 over W1 on the screened days, p99 per distinct P1 station"
+surge_max,"Surge p99, set A",Maximum over P1 stations (cm),A,Mediterranean,Mediterranean Sea,maximum,21.5,cm,15,21.5,1,"mouth series v2 S_p1 over W1 on the screened days, p99 per distinct P1 station"
+surge_max,"Surge p99, set A",Maximum over P1 stations (cm),A,All seas,All seas,maximum,30.6,cm,56,30.6,1,"mouth series v2 S_p1 over W1 on the screened days, p99 per distinct P1 station"
+n_outside,not shown,outside Türkiye (set C only),C minus B,Black Sea,Black Sea,count,11,,39,,0,master v4 set_c = 1 and in_turkiye = 0
+n_outside,not shown,outside Türkiye (set C only),C minus B,Marmara,Sea of Marmara,count,0,,6,,0,master v4 set_c = 1 and in_turkiye = 0
+n_outside,not shown,outside Türkiye (set C only),C minus B,Aegean,Aegean Sea,count,2,,13,,0,master v4 set_c = 1 and in_turkiye = 0
+n_outside,not shown,outside Türkiye (set C only),C minus B,Mediterranean,Mediterranean Sea,count,1,,19,,0,master v4 set_c = 1 and in_turkiye = 0
+n_outside,not shown,outside Türkiye (set C only),C minus B,All seas,All seas,count,14,,77,,0,master v4 set_c = 1 and in_turkiye = 0
+n_dam_abroad,not shown,"dam-regulated, dams abroad included, set B",B,Black Sea,Black Sea,count,5,,28,,0,master v4 dam_flag_bbox_rule = 1
+n_dam_abroad,not shown,"dam-regulated, dams abroad included, set B",B,Marmara,Sea of Marmara,count,1,,6,,0,master v4 dam_flag_bbox_rule = 1
+n_dam_abroad,not shown,"dam-regulated, dams abroad included, set B",B,Aegean,Aegean Sea,count,4,,11,,0,master v4 dam_flag_bbox_rule = 1
+n_dam_abroad,not shown,"dam-regulated, dams abroad included, set B",B,Mediterranean,Mediterranean Sea,count,5,,18,,0,master v4 dam_flag_bbox_rule = 1
+n_dam_abroad,not shown,"dam-regulated, dams abroad included, set B",B,All seas,All seas,count,15,,63,,0,master v4 dam_flag_bbox_rule = 1
+n_other_sea,not shown,"other sea under the nearest-point rule, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 sea_labels_agree = 0
+n_other_sea,not shown,"other sea under the nearest-point rule, set B",B,Marmara,Sea of Marmara,count,0,,6,,0,master v4 sea_labels_agree = 0
+n_other_sea,not shown,"other sea under the nearest-point rule, set B",B,Aegean,Aegean Sea,count,1,,11,,0,master v4 sea_labels_agree = 0
+n_other_sea,not shown,"other sea under the nearest-point rule, set B",B,Mediterranean,Mediterranean Sea,count,1,,18,,0,master v4 sea_labels_agree = 0
+n_other_sea,not shown,"other sea under the nearest-point rule, set B",B,All seas,All seas,count,2,,63,,0,master v4 sea_labels_agree = 0
+setb_upland_median,not shown,"upland_km2 median, set B",B,Black Sea,Black Sea,median,873,km²,28,,0,master v4 upland_km2
+setb_upland_median,not shown,"upland_km2 median, set B",B,Marmara,Sea of Marmara,median,1728.25,km²,6,,0,master v4 upland_km2
+setb_upland_median,not shown,"upland_km2 median, set B",B,Aegean,Aegean Sea,median,1866.9,km²,11,,0,master v4 upland_km2
+setb_upland_median,not shown,"upland_km2 median, set B",B,Mediterranean,Mediterranean Sea,median,2293.2,km²,18,,0,master v4 upland_km2
+setb_upland_median,not shown,"upland_km2 median, set B",B,All seas,All seas,median,1231,km²,63,,0,master v4 upland_km2
+setb_upland_min,not shown,"upland_km2 minimum, set B",B,Black Sea,Black Sea,minimum,506.9,km²,28,,0,master v4 upland_km2
+setb_upland_min,not shown,"upland_km2 minimum, set B",B,Marmara,Sea of Marmara,minimum,619.8,km²,6,,0,master v4 upland_km2
+setb_upland_min,not shown,"upland_km2 minimum, set B",B,Aegean,Aegean Sea,minimum,549,km²,11,,0,master v4 upland_km2
+setb_upland_min,not shown,"upland_km2 minimum, set B",B,Mediterranean,Mediterranean Sea,minimum,550.9,km²,18,,0,master v4 upland_km2
+setb_upland_min,not shown,"upland_km2 minimum, set B",B,All seas,All seas,minimum,506.9,km²,63,,0,master v4 upland_km2
+setb_upland_max,not shown,"upland_km2 maximum, set B",B,Black Sea,Black Sea,maximum,75678.6,km²,28,,0,master v4 upland_km2
+setb_upland_max,not shown,"upland_km2 maximum, set B",B,Marmara,Sea of Marmara,maximum,23744.7,km²,6,,0,master v4 upland_km2
+setb_upland_max,not shown,"upland_km2 maximum, set B",B,Aegean,Aegean Sea,maximum,52511.6,km²,11,,0,master v4 upland_km2
+setb_upland_max,not shown,"upland_km2 maximum, set B",B,Mediterranean,Mediterranean Sea,maximum,23747.7,km²,18,,0,master v4 upland_km2
+setb_upland_max,not shown,"upland_km2 maximum, set B",B,All seas,All seas,maximum,75678.6,km²,63,,0,master v4 upland_km2
+setb_upland_total,not shown,"upland_km2 sum, set B",B,Black Sea,Black Sea,sum,215348,km²,28,,0,master v4 upland_km2
+setb_upland_total,not shown,"upland_km2 sum, set B",B,Marmara,Sea of Marmara,sum,30763.1,km²,6,,0,master v4 upland_km2
+setb_upland_total,not shown,"upland_km2 sum, set B",B,Aegean,Aegean Sea,sum,105925.7,km²,11,,0,master v4 upland_km2
+setb_upland_total,not shown,"upland_km2 sum, set B",B,Mediterranean,Mediterranean Sea,sum,105349.4,km²,18,,0,master v4 upland_km2
+setb_upland_total,not shown,"upland_km2 sum, set B",B,All seas,All seas,sum,457386.2,km²,63,,0,master v4 upland_km2
+setb_dis_merra2_w1_median,not shown,"q_merra2_w1_mean median, set B",B,Black Sea,Black Sea,median,13.23882099,m³ s⁻¹,28,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+setb_dis_merra2_w1_median,not shown,"q_merra2_w1_mean median, set B",B,Marmara,Sea of Marmara,median,14.92303199,m³ s⁻¹,6,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+setb_dis_merra2_w1_median,not shown,"q_merra2_w1_mean median, set B",B,Aegean,Aegean Sea,median,16.39365622,m³ s⁻¹,11,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+setb_dis_merra2_w1_median,not shown,"q_merra2_w1_mean median, set B",B,Mediterranean,Mediterranean Sea,median,19.6811183,m³ s⁻¹,18,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+setb_dis_merra2_w1_median,not shown,"q_merra2_w1_mean median, set B",B,All seas,All seas,median,15.8160959,m³ s⁻¹,63,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+setb_dis_hydrorivers_median,not shown,"dis_av_cms median, set B",B,Black Sea,Black Sea,median,14.819,m³ s⁻¹,28,,0,master v4 dis_av_cms
+setb_dis_hydrorivers_median,not shown,"dis_av_cms median, set B",B,Marmara,Sea of Marmara,median,18.5935,m³ s⁻¹,6,,0,master v4 dis_av_cms
+setb_dis_hydrorivers_median,not shown,"dis_av_cms median, set B",B,Aegean,Aegean Sea,median,15.537,m³ s⁻¹,11,,0,master v4 dis_av_cms
+setb_dis_hydrorivers_median,not shown,"dis_av_cms median, set B",B,Mediterranean,Mediterranean Sea,median,26.7495,m³ s⁻¹,18,,0,master v4 dis_av_cms
+setb_dis_hydrorivers_median,not shown,"dis_av_cms median, set B",B,All seas,All seas,median,18.337,m³ s⁻¹,63,,0,master v4 dis_av_cms
+setb_p1_median,not shown,"p1_km median, set B",B,Black Sea,Black Sea,median,3.5875,km,28,,0,master v4 p1_km
+setb_p1_median,not shown,"p1_km median, set B",B,Marmara,Sea of Marmara,median,5.1475,km,6,,0,master v4 p1_km
+setb_p1_median,not shown,"p1_km median, set B",B,Aegean,Aegean Sea,median,4.263,km,11,,0,master v4 p1_km
+setb_p1_median,not shown,"p1_km median, set B",B,Mediterranean,Mediterranean Sea,median,1.812,km,18,,0,master v4 p1_km
+setb_p1_median,not shown,"p1_km median, set B",B,All seas,All seas,median,3.467,km,63,,0,master v4 p1_km
+setb_p1_max,not shown,"p1_km maximum, set B",B,Black Sea,Black Sea,maximum,6.401,km,28,,0,master v4 p1_km
+setb_p1_max,not shown,"p1_km maximum, set B",B,Marmara,Sea of Marmara,maximum,37.811,km,6,,0,master v4 p1_km
+setb_p1_max,not shown,"p1_km maximum, set B",B,Aegean,Aegean Sea,maximum,10.125,km,11,,0,master v4 p1_km
+setb_p1_max,not shown,"p1_km maximum, set B",B,Mediterranean,Mediterranean Sea,maximum,5.16,km,18,,0,master v4 p1_km
+setb_p1_max,not shown,"p1_km maximum, set B",B,All seas,All seas,maximum,37.811,km,63,,0,master v4 p1_km
+setb_p2_median,not shown,"p2_km median, set B",B,Black Sea,Black Sea,median,7.356,km,28,,0,master v4 p2_km
+setb_p2_median,not shown,"p2_km median, set B",B,Marmara,Sea of Marmara,median,11.19,km,6,,0,master v4 p2_km
+setb_p2_median,not shown,"p2_km median, set B",B,Aegean,Aegean Sea,median,9.104,km,11,,0,master v4 p2_km
+setb_p2_median,not shown,"p2_km median, set B",B,Mediterranean,Mediterranean Sea,median,6.847,km,18,,0,master v4 p2_km
+setb_p2_median,not shown,"p2_km median, set B",B,All seas,All seas,median,7.36,km,63,,0,master v4 p2_km
+setb_p2_max,not shown,"p2_km maximum, set B",B,Black Sea,Black Sea,maximum,12.958,km,28,,0,master v4 p2_km
+setb_p2_max,not shown,"p2_km maximum, set B",B,Marmara,Sea of Marmara,maximum,51.495,km,6,,0,master v4 p2_km
+setb_p2_max,not shown,"p2_km maximum, set B",B,Aegean,Aegean Sea,maximum,16.062,km,11,,0,master v4 p2_km
+setb_p2_max,not shown,"p2_km maximum, set B",B,Mediterranean,Mediterranean Sea,maximum,8.778,km,18,,0,master v4 p2_km
+setb_p2_max,not shown,"p2_km maximum, set B",B,All seas,All seas,maximum,51.495,km,63,,0,master v4 p2_km
+setb_n_p1_stations,not shown,"distinct P1 stations, set B",B,Black Sea,Black Sea,count,26,,28,,0,master v4 p1_station
+setb_n_p1_stations,not shown,"distinct P1 stations, set B",B,Marmara,Sea of Marmara,count,6,,6,,0,master v4 p1_station
+setb_n_p1_stations,not shown,"distinct P1 stations, set B",B,Aegean,Aegean Sea,count,11,,11,,0,master v4 p1_station
+setb_n_p1_stations,not shown,"distinct P1 stations, set B",B,Mediterranean,Mediterranean Sea,count,17,,18,,0,master v4 p1_station
+setb_n_p1_stations,not shown,"distinct P1 stations, set B",B,All seas,All seas,count,60,,63,,0,master v4 p1_station
+setb_n_glofas,not shown,"GloFAS v4 paired, set B",B,Black Sea,Black Sea,count,13,,28,,0,master v4 glofas_paired = 1
+setb_n_glofas,not shown,"GloFAS v4 paired, set B",B,Marmara,Sea of Marmara,count,4,,6,,0,master v4 glofas_paired = 1
+setb_n_glofas,not shown,"GloFAS v4 paired, set B",B,Aegean,Aegean Sea,count,6,,11,,0,master v4 glofas_paired = 1
+setb_n_glofas,not shown,"GloFAS v4 paired, set B",B,Mediterranean,Mediterranean Sea,count,14,,18,,0,master v4 glofas_paired = 1
+setb_n_glofas,not shown,"GloFAS v4 paired, set B",B,All seas,All seas,count,37,,63,,0,master v4 glofas_paired = 1
+setc_upland_median,not shown,"upland_km2 median, set C",C,Black Sea,Black Sea,median,1051.1,km²,39,,0,master v4 upland_km2
+setc_upland_median,not shown,"upland_km2 median, set C",C,Marmara,Sea of Marmara,median,1728.25,km²,6,,0,master v4 upland_km2
+setc_upland_median,not shown,"upland_km2 median, set C",C,Aegean,Aegean Sea,median,1832.4,km²,13,,0,master v4 upland_km2
+setc_upland_median,not shown,"upland_km2 median, set C",C,Mediterranean,Mediterranean Sea,median,2014.3,km²,19,,0,master v4 upland_km2
+setc_upland_median,not shown,"upland_km2 median, set C",C,All seas,All seas,median,1153.8,km²,77,,0,master v4 upland_km2
+setc_upland_min,not shown,"upland_km2 minimum, set C",C,Black Sea,Black Sea,minimum,506.9,km²,39,,0,master v4 upland_km2
+setc_upland_min,not shown,"upland_km2 minimum, set C",C,Marmara,Sea of Marmara,minimum,619.8,km²,6,,0,master v4 upland_km2
+setc_upland_min,not shown,"upland_km2 minimum, set C",C,Aegean,Aegean Sea,minimum,549,km²,13,,0,master v4 upland_km2
+setc_upland_min,not shown,"upland_km2 minimum, set C",C,Mediterranean,Mediterranean Sea,minimum,550.9,km²,19,,0,master v4 upland_km2
+setc_upland_min,not shown,"upland_km2 minimum, set C",C,All seas,All seas,minimum,506.9,km²,77,,0,master v4 upland_km2
+setc_upland_max,not shown,"upland_km2 maximum, set C",C,Black Sea,Black Sea,maximum,75678.6,km²,39,,0,master v4 upland_km2
+setc_upland_max,not shown,"upland_km2 maximum, set C",C,Marmara,Sea of Marmara,maximum,23744.7,km²,6,,0,master v4 upland_km2
+setc_upland_max,not shown,"upland_km2 maximum, set C",C,Aegean,Aegean Sea,maximum,52511.6,km²,13,,0,master v4 upland_km2
+setc_upland_max,not shown,"upland_km2 maximum, set C",C,Mediterranean,Mediterranean Sea,maximum,23747.7,km²,19,,0,master v4 upland_km2
+setc_upland_max,not shown,"upland_km2 maximum, set C",C,All seas,All seas,maximum,75678.6,km²,77,,0,master v4 upland_km2
+setc_upland_total,not shown,"upland_km2 sum, set C",C,Black Sea,Black Sea,sum,263375.9,km²,39,,0,master v4 upland_km2
+setc_upland_total,not shown,"upland_km2 sum, set C",C,Marmara,Sea of Marmara,sum,30763.1,km²,6,,0,master v4 upland_km2
+setc_upland_total,not shown,"upland_km2 sum, set C",C,Aegean,Aegean Sea,sum,108829,km²,13,,0,master v4 upland_km2
+setc_upland_total,not shown,"upland_km2 sum, set C",C,Mediterranean,Mediterranean Sea,sum,106417,km²,19,,0,master v4 upland_km2
+setc_upland_total,not shown,"upland_km2 sum, set C",C,All seas,All seas,sum,509385,km²,77,,0,master v4 upland_km2
+setc_dis_merra2_w1_median,not shown,"q_merra2_w1_mean median, set C",C,Black Sea,Black Sea,median,13.30739899,m³ s⁻¹,39,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+setc_dis_merra2_w1_median,not shown,"q_merra2_w1_mean median, set C",C,Marmara,Sea of Marmara,median,14.92303199,m³ s⁻¹,6,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+setc_dis_merra2_w1_median,not shown,"q_merra2_w1_mean median, set C",C,Aegean,Aegean Sea,median,13.49876698,m³ s⁻¹,13,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+setc_dis_merra2_w1_median,not shown,"q_merra2_w1_mean median, set C",C,Mediterranean,Mediterranean Sea,median,18.62192745,m³ s⁻¹,19,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+setc_dis_merra2_w1_median,not shown,"q_merra2_w1_mean median, set C",C,All seas,All seas,median,15.07118155,m³ s⁻¹,77,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+setc_dis_hydrorivers_median,not shown,"dis_av_cms median, set C",C,Black Sea,Black Sea,median,15.895,m³ s⁻¹,39,,0,master v4 dis_av_cms
+setc_dis_hydrorivers_median,not shown,"dis_av_cms median, set C",C,Marmara,Sea of Marmara,median,18.5935,m³ s⁻¹,6,,0,master v4 dis_av_cms
+setc_dis_hydrorivers_median,not shown,"dis_av_cms median, set C",C,Aegean,Aegean Sea,median,15.134,m³ s⁻¹,13,,0,master v4 dis_av_cms
+setc_dis_hydrorivers_median,not shown,"dis_av_cms median, set C",C,Mediterranean,Mediterranean Sea,median,25.041,m³ s⁻¹,19,,0,master v4 dis_av_cms
+setc_dis_hydrorivers_median,not shown,"dis_av_cms median, set C",C,All seas,All seas,median,16.301,m³ s⁻¹,77,,0,master v4 dis_av_cms
+setc_p1_median,not shown,"p1_km median, set C",C,Black Sea,Black Sea,median,3.524,km,39,,0,master v4 p1_km
+setc_p1_median,not shown,"p1_km median, set C",C,Marmara,Sea of Marmara,median,5.1475,km,6,,0,master v4 p1_km
+setc_p1_median,not shown,"p1_km median, set C",C,Aegean,Aegean Sea,median,4.263,km,13,,0,master v4 p1_km
+setc_p1_median,not shown,"p1_km median, set C",C,Mediterranean,Mediterranean Sea,median,2.151,km,19,,0,master v4 p1_km
+setc_p1_median,not shown,"p1_km median, set C",C,All seas,All seas,median,3.467,km,77,,0,master v4 p1_km
+setc_p1_max,not shown,"p1_km maximum, set C",C,Black Sea,Black Sea,maximum,7.684,km,39,,0,master v4 p1_km
+setc_p1_max,not shown,"p1_km maximum, set C",C,Marmara,Sea of Marmara,maximum,37.811,km,6,,0,master v4 p1_km
+setc_p1_max,not shown,"p1_km maximum, set C",C,Aegean,Aegean Sea,maximum,10.125,km,13,,0,master v4 p1_km
+setc_p1_max,not shown,"p1_km maximum, set C",C,Mediterranean,Mediterranean Sea,maximum,5.16,km,19,,0,master v4 p1_km
+setc_p1_max,not shown,"p1_km maximum, set C",C,All seas,All seas,maximum,37.811,km,77,,0,master v4 p1_km
+setc_p2_median,not shown,"p2_km median, set C",C,Black Sea,Black Sea,median,7.36,km,39,,0,master v4 p2_km
+setc_p2_median,not shown,"p2_km median, set C",C,Marmara,Sea of Marmara,median,11.19,km,6,,0,master v4 p2_km
+setc_p2_median,not shown,"p2_km median, set C",C,Aegean,Aegean Sea,median,8.741,km,13,,0,master v4 p2_km
+setc_p2_median,not shown,"p2_km median, set C",C,Mediterranean,Mediterranean Sea,median,6.703,km,19,,0,master v4 p2_km
+setc_p2_median,not shown,"p2_km median, set C",C,All seas,All seas,median,7.36,km,77,,0,master v4 p2_km
+setc_p2_max,not shown,"p2_km maximum, set C",C,Black Sea,Black Sea,maximum,14.134,km,39,,0,master v4 p2_km
+setc_p2_max,not shown,"p2_km maximum, set C",C,Marmara,Sea of Marmara,maximum,51.495,km,6,,0,master v4 p2_km
+setc_p2_max,not shown,"p2_km maximum, set C",C,Aegean,Aegean Sea,maximum,16.062,km,13,,0,master v4 p2_km
+setc_p2_max,not shown,"p2_km maximum, set C",C,Mediterranean,Mediterranean Sea,maximum,8.778,km,19,,0,master v4 p2_km
+setc_p2_max,not shown,"p2_km maximum, set C",C,All seas,All seas,maximum,51.495,km,77,,0,master v4 p2_km
+setc_n_p1_stations,not shown,"distinct P1 stations, set C",C,Black Sea,Black Sea,count,35,,39,,0,master v4 p1_station
+setc_n_p1_stations,not shown,"distinct P1 stations, set C",C,Marmara,Sea of Marmara,count,6,,6,,0,master v4 p1_station
+setc_n_p1_stations,not shown,"distinct P1 stations, set C",C,Aegean,Aegean Sea,count,13,,13,,0,master v4 p1_station
+setc_n_p1_stations,not shown,"distinct P1 stations, set C",C,Mediterranean,Mediterranean Sea,count,18,,19,,0,master v4 p1_station
+setc_n_p1_stations,not shown,"distinct P1 stations, set C",C,All seas,All seas,count,72,,77,,0,master v4 p1_station
+setc_n_glofas,not shown,"GloFAS v4 paired, set C",C,Black Sea,Black Sea,count,20,,39,,0,master v4 glofas_paired = 1
+setc_n_glofas,not shown,"GloFAS v4 paired, set C",C,Marmara,Sea of Marmara,count,4,,6,,0,master v4 glofas_paired = 1
+setc_n_glofas,not shown,"GloFAS v4 paired, set C",C,Aegean,Aegean Sea,count,7,,13,,0,master v4 glofas_paired = 1
+setc_n_glofas,not shown,"GloFAS v4 paired, set C",C,Mediterranean,Mediterranean Sea,count,15,,19,,0,master v4 glofas_paired = 1
+setc_n_glofas,not shown,"GloFAS v4 paired, set C",C,All seas,All seas,count,46,,77,,0,master v4 glofas_paired = 1
+a_dis_hydrorivers_median,not shown,"dis_av_cms median, set A",A,Black Sea,Black Sea,median,14.819,m³ s⁻¹,28,,0,master v4 dis_av_cms (HydroRIVERS DIS_AV_CMS)
+a_dis_hydrorivers_median,not shown,"dis_av_cms median, set A",A,Marmara,Sea of Marmara,median,20.886,m³ s⁻¹,5,,0,master v4 dis_av_cms (HydroRIVERS DIS_AV_CMS)
+a_dis_hydrorivers_median,not shown,"dis_av_cms median, set A",A,Aegean,Aegean Sea,median,13.505,m³ s⁻¹,10,,0,master v4 dis_av_cms (HydroRIVERS DIS_AV_CMS)
+a_dis_hydrorivers_median,not shown,"dis_av_cms median, set A",A,Mediterranean,Mediterranean Sea,median,26.7495,m³ s⁻¹,16,,0,master v4 dis_av_cms (HydroRIVERS DIS_AV_CMS)
+a_dis_hydrorivers_median,not shown,"dis_av_cms median, set A",A,All seas,All seas,median,18.337,m³ s⁻¹,59,,0,master v4 dis_av_cms (HydroRIVERS DIS_AV_CMS)
+a_dis_hydrorivers_total,not shown,"dis_av_cms sum, set A",A,Black Sea,Black Sea,sum,1257.199,m³ s⁻¹,28,,0,master v4 dis_av_cms
+a_dis_hydrorivers_total,not shown,"dis_av_cms sum, set A",A,Marmara,Sea of Marmara,sum,301.749,m³ s⁻¹,5,,0,master v4 dis_av_cms
+a_dis_hydrorivers_total,not shown,"dis_av_cms sum, set A",A,Aegean,Aegean Sea,sum,279.644,m³ s⁻¹,10,,0,master v4 dis_av_cms
+a_dis_hydrorivers_total,not shown,"dis_av_cms sum, set A",A,Mediterranean,Mediterranean Sea,sum,774.064,m³ s⁻¹,16,,0,master v4 dis_av_cms
+a_dis_hydrorivers_total,not shown,"dis_av_cms sum, set A",A,All seas,All seas,sum,2612.656,m³ s⁻¹,59,,0,master v4 dis_av_cms
+a_dis_merra2_w1_total,not shown,"MERRA-2 W1 mean discharge sum, set A",A,Black Sea,Black Sea,sum,1296.941652,m³ s⁻¹,28,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+a_dis_merra2_w1_total,not shown,"MERRA-2 W1 mean discharge sum, set A",A,Marmara,Sea of Marmara,sum,298.1877536,m³ s⁻¹,5,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+a_dis_merra2_w1_total,not shown,"MERRA-2 W1 mean discharge sum, set A",A,Aegean,Aegean Sea,sum,275.1506817,m³ s⁻¹,10,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+a_dis_merra2_w1_total,not shown,"MERRA-2 W1 mean discharge sum, set A",A,Mediterranean,Mediterranean Sea,sum,754.1311617,m³ s⁻¹,16,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+a_dis_merra2_w1_total,not shown,"MERRA-2 W1 mean discharge sum, set A",A,All seas,All seas,sum,2624.411249,m³ s⁻¹,59,,0,"mouth series v2 Q_merra2, W1 mean on the screened days"
+a_dis_merra2_w1_alldays_median,not shown,"MERRA-2 W1 mean discharge median, all 15,706 W1 days, set A",A,Black Sea,Black Sea,median,13.23791332,m³ s⁻¹,28,,0,"mouth series v2 Q_merra2, W1 mean on all days"
+a_dis_merra2_w1_alldays_median,not shown,"MERRA-2 W1 mean discharge median, all 15,706 W1 days, set A",A,Marmara,Sea of Marmara,median,21.60674057,m³ s⁻¹,5,,0,"mouth series v2 Q_merra2, W1 mean on all days"
+a_dis_merra2_w1_alldays_median,not shown,"MERRA-2 W1 mean discharge median, all 15,706 W1 days, set A",A,Aegean,Aegean Sea,median,13.95590848,m³ s⁻¹,10,,0,"mouth series v2 Q_merra2, W1 mean on all days"
+a_dis_merra2_w1_alldays_median,not shown,"MERRA-2 W1 mean discharge median, all 15,706 W1 days, set A",A,Mediterranean,Mediterranean Sea,median,19.67959175,m³ s⁻¹,16,,0,"mouth series v2 Q_merra2, W1 mean on all days"
+a_dis_merra2_w1_alldays_median,not shown,"MERRA-2 W1 mean discharge median, all 15,706 W1 days, set A",A,All seas,All seas,median,15.81601303,m³ s⁻¹,59,,0,"mouth series v2 Q_merra2, W1 mean on all days"
+a_dis_era5_w2_median,not shown,"ERA5 W2 mean discharge median, set A",A,Black Sea,Black Sea,median,18.3002141,m³ s⁻¹,28,,0,"mouth series v2 Q_era5, W2 mean on the screened days"
+a_dis_era5_w2_median,not shown,"ERA5 W2 mean discharge median, set A",A,Marmara,Sea of Marmara,median,17.80232446,m³ s⁻¹,5,,0,"mouth series v2 Q_era5, W2 mean on the screened days"
+a_dis_era5_w2_median,not shown,"ERA5 W2 mean discharge median, set A",A,Aegean,Aegean Sea,median,20.19043871,m³ s⁻¹,10,,0,"mouth series v2 Q_era5, W2 mean on the screened days"
+a_dis_era5_w2_median,not shown,"ERA5 W2 mean discharge median, set A",A,Mediterranean,Mediterranean Sea,median,26.49021583,m³ s⁻¹,16,,0,"mouth series v2 Q_era5, W2 mean on the screened days"
+a_dis_era5_w2_median,not shown,"ERA5 W2 mean discharge median, set A",A,All seas,All seas,median,18.52902531,m³ s⁻¹,59,,0,"mouth series v2 Q_era5, W2 mean on the screened days"
+surge_median_1980_2024,not shown,"surge p99 median over 1980 to 2024, set A",A,Black Sea,Black Sea,median,7.15,cm,26,,0,"mouth series v2 S_p1, 1980 to 2024 screened, p99 per distinct P1 station"
+surge_median_1980_2024,not shown,"surge p99 median over 1980 to 2024, set A",A,Marmara,Sea of Marmara,median,11.1,cm,5,,0,"mouth series v2 S_p1, 1980 to 2024 screened, p99 per distinct P1 station"
+surge_median_1980_2024,not shown,"surge p99 median over 1980 to 2024, set A",A,Aegean,Aegean Sea,median,25.55,cm,10,,0,"mouth series v2 S_p1, 1980 to 2024 screened, p99 per distinct P1 station"
+surge_median_1980_2024,not shown,"surge p99 median over 1980 to 2024, set A",A,Mediterranean,Mediterranean Sea,median,19.266,cm,15,,0,"mouth series v2 S_p1, 1980 to 2024 screened, p99 per distinct P1 station"
+surge_median_1980_2024,not shown,"surge p99 median over 1980 to 2024, set A",A,All seas,All seas,median,11.25,cm,56,,0,"mouth series v2 S_p1, 1980 to 2024 screened, p99 per distinct P1 station"
+surge_max_1980_2024,not shown,"surge p99 maximum over 1980 to 2024, set A",A,Black Sea,Black Sea,maximum,17.5,cm,26,,0,"mouth series v2 S_p1, 1980 to 2024 screened, p99 per distinct P1 station"
+surge_max_1980_2024,not shown,"surge p99 maximum over 1980 to 2024, set A",A,Marmara,Sea of Marmara,maximum,11.4,cm,5,,0,"mouth series v2 S_p1, 1980 to 2024 screened, p99 per distinct P1 station"
+surge_max_1980_2024,not shown,"surge p99 maximum over 1980 to 2024, set A",A,Aegean,Aegean Sea,maximum,30.7,cm,10,,0,"mouth series v2 S_p1, 1980 to 2024 screened, p99 per distinct P1 station"
+surge_max_1980_2024,not shown,"surge p99 maximum over 1980 to 2024, set A",A,Mediterranean,Mediterranean Sea,maximum,21.5,cm,15,,0,"mouth series v2 S_p1, 1980 to 2024 screened, p99 per distinct P1 station"
+surge_max_1980_2024,not shown,"surge p99 maximum over 1980 to 2024, set A",A,All seas,All seas,maximum,30.7,cm,56,,0,"mouth series v2 S_p1, 1980 to 2024 screened, p99 per distinct P1 station"
+n_set_a_lagoon_sensitivity,not shown,set A of the lagoon sensitivity variant,A sensitivity,Black Sea,Black Sea,count,28,,28,,0,master v4 set_a_sens_lagoon_excluded = 1
+n_set_a_lagoon_sensitivity,not shown,set A of the lagoon sensitivity variant,A sensitivity,Marmara,Sea of Marmara,count,5,,5,,0,master v4 set_a_sens_lagoon_excluded = 1
+n_set_a_lagoon_sensitivity,not shown,set A of the lagoon sensitivity variant,A sensitivity,Aegean,Aegean Sea,count,9,,9,,0,master v4 set_a_sens_lagoon_excluded = 1
+n_set_a_lagoon_sensitivity,not shown,set A of the lagoon sensitivity variant,A sensitivity,Mediterranean,Mediterranean Sea,count,15,,15,,0,master v4 set_a_sens_lagoon_excluded = 1
+n_set_a_lagoon_sensitivity,not shown,set A of the lagoon sensitivity variant,A sensitivity,All seas,All seas,count,57,,57,,0,master v4 set_a_sens_lagoon_excluded = 1
+setc_n_dam,not shown,"dam-regulated, set C",C,Black Sea,Black Sea,count,6,,39,,0,master v4 dam_flag = 1
+setc_n_dam,not shown,"dam-regulated, set C",C,Marmara,Sea of Marmara,count,1,,6,,0,master v4 dam_flag = 1
+setc_n_dam,not shown,"dam-regulated, set C",C,Aegean,Aegean Sea,count,3,,13,,0,master v4 dam_flag = 1
+setc_n_dam,not shown,"dam-regulated, set C",C,Mediterranean,Mediterranean Sea,count,5,,19,,0,master v4 dam_flag = 1
+setc_n_dam,not shown,"dam-regulated, set C",C,All seas,All seas,count,15,,77,,0,master v4 dam_flag = 1
+setc_n_dam_abroad,not shown,"dams abroad included, set C",C,Black Sea,Black Sea,count,6,,39,,0,master v4 dam_flag_bbox_rule = 1
+setc_n_dam_abroad,not shown,"dams abroad included, set C",C,Marmara,Sea of Marmara,count,1,,6,,0,master v4 dam_flag_bbox_rule = 1
+setc_n_dam_abroad,not shown,"dams abroad included, set C",C,Aegean,Aegean Sea,count,4,,13,,0,master v4 dam_flag_bbox_rule = 1
+setc_n_dam_abroad,not shown,"dams abroad included, set C",C,Mediterranean,Mediterranean Sea,count,5,,19,,0,master v4 dam_flag_bbox_rule = 1
+setc_n_dam_abroad,not shown,"dams abroad included, set C",C,All seas,All seas,count,16,,77,,0,master v4 dam_flag_bbox_rule = 1
+setc_n_incomplete,not shown,"incomplete basin, set C",C,Black Sea,Black Sea,count,6,,39,,0,master v4 incomplete_basin_flag = 1
+setc_n_incomplete,not shown,"incomplete basin, set C",C,Marmara,Sea of Marmara,count,0,,6,,0,master v4 incomplete_basin_flag = 1
+setc_n_incomplete,not shown,"incomplete basin, set C",C,Aegean,Aegean Sea,count,2,,13,,0,master v4 incomplete_basin_flag = 1
+setc_n_incomplete,not shown,"incomplete basin, set C",C,Mediterranean,Mediterranean Sea,count,1,,19,,0,master v4 incomplete_basin_flag = 1
+setc_n_incomplete,not shown,"incomplete basin, set C",C,All seas,All seas,count,9,,77,,0,master v4 incomplete_basin_flag = 1
+setc_n_lagoon_excluded,not shown,"lake or lagoon outside set A, set C",C,Black Sea,Black Sea,count,0,,39,,0,master v4 lagoon_decision_g1 = exclude
+setc_n_lagoon_excluded,not shown,"lake or lagoon outside set A, set C",C,Marmara,Sea of Marmara,count,0,,6,,0,master v4 lagoon_decision_g1 = exclude
+setc_n_lagoon_excluded,not shown,"lake or lagoon outside set A, set C",C,Aegean,Aegean Sea,count,0,,13,,0,master v4 lagoon_decision_g1 = exclude
+setc_n_lagoon_excluded,not shown,"lake or lagoon outside set A, set C",C,Mediterranean,Mediterranean Sea,count,1,,19,,0,master v4 lagoon_decision_g1 = exclude
+setc_n_lagoon_excluded,not shown,"lake or lagoon outside set A, set C",C,All seas,All seas,count,1,,77,,0,master v4 lagoon_decision_g1 = exclude
+setc_n_lagoon_sensitivity,not shown,"lake or lagoon kept in set A, set C",C,Black Sea,Black Sea,count,0,,39,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setc_n_lagoon_sensitivity,not shown,"lake or lagoon kept in set A, set C",C,Marmara,Sea of Marmara,count,0,,6,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setc_n_lagoon_sensitivity,not shown,"lake or lagoon kept in set A, set C",C,Aegean,Aegean Sea,count,1,,13,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setc_n_lagoon_sensitivity,not shown,"lake or lagoon kept in set A, set C",C,Mediterranean,Mediterranean Sea,count,1,,19,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setc_n_lagoon_sensitivity,not shown,"lake or lagoon kept in set A, set C",C,All seas,All seas,count,2,,77,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setc_n_distant,not shown,"distant pairing, set C",C,Black Sea,Black Sea,count,0,,39,,0,master v4 distant_pairing_flag = 1
+setc_n_distant,not shown,"distant pairing, set C",C,Marmara,Sea of Marmara,count,1,,6,,0,master v4 distant_pairing_flag = 1
+setc_n_distant,not shown,"distant pairing, set C",C,Aegean,Aegean Sea,count,0,,13,,0,master v4 distant_pairing_flag = 1
+setc_n_distant,not shown,"distant pairing, set C",C,Mediterranean,Mediterranean Sea,count,0,,19,,0,master v4 distant_pairing_flag = 1
+setc_n_distant,not shown,"distant pairing, set C",C,All seas,All seas,count,1,,77,,0,master v4 distant_pairing_flag = 1
+setc_n_other_sea,not shown,"other sea under the nearest-point rule, set C",C,Black Sea,Black Sea,count,0,,39,,0,master v4 sea_labels_agree = 0
+setc_n_other_sea,not shown,"other sea under the nearest-point rule, set C",C,Marmara,Sea of Marmara,count,0,,6,,0,master v4 sea_labels_agree = 0
+setc_n_other_sea,not shown,"other sea under the nearest-point rule, set C",C,Aegean,Aegean Sea,count,1,,13,,0,master v4 sea_labels_agree = 0
+setc_n_other_sea,not shown,"other sea under the nearest-point rule, set C",C,Mediterranean,Mediterranean Sea,count,1,,19,,0,master v4 sea_labels_agree = 0
+setc_n_other_sea,not shown,"other sea under the nearest-point rule, set C",C,All seas,All seas,count,2,,77,,0,master v4 sea_labels_agree = 0
+setb_n_lagoon_candidate,not shown,"lagoon candidate on the project mask, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 lagoon_candidate_p1c = 1
+setb_n_lagoon_candidate,not shown,"lagoon candidate on the project mask, set B",B,Marmara,Sea of Marmara,count,0,,6,,0,master v4 lagoon_candidate_p1c = 1
+setb_n_lagoon_candidate,not shown,"lagoon candidate on the project mask, set B",B,Aegean,Aegean Sea,count,0,,11,,0,master v4 lagoon_candidate_p1c = 1
+setb_n_lagoon_candidate,not shown,"lagoon candidate on the project mask, set B",B,Mediterranean,Mediterranean Sea,count,2,,18,,0,master v4 lagoon_candidate_p1c = 1
+setb_n_lagoon_candidate,not shown,"lagoon candidate on the project mask, set B",B,All seas,All seas,count,2,,63,,0,master v4 lagoon_candidate_p1c = 1
+setb_n_p1_tide_missing,not shown,"P1 station without tide, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 p1_tide_available = 0
+setb_n_p1_tide_missing,not shown,"P1 station without tide, set B",B,Marmara,Sea of Marmara,count,1,,6,,0,master v4 p1_tide_available = 0
+setb_n_p1_tide_missing,not shown,"P1 station without tide, set B",B,Aegean,Aegean Sea,count,0,,11,,0,master v4 p1_tide_available = 0
+setb_n_p1_tide_missing,not shown,"P1 station without tide, set B",B,Mediterranean,Mediterranean Sea,count,0,,18,,0,master v4 p1_tide_available = 0
+setb_n_p1_tide_missing,not shown,"P1 station without tide, set B",B,All seas,All seas,count,1,,63,,0,master v4 p1_tide_available = 0
+setb_n_dam_down,not shown,"at or downstream of a dam of at least 0.3 km³, set B",B,Black Sea,Black Sea,count,5,,28,,0,master v4 dam_down = 1
+setb_n_dam_down,not shown,"at or downstream of a dam of at least 0.3 km³, set B",B,Marmara,Sea of Marmara,count,1,,6,,0,master v4 dam_down = 1
+setb_n_dam_down,not shown,"at or downstream of a dam of at least 0.3 km³, set B",B,Aegean,Aegean Sea,count,3,,11,,0,master v4 dam_down = 1
+setb_n_dam_down,not shown,"at or downstream of a dam of at least 0.3 km³, set B",B,Mediterranean,Mediterranean Sea,count,5,,18,,0,master v4 dam_down = 1
+setb_n_dam_down,not shown,"at or downstream of a dam of at least 0.3 km³, set B",B,All seas,All seas,count,14,,63,,0,master v4 dam_down = 1
+setb_n_in_reservoir,not shown,"endpoint inside a reservoir polygon, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 in_reservoir = 1
+setb_n_in_reservoir,not shown,"endpoint inside a reservoir polygon, set B",B,Marmara,Sea of Marmara,count,0,,6,,0,master v4 in_reservoir = 1
+setb_n_in_reservoir,not shown,"endpoint inside a reservoir polygon, set B",B,Aegean,Aegean Sea,count,0,,11,,0,master v4 in_reservoir = 1
+setb_n_in_reservoir,not shown,"endpoint inside a reservoir polygon, set B",B,Mediterranean,Mediterranean Sea,count,0,,18,,0,master v4 in_reservoir = 1
+setb_n_in_reservoir,not shown,"endpoint inside a reservoir polygon, set B",B,All seas,All seas,count,0,,63,,0,master v4 in_reservoir = 1
+setb_n_glofas_relaxed,not shown,"GloFAS paired by the relaxed search, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 glofas_relaxed = 1
+setb_n_glofas_relaxed,not shown,"GloFAS paired by the relaxed search, set B",B,Marmara,Sea of Marmara,count,0,,6,,0,master v4 glofas_relaxed = 1
+setb_n_glofas_relaxed,not shown,"GloFAS paired by the relaxed search, set B",B,Aegean,Aegean Sea,count,0,,11,,0,master v4 glofas_relaxed = 1
+setb_n_glofas_relaxed,not shown,"GloFAS paired by the relaxed search, set B",B,Mediterranean,Mediterranean Sea,count,0,,18,,0,master v4 glofas_relaxed = 1
+setb_n_glofas_relaxed,not shown,"GloFAS paired by the relaxed search, set B",B,All seas,All seas,count,0,,63,,0,master v4 glofas_relaxed = 1
+setb_col_in_turkiye,not shown,"in_turkiye = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 in_turkiye = 1
+setb_col_in_turkiye,not shown,"in_turkiye = 1, set B",B,Marmara,Sea of Marmara,count,6,,6,,0,master v4 in_turkiye = 1
+setb_col_in_turkiye,not shown,"in_turkiye = 1, set B",B,Aegean,Aegean Sea,count,11,,11,,0,master v4 in_turkiye = 1
+setb_col_in_turkiye,not shown,"in_turkiye = 1, set B",B,Mediterranean,Mediterranean Sea,count,18,,18,,0,master v4 in_turkiye = 1
+setb_col_in_turkiye,not shown,"in_turkiye = 1, set B",B,All seas,All seas,count,63,,63,,0,master v4 in_turkiye = 1
+setc_col_in_turkiye,not shown,"in_turkiye = 1, set C",C,Black Sea,Black Sea,count,28,,39,,0,master v4 in_turkiye = 1
+setc_col_in_turkiye,not shown,"in_turkiye = 1, set C",C,Marmara,Sea of Marmara,count,6,,6,,0,master v4 in_turkiye = 1
+setc_col_in_turkiye,not shown,"in_turkiye = 1, set C",C,Aegean,Aegean Sea,count,11,,13,,0,master v4 in_turkiye = 1
+setc_col_in_turkiye,not shown,"in_turkiye = 1, set C",C,Mediterranean,Mediterranean Sea,count,18,,19,,0,master v4 in_turkiye = 1
+setc_col_in_turkiye,not shown,"in_turkiye = 1, set C",C,All seas,All seas,count,63,,77,,0,master v4 in_turkiye = 1
+setb_col_set_a_pre_g1,not shown,"set_a_pre_g1 = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 set_a_pre_g1 = 1
+setb_col_set_a_pre_g1,not shown,"set_a_pre_g1 = 1, set B",B,Marmara,Sea of Marmara,count,5,,6,,0,master v4 set_a_pre_g1 = 1
+setb_col_set_a_pre_g1,not shown,"set_a_pre_g1 = 1, set B",B,Aegean,Aegean Sea,count,10,,11,,0,master v4 set_a_pre_g1 = 1
+setb_col_set_a_pre_g1,not shown,"set_a_pre_g1 = 1, set B",B,Mediterranean,Mediterranean Sea,count,16,,18,,0,master v4 set_a_pre_g1 = 1
+setb_col_set_a_pre_g1,not shown,"set_a_pre_g1 = 1, set B",B,All seas,All seas,count,59,,63,,0,master v4 set_a_pre_g1 = 1
+setc_col_set_a_pre_g1,not shown,"set_a_pre_g1 = 1, set C",C,Black Sea,Black Sea,count,28,,39,,0,master v4 set_a_pre_g1 = 1
+setc_col_set_a_pre_g1,not shown,"set_a_pre_g1 = 1, set C",C,Marmara,Sea of Marmara,count,5,,6,,0,master v4 set_a_pre_g1 = 1
+setc_col_set_a_pre_g1,not shown,"set_a_pre_g1 = 1, set C",C,Aegean,Aegean Sea,count,10,,13,,0,master v4 set_a_pre_g1 = 1
+setc_col_set_a_pre_g1,not shown,"set_a_pre_g1 = 1, set C",C,Mediterranean,Mediterranean Sea,count,16,,19,,0,master v4 set_a_pre_g1 = 1
+setc_col_set_a_pre_g1,not shown,"set_a_pre_g1 = 1, set C",C,All seas,All seas,count,59,,77,,0,master v4 set_a_pre_g1 = 1
+setb_col_set_b,not shown,"set_b = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 set_b = 1
+setb_col_set_b,not shown,"set_b = 1, set B",B,Marmara,Sea of Marmara,count,6,,6,,0,master v4 set_b = 1
+setb_col_set_b,not shown,"set_b = 1, set B",B,Aegean,Aegean Sea,count,11,,11,,0,master v4 set_b = 1
+setb_col_set_b,not shown,"set_b = 1, set B",B,Mediterranean,Mediterranean Sea,count,18,,18,,0,master v4 set_b = 1
+setb_col_set_b,not shown,"set_b = 1, set B",B,All seas,All seas,count,63,,63,,0,master v4 set_b = 1
+setc_col_set_b,not shown,"set_b = 1, set C",C,Black Sea,Black Sea,count,28,,39,,0,master v4 set_b = 1
+setc_col_set_b,not shown,"set_b = 1, set C",C,Marmara,Sea of Marmara,count,6,,6,,0,master v4 set_b = 1
+setc_col_set_b,not shown,"set_b = 1, set C",C,Aegean,Aegean Sea,count,11,,13,,0,master v4 set_b = 1
+setc_col_set_b,not shown,"set_b = 1, set C",C,Mediterranean,Mediterranean Sea,count,18,,19,,0,master v4 set_b = 1
+setc_col_set_b,not shown,"set_b = 1, set C",C,All seas,All seas,count,63,,77,,0,master v4 set_b = 1
+setb_col_set_c,not shown,"set_c = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 set_c = 1
+setb_col_set_c,not shown,"set_c = 1, set B",B,Marmara,Sea of Marmara,count,6,,6,,0,master v4 set_c = 1
+setb_col_set_c,not shown,"set_c = 1, set B",B,Aegean,Aegean Sea,count,11,,11,,0,master v4 set_c = 1
+setb_col_set_c,not shown,"set_c = 1, set B",B,Mediterranean,Mediterranean Sea,count,18,,18,,0,master v4 set_c = 1
+setb_col_set_c,not shown,"set_c = 1, set B",B,All seas,All seas,count,63,,63,,0,master v4 set_c = 1
+setc_col_set_c,not shown,"set_c = 1, set C",C,Black Sea,Black Sea,count,39,,39,,0,master v4 set_c = 1
+setc_col_set_c,not shown,"set_c = 1, set C",C,Marmara,Sea of Marmara,count,6,,6,,0,master v4 set_c = 1
+setc_col_set_c,not shown,"set_c = 1, set C",C,Aegean,Aegean Sea,count,13,,13,,0,master v4 set_c = 1
+setc_col_set_c,not shown,"set_c = 1, set C",C,Mediterranean,Mediterranean Sea,count,19,,19,,0,master v4 set_c = 1
+setc_col_set_c,not shown,"set_c = 1, set C",C,All seas,All seas,count,77,,77,,0,master v4 set_c = 1
+setb_col_set_a_sens_lagoon_excluded,not shown,"set_a_sens_lagoon_excluded = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 set_a_sens_lagoon_excluded = 1
+setb_col_set_a_sens_lagoon_excluded,not shown,"set_a_sens_lagoon_excluded = 1, set B",B,Marmara,Sea of Marmara,count,5,,6,,0,master v4 set_a_sens_lagoon_excluded = 1
+setb_col_set_a_sens_lagoon_excluded,not shown,"set_a_sens_lagoon_excluded = 1, set B",B,Aegean,Aegean Sea,count,9,,11,,0,master v4 set_a_sens_lagoon_excluded = 1
+setb_col_set_a_sens_lagoon_excluded,not shown,"set_a_sens_lagoon_excluded = 1, set B",B,Mediterranean,Mediterranean Sea,count,15,,18,,0,master v4 set_a_sens_lagoon_excluded = 1
+setb_col_set_a_sens_lagoon_excluded,not shown,"set_a_sens_lagoon_excluded = 1, set B",B,All seas,All seas,count,57,,63,,0,master v4 set_a_sens_lagoon_excluded = 1
+setc_col_set_a_sens_lagoon_excluded,not shown,"set_a_sens_lagoon_excluded = 1, set C",C,Black Sea,Black Sea,count,28,,39,,0,master v4 set_a_sens_lagoon_excluded = 1
+setc_col_set_a_sens_lagoon_excluded,not shown,"set_a_sens_lagoon_excluded = 1, set C",C,Marmara,Sea of Marmara,count,5,,6,,0,master v4 set_a_sens_lagoon_excluded = 1
+setc_col_set_a_sens_lagoon_excluded,not shown,"set_a_sens_lagoon_excluded = 1, set C",C,Aegean,Aegean Sea,count,9,,13,,0,master v4 set_a_sens_lagoon_excluded = 1
+setc_col_set_a_sens_lagoon_excluded,not shown,"set_a_sens_lagoon_excluded = 1, set C",C,Mediterranean,Mediterranean Sea,count,15,,19,,0,master v4 set_a_sens_lagoon_excluded = 1
+setc_col_set_a_sens_lagoon_excluded,not shown,"set_a_sens_lagoon_excluded = 1, set C",C,All seas,All seas,count,57,,77,,0,master v4 set_a_sens_lagoon_excluded = 1
+setb_col_lagoon_sens_excluded_from_set_a,not shown,"lagoon_sens_excluded_from_set_a = 1, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setb_col_lagoon_sens_excluded_from_set_a,not shown,"lagoon_sens_excluded_from_set_a = 1, set B",B,Marmara,Sea of Marmara,count,0,,6,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setb_col_lagoon_sens_excluded_from_set_a,not shown,"lagoon_sens_excluded_from_set_a = 1, set B",B,Aegean,Aegean Sea,count,1,,11,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setb_col_lagoon_sens_excluded_from_set_a,not shown,"lagoon_sens_excluded_from_set_a = 1, set B",B,Mediterranean,Mediterranean Sea,count,1,,18,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setb_col_lagoon_sens_excluded_from_set_a,not shown,"lagoon_sens_excluded_from_set_a = 1, set B",B,All seas,All seas,count,2,,63,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setc_col_lagoon_sens_excluded_from_set_a,not shown,"lagoon_sens_excluded_from_set_a = 1, set C",C,Black Sea,Black Sea,count,0,,39,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setc_col_lagoon_sens_excluded_from_set_a,not shown,"lagoon_sens_excluded_from_set_a = 1, set C",C,Marmara,Sea of Marmara,count,0,,6,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setc_col_lagoon_sens_excluded_from_set_a,not shown,"lagoon_sens_excluded_from_set_a = 1, set C",C,Aegean,Aegean Sea,count,1,,13,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setc_col_lagoon_sens_excluded_from_set_a,not shown,"lagoon_sens_excluded_from_set_a = 1, set C",C,Mediterranean,Mediterranean Sea,count,1,,19,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setc_col_lagoon_sens_excluded_from_set_a,not shown,"lagoon_sens_excluded_from_set_a = 1, set C",C,All seas,All seas,count,2,,77,,0,master v4 lagoon_sens_excluded_from_set_a = 1
+setb_col_sea_labels_agree,not shown,"sea_labels_agree = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 sea_labels_agree = 1
+setb_col_sea_labels_agree,not shown,"sea_labels_agree = 1, set B",B,Marmara,Sea of Marmara,count,6,,6,,0,master v4 sea_labels_agree = 1
+setb_col_sea_labels_agree,not shown,"sea_labels_agree = 1, set B",B,Aegean,Aegean Sea,count,10,,11,,0,master v4 sea_labels_agree = 1
+setb_col_sea_labels_agree,not shown,"sea_labels_agree = 1, set B",B,Mediterranean,Mediterranean Sea,count,17,,18,,0,master v4 sea_labels_agree = 1
+setb_col_sea_labels_agree,not shown,"sea_labels_agree = 1, set B",B,All seas,All seas,count,61,,63,,0,master v4 sea_labels_agree = 1
+setc_col_sea_labels_agree,not shown,"sea_labels_agree = 1, set C",C,Black Sea,Black Sea,count,39,,39,,0,master v4 sea_labels_agree = 1
+setc_col_sea_labels_agree,not shown,"sea_labels_agree = 1, set C",C,Marmara,Sea of Marmara,count,6,,6,,0,master v4 sea_labels_agree = 1
+setc_col_sea_labels_agree,not shown,"sea_labels_agree = 1, set C",C,Aegean,Aegean Sea,count,12,,13,,0,master v4 sea_labels_agree = 1
+setc_col_sea_labels_agree,not shown,"sea_labels_agree = 1, set C",C,Mediterranean,Mediterranean Sea,count,18,,19,,0,master v4 sea_labels_agree = 1
+setc_col_sea_labels_agree,not shown,"sea_labels_agree = 1, set C",C,All seas,All seas,count,75,,77,,0,master v4 sea_labels_agree = 1
+setb_col_complete_basin,not shown,"complete_basin = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 complete_basin = 1
+setb_col_complete_basin,not shown,"complete_basin = 1, set B",B,Marmara,Sea of Marmara,count,6,,6,,0,master v4 complete_basin = 1
+setb_col_complete_basin,not shown,"complete_basin = 1, set B",B,Aegean,Aegean Sea,count,10,,11,,0,master v4 complete_basin = 1
+setb_col_complete_basin,not shown,"complete_basin = 1, set B",B,Mediterranean,Mediterranean Sea,count,17,,18,,0,master v4 complete_basin = 1
+setb_col_complete_basin,not shown,"complete_basin = 1, set B",B,All seas,All seas,count,61,,63,,0,master v4 complete_basin = 1
+setc_col_complete_basin,not shown,"complete_basin = 1, set C",C,Black Sea,Black Sea,count,33,,39,,0,master v4 complete_basin = 1
+setc_col_complete_basin,not shown,"complete_basin = 1, set C",C,Marmara,Sea of Marmara,count,6,,6,,0,master v4 complete_basin = 1
+setc_col_complete_basin,not shown,"complete_basin = 1, set C",C,Aegean,Aegean Sea,count,11,,13,,0,master v4 complete_basin = 1
+setc_col_complete_basin,not shown,"complete_basin = 1, set C",C,Mediterranean,Mediterranean Sea,count,18,,19,,0,master v4 complete_basin = 1
+setc_col_complete_basin,not shown,"complete_basin = 1, set C",C,All seas,All seas,count,68,,77,,0,master v4 complete_basin = 1
+setb_col_incomplete_basin_flag,not shown,"incomplete_basin_flag = 1, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 incomplete_basin_flag = 1
+setb_col_incomplete_basin_flag,not shown,"incomplete_basin_flag = 1, set B",B,Marmara,Sea of Marmara,count,0,,6,,0,master v4 incomplete_basin_flag = 1
+setb_col_incomplete_basin_flag,not shown,"incomplete_basin_flag = 1, set B",B,Aegean,Aegean Sea,count,1,,11,,0,master v4 incomplete_basin_flag = 1
+setb_col_incomplete_basin_flag,not shown,"incomplete_basin_flag = 1, set B",B,Mediterranean,Mediterranean Sea,count,1,,18,,0,master v4 incomplete_basin_flag = 1
+setb_col_incomplete_basin_flag,not shown,"incomplete_basin_flag = 1, set B",B,All seas,All seas,count,2,,63,,0,master v4 incomplete_basin_flag = 1
+setc_col_incomplete_basin_flag,not shown,"incomplete_basin_flag = 1, set C",C,Black Sea,Black Sea,count,6,,39,,0,master v4 incomplete_basin_flag = 1
+setc_col_incomplete_basin_flag,not shown,"incomplete_basin_flag = 1, set C",C,Marmara,Sea of Marmara,count,0,,6,,0,master v4 incomplete_basin_flag = 1
+setc_col_incomplete_basin_flag,not shown,"incomplete_basin_flag = 1, set C",C,Aegean,Aegean Sea,count,2,,13,,0,master v4 incomplete_basin_flag = 1
+setc_col_incomplete_basin_flag,not shown,"incomplete_basin_flag = 1, set C",C,Mediterranean,Mediterranean Sea,count,1,,19,,0,master v4 incomplete_basin_flag = 1
+setc_col_incomplete_basin_flag,not shown,"incomplete_basin_flag = 1, set C",C,All seas,All seas,count,9,,77,,0,master v4 incomplete_basin_flag = 1
+setb_col_dam_flag,not shown,"dam_flag = 1, set B",B,Black Sea,Black Sea,count,5,,28,,0,master v4 dam_flag = 1
+setb_col_dam_flag,not shown,"dam_flag = 1, set B",B,Marmara,Sea of Marmara,count,1,,6,,0,master v4 dam_flag = 1
+setb_col_dam_flag,not shown,"dam_flag = 1, set B",B,Aegean,Aegean Sea,count,3,,11,,0,master v4 dam_flag = 1
+setb_col_dam_flag,not shown,"dam_flag = 1, set B",B,Mediterranean,Mediterranean Sea,count,5,,18,,0,master v4 dam_flag = 1
+setb_col_dam_flag,not shown,"dam_flag = 1, set B",B,All seas,All seas,count,14,,63,,0,master v4 dam_flag = 1
+setc_col_dam_flag,not shown,"dam_flag = 1, set C",C,Black Sea,Black Sea,count,6,,39,,0,master v4 dam_flag = 1
+setc_col_dam_flag,not shown,"dam_flag = 1, set C",C,Marmara,Sea of Marmara,count,1,,6,,0,master v4 dam_flag = 1
+setc_col_dam_flag,not shown,"dam_flag = 1, set C",C,Aegean,Aegean Sea,count,3,,13,,0,master v4 dam_flag = 1
+setc_col_dam_flag,not shown,"dam_flag = 1, set C",C,Mediterranean,Mediterranean Sea,count,5,,19,,0,master v4 dam_flag = 1
+setc_col_dam_flag,not shown,"dam_flag = 1, set C",C,All seas,All seas,count,15,,77,,0,master v4 dam_flag = 1
+setb_col_dam_down,not shown,"dam_down = 1, set B",B,Black Sea,Black Sea,count,5,,28,,0,master v4 dam_down = 1
+setb_col_dam_down,not shown,"dam_down = 1, set B",B,Marmara,Sea of Marmara,count,1,,6,,0,master v4 dam_down = 1
+setb_col_dam_down,not shown,"dam_down = 1, set B",B,Aegean,Aegean Sea,count,3,,11,,0,master v4 dam_down = 1
+setb_col_dam_down,not shown,"dam_down = 1, set B",B,Mediterranean,Mediterranean Sea,count,5,,18,,0,master v4 dam_down = 1
+setb_col_dam_down,not shown,"dam_down = 1, set B",B,All seas,All seas,count,14,,63,,0,master v4 dam_down = 1
+setc_col_dam_down,not shown,"dam_down = 1, set C",C,Black Sea,Black Sea,count,6,,39,,0,master v4 dam_down = 1
+setc_col_dam_down,not shown,"dam_down = 1, set C",C,Marmara,Sea of Marmara,count,1,,6,,0,master v4 dam_down = 1
+setc_col_dam_down,not shown,"dam_down = 1, set C",C,Aegean,Aegean Sea,count,3,,13,,0,master v4 dam_down = 1
+setc_col_dam_down,not shown,"dam_down = 1, set C",C,Mediterranean,Mediterranean Sea,count,5,,19,,0,master v4 dam_down = 1
+setc_col_dam_down,not shown,"dam_down = 1, set C",C,All seas,All seas,count,15,,77,,0,master v4 dam_down = 1
+setb_col_in_reservoir,not shown,"in_reservoir = 1, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 in_reservoir = 1
+setb_col_in_reservoir,not shown,"in_reservoir = 1, set B",B,Marmara,Sea of Marmara,count,0,,6,,0,master v4 in_reservoir = 1
+setb_col_in_reservoir,not shown,"in_reservoir = 1, set B",B,Aegean,Aegean Sea,count,0,,11,,0,master v4 in_reservoir = 1
+setb_col_in_reservoir,not shown,"in_reservoir = 1, set B",B,Mediterranean,Mediterranean Sea,count,0,,18,,0,master v4 in_reservoir = 1
+setb_col_in_reservoir,not shown,"in_reservoir = 1, set B",B,All seas,All seas,count,0,,63,,0,master v4 in_reservoir = 1
+setc_col_in_reservoir,not shown,"in_reservoir = 1, set C",C,Black Sea,Black Sea,count,0,,39,,0,master v4 in_reservoir = 1
+setc_col_in_reservoir,not shown,"in_reservoir = 1, set C",C,Marmara,Sea of Marmara,count,0,,6,,0,master v4 in_reservoir = 1
+setc_col_in_reservoir,not shown,"in_reservoir = 1, set C",C,Aegean,Aegean Sea,count,0,,13,,0,master v4 in_reservoir = 1
+setc_col_in_reservoir,not shown,"in_reservoir = 1, set C",C,Mediterranean,Mediterranean Sea,count,0,,19,,0,master v4 in_reservoir = 1
+setc_col_in_reservoir,not shown,"in_reservoir = 1, set C",C,All seas,All seas,count,0,,77,,0,master v4 in_reservoir = 1
+setb_col_dam_flag_bbox_rule,not shown,"dam_flag_bbox_rule = 1, set B",B,Black Sea,Black Sea,count,5,,28,,0,master v4 dam_flag_bbox_rule = 1
+setb_col_dam_flag_bbox_rule,not shown,"dam_flag_bbox_rule = 1, set B",B,Marmara,Sea of Marmara,count,1,,6,,0,master v4 dam_flag_bbox_rule = 1
+setb_col_dam_flag_bbox_rule,not shown,"dam_flag_bbox_rule = 1, set B",B,Aegean,Aegean Sea,count,4,,11,,0,master v4 dam_flag_bbox_rule = 1
+setb_col_dam_flag_bbox_rule,not shown,"dam_flag_bbox_rule = 1, set B",B,Mediterranean,Mediterranean Sea,count,5,,18,,0,master v4 dam_flag_bbox_rule = 1
+setb_col_dam_flag_bbox_rule,not shown,"dam_flag_bbox_rule = 1, set B",B,All seas,All seas,count,15,,63,,0,master v4 dam_flag_bbox_rule = 1
+setc_col_dam_flag_bbox_rule,not shown,"dam_flag_bbox_rule = 1, set C",C,Black Sea,Black Sea,count,6,,39,,0,master v4 dam_flag_bbox_rule = 1
+setc_col_dam_flag_bbox_rule,not shown,"dam_flag_bbox_rule = 1, set C",C,Marmara,Sea of Marmara,count,1,,6,,0,master v4 dam_flag_bbox_rule = 1
+setc_col_dam_flag_bbox_rule,not shown,"dam_flag_bbox_rule = 1, set C",C,Aegean,Aegean Sea,count,4,,13,,0,master v4 dam_flag_bbox_rule = 1
+setc_col_dam_flag_bbox_rule,not shown,"dam_flag_bbox_rule = 1, set C",C,Mediterranean,Mediterranean Sea,count,5,,19,,0,master v4 dam_flag_bbox_rule = 1
+setc_col_dam_flag_bbox_rule,not shown,"dam_flag_bbox_rule = 1, set C",C,All seas,All seas,count,16,,77,,0,master v4 dam_flag_bbox_rule = 1
+setb_col_lagoon_flag_pre_g1,not shown,"lagoon_flag_pre_g1 = 1, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 lagoon_flag_pre_g1 = 1
+setb_col_lagoon_flag_pre_g1,not shown,"lagoon_flag_pre_g1 = 1, set B",B,Marmara,Sea of Marmara,count,0,,6,,0,master v4 lagoon_flag_pre_g1 = 1
+setb_col_lagoon_flag_pre_g1,not shown,"lagoon_flag_pre_g1 = 1, set B",B,Aegean,Aegean Sea,count,0,,11,,0,master v4 lagoon_flag_pre_g1 = 1
+setb_col_lagoon_flag_pre_g1,not shown,"lagoon_flag_pre_g1 = 1, set B",B,Mediterranean,Mediterranean Sea,count,1,,18,,0,master v4 lagoon_flag_pre_g1 = 1
+setb_col_lagoon_flag_pre_g1,not shown,"lagoon_flag_pre_g1 = 1, set B",B,All seas,All seas,count,1,,63,,0,master v4 lagoon_flag_pre_g1 = 1
+setc_col_lagoon_flag_pre_g1,not shown,"lagoon_flag_pre_g1 = 1, set C",C,Black Sea,Black Sea,count,0,,39,,0,master v4 lagoon_flag_pre_g1 = 1
+setc_col_lagoon_flag_pre_g1,not shown,"lagoon_flag_pre_g1 = 1, set C",C,Marmara,Sea of Marmara,count,0,,6,,0,master v4 lagoon_flag_pre_g1 = 1
+setc_col_lagoon_flag_pre_g1,not shown,"lagoon_flag_pre_g1 = 1, set C",C,Aegean,Aegean Sea,count,0,,13,,0,master v4 lagoon_flag_pre_g1 = 1
+setc_col_lagoon_flag_pre_g1,not shown,"lagoon_flag_pre_g1 = 1, set C",C,Mediterranean,Mediterranean Sea,count,1,,19,,0,master v4 lagoon_flag_pre_g1 = 1
+setc_col_lagoon_flag_pre_g1,not shown,"lagoon_flag_pre_g1 = 1, set C",C,All seas,All seas,count,1,,77,,0,master v4 lagoon_flag_pre_g1 = 1
+setb_col_lagoon_candidate_p1c,not shown,"lagoon_candidate_p1c = 1, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 lagoon_candidate_p1c = 1
+setb_col_lagoon_candidate_p1c,not shown,"lagoon_candidate_p1c = 1, set B",B,Marmara,Sea of Marmara,count,0,,6,,0,master v4 lagoon_candidate_p1c = 1
+setb_col_lagoon_candidate_p1c,not shown,"lagoon_candidate_p1c = 1, set B",B,Aegean,Aegean Sea,count,0,,11,,0,master v4 lagoon_candidate_p1c = 1
+setb_col_lagoon_candidate_p1c,not shown,"lagoon_candidate_p1c = 1, set B",B,Mediterranean,Mediterranean Sea,count,2,,18,,0,master v4 lagoon_candidate_p1c = 1
+setb_col_lagoon_candidate_p1c,not shown,"lagoon_candidate_p1c = 1, set B",B,All seas,All seas,count,2,,63,,0,master v4 lagoon_candidate_p1c = 1
+setc_col_lagoon_candidate_p1c,not shown,"lagoon_candidate_p1c = 1, set C",C,Black Sea,Black Sea,count,5,,39,,0,master v4 lagoon_candidate_p1c = 1
+setc_col_lagoon_candidate_p1c,not shown,"lagoon_candidate_p1c = 1, set C",C,Marmara,Sea of Marmara,count,0,,6,,0,master v4 lagoon_candidate_p1c = 1
+setc_col_lagoon_candidate_p1c,not shown,"lagoon_candidate_p1c = 1, set C",C,Aegean,Aegean Sea,count,1,,13,,0,master v4 lagoon_candidate_p1c = 1
+setc_col_lagoon_candidate_p1c,not shown,"lagoon_candidate_p1c = 1, set C",C,Mediterranean,Mediterranean Sea,count,2,,19,,0,master v4 lagoon_candidate_p1c = 1
+setc_col_lagoon_candidate_p1c,not shown,"lagoon_candidate_p1c = 1, set C",C,All seas,All seas,count,8,,77,,0,master v4 lagoon_candidate_p1c = 1
+setb_col_glofas_paired,not shown,"glofas_paired = 1, set B",B,Black Sea,Black Sea,count,13,,28,,0,master v4 glofas_paired = 1
+setb_col_glofas_paired,not shown,"glofas_paired = 1, set B",B,Marmara,Sea of Marmara,count,4,,6,,0,master v4 glofas_paired = 1
+setb_col_glofas_paired,not shown,"glofas_paired = 1, set B",B,Aegean,Aegean Sea,count,6,,11,,0,master v4 glofas_paired = 1
+setb_col_glofas_paired,not shown,"glofas_paired = 1, set B",B,Mediterranean,Mediterranean Sea,count,14,,18,,0,master v4 glofas_paired = 1
+setb_col_glofas_paired,not shown,"glofas_paired = 1, set B",B,All seas,All seas,count,37,,63,,0,master v4 glofas_paired = 1
+setc_col_glofas_paired,not shown,"glofas_paired = 1, set C",C,Black Sea,Black Sea,count,20,,39,,0,master v4 glofas_paired = 1
+setc_col_glofas_paired,not shown,"glofas_paired = 1, set C",C,Marmara,Sea of Marmara,count,4,,6,,0,master v4 glofas_paired = 1
+setc_col_glofas_paired,not shown,"glofas_paired = 1, set C",C,Aegean,Aegean Sea,count,7,,13,,0,master v4 glofas_paired = 1
+setc_col_glofas_paired,not shown,"glofas_paired = 1, set C",C,Mediterranean,Mediterranean Sea,count,15,,19,,0,master v4 glofas_paired = 1
+setc_col_glofas_paired,not shown,"glofas_paired = 1, set C",C,All seas,All seas,count,46,,77,,0,master v4 glofas_paired = 1
+setb_col_glofas_relaxed,not shown,"glofas_relaxed = 1, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 glofas_relaxed = 1
+setb_col_glofas_relaxed,not shown,"glofas_relaxed = 1, set B",B,Marmara,Sea of Marmara,count,0,,6,,0,master v4 glofas_relaxed = 1
+setb_col_glofas_relaxed,not shown,"glofas_relaxed = 1, set B",B,Aegean,Aegean Sea,count,0,,11,,0,master v4 glofas_relaxed = 1
+setb_col_glofas_relaxed,not shown,"glofas_relaxed = 1, set B",B,Mediterranean,Mediterranean Sea,count,0,,18,,0,master v4 glofas_relaxed = 1
+setb_col_glofas_relaxed,not shown,"glofas_relaxed = 1, set B",B,All seas,All seas,count,0,,63,,0,master v4 glofas_relaxed = 1
+setc_col_glofas_relaxed,not shown,"glofas_relaxed = 1, set C",C,Black Sea,Black Sea,count,0,,39,,0,master v4 glofas_relaxed = 1
+setc_col_glofas_relaxed,not shown,"glofas_relaxed = 1, set C",C,Marmara,Sea of Marmara,count,0,,6,,0,master v4 glofas_relaxed = 1
+setc_col_glofas_relaxed,not shown,"glofas_relaxed = 1, set C",C,Aegean,Aegean Sea,count,0,,13,,0,master v4 glofas_relaxed = 1
+setc_col_glofas_relaxed,not shown,"glofas_relaxed = 1, set C",C,Mediterranean,Mediterranean Sea,count,0,,19,,0,master v4 glofas_relaxed = 1
+setc_col_glofas_relaxed,not shown,"glofas_relaxed = 1, set C",C,All seas,All seas,count,0,,77,,0,master v4 glofas_relaxed = 1
+setb_col_p1_in_cache67,not shown,"p1_in_cache67 = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 p1_in_cache67 = 1
+setb_col_p1_in_cache67,not shown,"p1_in_cache67 = 1, set B",B,Marmara,Sea of Marmara,count,5,,6,,0,master v4 p1_in_cache67 = 1
+setb_col_p1_in_cache67,not shown,"p1_in_cache67 = 1, set B",B,Aegean,Aegean Sea,count,11,,11,,0,master v4 p1_in_cache67 = 1
+setb_col_p1_in_cache67,not shown,"p1_in_cache67 = 1, set B",B,Mediterranean,Mediterranean Sea,count,18,,18,,0,master v4 p1_in_cache67 = 1
+setb_col_p1_in_cache67,not shown,"p1_in_cache67 = 1, set B",B,All seas,All seas,count,62,,63,,0,master v4 p1_in_cache67 = 1
+setc_col_p1_in_cache67,not shown,"p1_in_cache67 = 1, set C",C,Black Sea,Black Sea,count,39,,39,,0,master v4 p1_in_cache67 = 1
+setc_col_p1_in_cache67,not shown,"p1_in_cache67 = 1, set C",C,Marmara,Sea of Marmara,count,5,,6,,0,master v4 p1_in_cache67 = 1
+setc_col_p1_in_cache67,not shown,"p1_in_cache67 = 1, set C",C,Aegean,Aegean Sea,count,13,,13,,0,master v4 p1_in_cache67 = 1
+setc_col_p1_in_cache67,not shown,"p1_in_cache67 = 1, set C",C,Mediterranean,Mediterranean Sea,count,19,,19,,0,master v4 p1_in_cache67 = 1
+setc_col_p1_in_cache67,not shown,"p1_in_cache67 = 1, set C",C,All seas,All seas,count,76,,77,,0,master v4 p1_in_cache67 = 1
+setb_col_p1_tide_available,not shown,"p1_tide_available = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 p1_tide_available = 1
+setb_col_p1_tide_available,not shown,"p1_tide_available = 1, set B",B,Marmara,Sea of Marmara,count,5,,6,,0,master v4 p1_tide_available = 1
+setb_col_p1_tide_available,not shown,"p1_tide_available = 1, set B",B,Aegean,Aegean Sea,count,11,,11,,0,master v4 p1_tide_available = 1
+setb_col_p1_tide_available,not shown,"p1_tide_available = 1, set B",B,Mediterranean,Mediterranean Sea,count,18,,18,,0,master v4 p1_tide_available = 1
+setb_col_p1_tide_available,not shown,"p1_tide_available = 1, set B",B,All seas,All seas,count,62,,63,,0,master v4 p1_tide_available = 1
+setc_col_p1_tide_available,not shown,"p1_tide_available = 1, set C",C,Black Sea,Black Sea,count,39,,39,,0,master v4 p1_tide_available = 1
+setc_col_p1_tide_available,not shown,"p1_tide_available = 1, set C",C,Marmara,Sea of Marmara,count,5,,6,,0,master v4 p1_tide_available = 1
+setc_col_p1_tide_available,not shown,"p1_tide_available = 1, set C",C,Aegean,Aegean Sea,count,13,,13,,0,master v4 p1_tide_available = 1
+setc_col_p1_tide_available,not shown,"p1_tide_available = 1, set C",C,Mediterranean,Mediterranean Sea,count,19,,19,,0,master v4 p1_tide_available = 1
+setc_col_p1_tide_available,not shown,"p1_tide_available = 1, set C",C,All seas,All seas,count,76,,77,,0,master v4 p1_tide_available = 1
+setb_col_p2_in_cache67,not shown,"p2_in_cache67 = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 p2_in_cache67 = 1
+setb_col_p2_in_cache67,not shown,"p2_in_cache67 = 1, set B",B,Marmara,Sea of Marmara,count,5,,6,,0,master v4 p2_in_cache67 = 1
+setb_col_p2_in_cache67,not shown,"p2_in_cache67 = 1, set B",B,Aegean,Aegean Sea,count,11,,11,,0,master v4 p2_in_cache67 = 1
+setb_col_p2_in_cache67,not shown,"p2_in_cache67 = 1, set B",B,Mediterranean,Mediterranean Sea,count,18,,18,,0,master v4 p2_in_cache67 = 1
+setb_col_p2_in_cache67,not shown,"p2_in_cache67 = 1, set B",B,All seas,All seas,count,62,,63,,0,master v4 p2_in_cache67 = 1
+setc_col_p2_in_cache67,not shown,"p2_in_cache67 = 1, set C",C,Black Sea,Black Sea,count,39,,39,,0,master v4 p2_in_cache67 = 1
+setc_col_p2_in_cache67,not shown,"p2_in_cache67 = 1, set C",C,Marmara,Sea of Marmara,count,5,,6,,0,master v4 p2_in_cache67 = 1
+setc_col_p2_in_cache67,not shown,"p2_in_cache67 = 1, set C",C,Aegean,Aegean Sea,count,13,,13,,0,master v4 p2_in_cache67 = 1
+setc_col_p2_in_cache67,not shown,"p2_in_cache67 = 1, set C",C,Mediterranean,Mediterranean Sea,count,19,,19,,0,master v4 p2_in_cache67 = 1
+setc_col_p2_in_cache67,not shown,"p2_in_cache67 = 1, set C",C,All seas,All seas,count,76,,77,,0,master v4 p2_in_cache67 = 1
+setb_col_p2_tide_available,not shown,"p2_tide_available = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 p2_tide_available = 1
+setb_col_p2_tide_available,not shown,"p2_tide_available = 1, set B",B,Marmara,Sea of Marmara,count,5,,6,,0,master v4 p2_tide_available = 1
+setb_col_p2_tide_available,not shown,"p2_tide_available = 1, set B",B,Aegean,Aegean Sea,count,11,,11,,0,master v4 p2_tide_available = 1
+setb_col_p2_tide_available,not shown,"p2_tide_available = 1, set B",B,Mediterranean,Mediterranean Sea,count,18,,18,,0,master v4 p2_tide_available = 1
+setb_col_p2_tide_available,not shown,"p2_tide_available = 1, set B",B,All seas,All seas,count,62,,63,,0,master v4 p2_tide_available = 1
+setc_col_p2_tide_available,not shown,"p2_tide_available = 1, set C",C,Black Sea,Black Sea,count,39,,39,,0,master v4 p2_tide_available = 1
+setc_col_p2_tide_available,not shown,"p2_tide_available = 1, set C",C,Marmara,Sea of Marmara,count,5,,6,,0,master v4 p2_tide_available = 1
+setc_col_p2_tide_available,not shown,"p2_tide_available = 1, set C",C,Aegean,Aegean Sea,count,13,,13,,0,master v4 p2_tide_available = 1
+setc_col_p2_tide_available,not shown,"p2_tide_available = 1, set C",C,Mediterranean,Mediterranean Sea,count,19,,19,,0,master v4 p2_tide_available = 1
+setc_col_p2_tide_available,not shown,"p2_tide_available = 1, set C",C,All seas,All seas,count,76,,77,,0,master v4 p2_tide_available = 1
+setb_col_distant_pairing_flag,not shown,"distant_pairing_flag = 1, set B",B,Black Sea,Black Sea,count,0,,28,,0,master v4 distant_pairing_flag = 1
+setb_col_distant_pairing_flag,not shown,"distant_pairing_flag = 1, set B",B,Marmara,Sea of Marmara,count,1,,6,,0,master v4 distant_pairing_flag = 1
+setb_col_distant_pairing_flag,not shown,"distant_pairing_flag = 1, set B",B,Aegean,Aegean Sea,count,0,,11,,0,master v4 distant_pairing_flag = 1
+setb_col_distant_pairing_flag,not shown,"distant_pairing_flag = 1, set B",B,Mediterranean,Mediterranean Sea,count,0,,18,,0,master v4 distant_pairing_flag = 1
+setb_col_distant_pairing_flag,not shown,"distant_pairing_flag = 1, set B",B,All seas,All seas,count,1,,63,,0,master v4 distant_pairing_flag = 1
+setc_col_distant_pairing_flag,not shown,"distant_pairing_flag = 1, set C",C,Black Sea,Black Sea,count,0,,39,,0,master v4 distant_pairing_flag = 1
+setc_col_distant_pairing_flag,not shown,"distant_pairing_flag = 1, set C",C,Marmara,Sea of Marmara,count,1,,6,,0,master v4 distant_pairing_flag = 1
+setc_col_distant_pairing_flag,not shown,"distant_pairing_flag = 1, set C",C,Aegean,Aegean Sea,count,0,,13,,0,master v4 distant_pairing_flag = 1
+setc_col_distant_pairing_flag,not shown,"distant_pairing_flag = 1, set C",C,Mediterranean,Mediterranean Sea,count,0,,19,,0,master v4 distant_pairing_flag = 1
+setc_col_distant_pairing_flag,not shown,"distant_pairing_flag = 1, set C",C,All seas,All seas,count,1,,77,,0,master v4 distant_pairing_flag = 1
+setb_col_raw_nearest_qualifies,not shown,"raw_nearest_qualifies = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 raw_nearest_qualifies = 1
+setb_col_raw_nearest_qualifies,not shown,"raw_nearest_qualifies = 1, set B",B,Marmara,Sea of Marmara,count,6,,6,,0,master v4 raw_nearest_qualifies = 1
+setb_col_raw_nearest_qualifies,not shown,"raw_nearest_qualifies = 1, set B",B,Aegean,Aegean Sea,count,10,,11,,0,master v4 raw_nearest_qualifies = 1
+setb_col_raw_nearest_qualifies,not shown,"raw_nearest_qualifies = 1, set B",B,Mediterranean,Mediterranean Sea,count,18,,18,,0,master v4 raw_nearest_qualifies = 1
+setb_col_raw_nearest_qualifies,not shown,"raw_nearest_qualifies = 1, set B",B,All seas,All seas,count,62,,63,,0,master v4 raw_nearest_qualifies = 1
+setc_col_raw_nearest_qualifies,not shown,"raw_nearest_qualifies = 1, set C",C,Black Sea,Black Sea,count,39,,39,,0,master v4 raw_nearest_qualifies = 1
+setc_col_raw_nearest_qualifies,not shown,"raw_nearest_qualifies = 1, set C",C,Marmara,Sea of Marmara,count,6,,6,,0,master v4 raw_nearest_qualifies = 1
+setc_col_raw_nearest_qualifies,not shown,"raw_nearest_qualifies = 1, set C",C,Aegean,Aegean Sea,count,12,,13,,0,master v4 raw_nearest_qualifies = 1
+setc_col_raw_nearest_qualifies,not shown,"raw_nearest_qualifies = 1, set C",C,Mediterranean,Mediterranean Sea,count,19,,19,,0,master v4 raw_nearest_qualifies = 1
+setc_col_raw_nearest_qualifies,not shown,"raw_nearest_qualifies = 1, set C",C,All seas,All seas,count,76,,77,,0,master v4 raw_nearest_qualifies = 1
+setb_col_p1_equals_cache67_nearest,not shown,"p1_equals_cache67_nearest = 1, set B",B,Black Sea,Black Sea,count,28,,28,,0,master v4 p1_equals_cache67_nearest = 1
+setb_col_p1_equals_cache67_nearest,not shown,"p1_equals_cache67_nearest = 1, set B",B,Marmara,Sea of Marmara,count,5,,6,,0,master v4 p1_equals_cache67_nearest = 1
+setb_col_p1_equals_cache67_nearest,not shown,"p1_equals_cache67_nearest = 1, set B",B,Aegean,Aegean Sea,count,10,,11,,0,master v4 p1_equals_cache67_nearest = 1
+setb_col_p1_equals_cache67_nearest,not shown,"p1_equals_cache67_nearest = 1, set B",B,Mediterranean,Mediterranean Sea,count,18,,18,,0,master v4 p1_equals_cache67_nearest = 1
+setb_col_p1_equals_cache67_nearest,not shown,"p1_equals_cache67_nearest = 1, set B",B,All seas,All seas,count,61,,63,,0,master v4 p1_equals_cache67_nearest = 1
+setc_col_p1_equals_cache67_nearest,not shown,"p1_equals_cache67_nearest = 1, set C",C,Black Sea,Black Sea,count,39,,39,,0,master v4 p1_equals_cache67_nearest = 1
+setc_col_p1_equals_cache67_nearest,not shown,"p1_equals_cache67_nearest = 1, set C",C,Marmara,Sea of Marmara,count,5,,6,,0,master v4 p1_equals_cache67_nearest = 1
+setc_col_p1_equals_cache67_nearest,not shown,"p1_equals_cache67_nearest = 1, set C",C,Aegean,Aegean Sea,count,12,,13,,0,master v4 p1_equals_cache67_nearest = 1
+setc_col_p1_equals_cache67_nearest,not shown,"p1_equals_cache67_nearest = 1, set C",C,Mediterranean,Mediterranean Sea,count,19,,19,,0,master v4 p1_equals_cache67_nearest = 1
+setc_col_p1_equals_cache67_nearest,not shown,"p1_equals_cache67_nearest = 1, set C",C,All seas,All seas,count,75,,77,,0,master v4 p1_equals_cache67_nearest = 1
+setb_tide_median,not shown,"tide p99 median_m, set B",B,Black Sea,Black Sea,median,0.0377,m,26,,0,"tide p99 v1 sea_summary scope set_b, median_m"
+setb_tide_median,not shown,"tide p99 median_m, set B",B,Marmara,Sea of Marmara,median,0.0084,m,5,,0,"tide p99 v1 sea_summary scope set_b, median_m"
+setb_tide_median,not shown,"tide p99 median_m, set B",B,Aegean,Aegean Sea,median,0.1546,m,11,,0,"tide p99 v1 sea_summary scope set_b, median_m"
+setb_tide_median,not shown,"tide p99 median_m, set B",B,Mediterranean,Mediterranean Sea,median,0.1783,m,17,,0,"tide p99 v1 sea_summary scope set_b, median_m"
+setb_tide_median,not shown,"tide p99 median_m, set B",B,All seas,All seas,median,0.0614,m,59,,0,"tide p99 v1 sea_summary scope set_b, median_m"
+setb_tide_max,not shown,"tide p99 max_m, set B",B,Black Sea,Black Sea,maximum,0.07,m,26,,0,"tide p99 v1 sea_summary scope set_b, max_m"
+setb_tide_max,not shown,"tide p99 max_m, set B",B,Marmara,Sea of Marmara,maximum,0.0121,m,5,,0,"tide p99 v1 sea_summary scope set_b, max_m"
+setb_tide_max,not shown,"tide p99 max_m, set B",B,Aegean,Aegean Sea,maximum,0.2194,m,11,,0,"tide p99 v1 sea_summary scope set_b, max_m"
+setb_tide_max,not shown,"tide p99 max_m, set B",B,Mediterranean,Mediterranean Sea,maximum,0.2561,m,17,,0,"tide p99 v1 sea_summary scope set_b, max_m"
+setb_tide_max,not shown,"tide p99 max_m, set B",B,All seas,All seas,maximum,0.2561,m,59,,0,"tide p99 v1 sea_summary scope set_b, max_m"
+setb_n_tide_ge_0p15,not shown,"tide p99 n_mouths_ge_0p15m, set B",B,Black Sea,Black Sea,count,0,,28,,0,"tide p99 v1 sea_summary scope set_b, n_mouths_ge_0p15m"
+setb_n_tide_ge_0p15,not shown,"tide p99 n_mouths_ge_0p15m, set B",B,Marmara,Sea of Marmara,count,0,,5,,0,"tide p99 v1 sea_summary scope set_b, n_mouths_ge_0p15m"
+setb_n_tide_ge_0p15,not shown,"tide p99 n_mouths_ge_0p15m, set B",B,Aegean,Aegean Sea,count,7,,11,,0,"tide p99 v1 sea_summary scope set_b, n_mouths_ge_0p15m"
+setb_n_tide_ge_0p15,not shown,"tide p99 n_mouths_ge_0p15m, set B",B,Mediterranean,Mediterranean Sea,count,15,,18,,0,"tide p99 v1 sea_summary scope set_b, n_mouths_ge_0p15m"
+setb_n_tide_ge_0p15,not shown,"tide p99 n_mouths_ge_0p15m, set B",B,All seas,All seas,count,22,,62,,0,"tide p99 v1 sea_summary scope set_b, n_mouths_ge_0p15m"
+tide_median_full_precision,not shown,"tide p99 median at full precision, set A",A,Black Sea,Black Sea,median,3.771616891,cm,26,,0,"cache/gtsm_tide_dmax_1980_2024_r2.npz, recomputed with the spec 3.3 definition"
+tide_median_full_precision,not shown,"tide p99 median at full precision, set A",A,Marmara,Sea of Marmara,median,0.8440980613,cm,5,,0,"cache/gtsm_tide_dmax_1980_2024_r2.npz, recomputed with the spec 3.3 definition"
+tide_median_full_precision,not shown,"tide p99 median at full precision, set A",A,Aegean,Aegean Sea,median,15.41044349,cm,10,,0,"cache/gtsm_tide_dmax_1980_2024_r2.npz, recomputed with the spec 3.3 definition"
+tide_median_full_precision,not shown,"tide p99 median at full precision, set A",A,Mediterranean,Mediterranean Sea,median,17.82687387,cm,15,,0,"cache/gtsm_tide_dmax_1980_2024_r2.npz, recomputed with the spec 3.3 definition"
+tide_median_full_precision,not shown,"tide p99 median at full precision, set A",A,All seas,All seas,median,5.553671852,cm,56,,0,"cache/gtsm_tide_dmax_1980_2024_r2.npz, recomputed with the spec 3.3 definition"
+tide_max_full_precision,not shown,"tide p99 maximum at full precision, set A",A,Black Sea,Black Sea,maximum,6.998178989,cm,26,,0,"cache/gtsm_tide_dmax_1980_2024_r2.npz, recomputed with the spec 3.3 definition"
+tide_max_full_precision,not shown,"tide p99 maximum at full precision, set A",A,Marmara,Sea of Marmara,maximum,1.208352044,cm,5,,0,"cache/gtsm_tide_dmax_1980_2024_r2.npz, recomputed with the spec 3.3 definition"
+tide_max_full_precision,not shown,"tide p99 maximum at full precision, set A",A,Aegean,Aegean Sea,maximum,21.39663088,cm,10,,0,"cache/gtsm_tide_dmax_1980_2024_r2.npz, recomputed with the spec 3.3 definition"
+tide_max_full_precision,not shown,"tide p99 maximum at full precision, set A",A,Mediterranean,Mediterranean Sea,maximum,25.60704315,cm,15,,0,"cache/gtsm_tide_dmax_1980_2024_r2.npz, recomputed with the spec 3.3 definition"
+tide_max_full_precision,not shown,"tide p99 maximum at full precision, set A",A,All seas,All seas,maximum,25.60704315,cm,56,,0,"cache/gtsm_tide_dmax_1980_2024_r2.npz, recomputed with the spec 3.3 definition"

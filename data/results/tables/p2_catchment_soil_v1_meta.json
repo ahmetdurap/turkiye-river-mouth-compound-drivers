@@ -1,0 +1,2614 @@
+{
+ "created": "2026-09-26 00:26:40",
+ "script": "code/109_p2_catchment_soil_v1.py",
+ "script_sha256": "b95d6da6146f5ff8dc23f07ef463d53519c44df278f99bcc64c3ba022f4c57d9",
+ "version": "v1 (26 September 2026)",
+ "design_note": "review/soil_covariate_design_2026-09-25.md",
+ "author_decision": "25 September 2026: soil type enters this study as a catchment covariate (FAO/UNESCO DSMW)",
+ "status": "PROPOSED defaults of D22 and D23 applied as written in the design note; the author has not yet accepted or amended D22 to D26. Response blind: no response table was read.",
+ "table": "<P2_ROOT>/tables/p2_catchment_soil_v1.csv",
+ "sha256": "a21b683dda36ece1fea8184318979628c6605062da742e0e2126212123ca90d1",
+ "n_rows": 77,
+ "columns": [
+  "hyriv",
+  "river_basin_name",
+  "sea_r2",
+  "set_a",
+  "set_b",
+  "set_c",
+  "in_turkiye",
+  "complete_basin",
+  "upland_km2",
+  "lon_mouth",
+  "lat_mouth",
+  "anchor_rule",
+  "anchor_units",
+  "terminal_unit",
+  "n_units",
+  "n_endo_skipped",
+  "n_added_lake_units",
+  "added_lake_units",
+  "sub_area_sum_km2",
+  "raster_area_km2",
+  "area_ratio",
+  "reach_recall",
+  "reach_commission",
+  "reach_commission_raw",
+  "reach_unresolved_share",
+  "gated",
+  "gate_area_ok",
+  "gate_recall_ok",
+  "gate_commission_ok",
+  "nodata_filled_share",
+  "speckle_reassigned_share",
+  "cleaning_flag",
+  "lake_share",
+  "nonsoil_share",
+  "soil_area_km2",
+  "c_d_shallow",
+  "c_d_impeded",
+  "c_dry",
+  "c_other_soil",
+  "c_lake",
+  "c_non_soil",
+  "f_D",
+  "f_dry",
+  "f_shallow",
+  "f_D_impeded",
+  "f_other",
+  "dominant_group",
+  "dominant_share",
+  "f_D_uncleaned",
+  "f_dry_uncleaned",
+  "f_shallow_uncleaned",
+  "uncleaned_nodata_share",
+  "f_D_reach",
+  "f_dry_reach",
+  "f_shallow_reach",
+  "n_reaches_up_box",
+  "reach_catch_up_box_km2",
+  "g_acrisols",
+  "g_andosols",
+  "g_arenosols",
+  "g_cambisols",
+  "g_chernozems",
+  "g_ferralsols",
+  "g_fluvisols",
+  "g_glaciers",
+  "g_gleysols",
+  "g_greyzems",
+  "g_histosols",
+  "g_kastanozems",
+  "g_lithosols",
+  "g_luvisols",
+  "g_nitosols",
+  "g_phaeozems",
+  "g_planosols",
+  "g_podzols",
+  "g_podzoluvisols",
+  "g_rankers",
+  "g_regosols",
+  "g_rendzinas",
+  "g_rock_debris",
+  "g_salt_flats",
+  "g_solonchaks",
+  "g_solonetz",
+  "g_vertisols",
+  "g_water_bodies",
+  "g_xerosols",
+  "g_yermosols",
+  "f_fine_era5",
+  "era5_valid_share",
+  "era5_changed_2023_share",
+  "slope_mean_deg",
+  "gebco_cover_share",
+  "gebco_land_share",
+  "flags"
+ ],
+ "definitions": {
+  "identity": "hyriv, river_basin_name, sea_r2, set flags (set_a = set_a_pre_g1 of the master table), in_turkiye, complete_basin, upland_km2 (master; areas quoted anywhere come from here), mouth coordinates",
+  "anchor_rule": "id_exact: lake-edition unit with the HYBAS_L12 id of the mouth reach; id_split: its split parts (id equal after dropping the last digit), all reaching one terminal; id_split_multi: split parts reaching several terminals (the lowest split id decides; recorded); pip_setC: point in polygon fallback, set C only",
+  "raster_area_km2": "sum of WGS84 ellipsoid cell areas of the 15 arc-second mask (gate only; about 0.1 % above the HydroSHEDS area convention)",
+  "area_ratio": "raster_area_km2 / upland_km2 (gate: within 0.005 of 1 for set A and set B)",
+  "reach_recall": "share of the CATCH_SKM of the reaches upstream of the mouth (companion reconstruction reach table) whose midpoints fall in the mask (gate at least 0.98)",
+  "reach_commission": "share of the in-mask CATCH_SKM from reaches of other rivers, i.e. in-mask reaches not upstream of the mouth whose downstream path ends at another outlet of the companion reconstruction box (gate at most 0.03)",
+  "reach_commission_raw": "share of the in-mask CATCH_SKM from all reaches not upstream of the mouth (scout definition), including reaches whose downstream path leaves the truncated companion reconstruction box and cannot be assigned to a river",
+  "reach_unresolved_share": "share of the in-mask CATCH_SKM from reaches not upstream of the mouth whose path leaves the companion reconstruction box",
+  "nodata_filled_share": "share of the catchment area whose DSMW pixel is nodata (0) and takes the nearest valid class",
+  "speckle_reassigned_share": "share of the catchment area whose DSMW pixel is speckle (8-connected patch of identical value under 25 pixels in the window 22 to 48 E, 33 to 46 N) and takes the nearest valid class",
+  "cleaning_flag": "1 when nodata_filled_share + speckle_reassigned_share > 0.15 (flag, not dropped)",
+  "c_<class>": "cleaned class area over the catchment raster area (classes D_shallow, D_impeded, dry, other_soil, lake, non_soil; sum 1)",
+  "A_soil": "soil_area_km2: area in the classes D_shallow, D_impeded, dry and other_soil (lake and non-soil excluded)",
+  "f_D": "SOIL-1, confirmatory: (D_shallow + D_impeded) / A_soil, cleaned classes, ellipsoid cell areas",
+  "f_dry": "SOIL-2, exploratory: dry / A_soil (Xerosols, Yermosols, Kastanozems)",
+  "f_shallow": "SOIL-3, encoding sensitivity R4: D_shallow / A_soil (Lithosols, Rendzinas, Rankers, rock debris)",
+  "f_D_impeded": "D_impeded / A_soil (f_D minus f_shallow; descriptive)",
+  "f_other": "other_soil / A_soil (descriptive)",
+  "dominant_group": "FAO-74 major group with the largest cleaned area (soil groups only); dominant_share its share of A_soil",
+  "<cov>_uncleaned": "sensitivity R5: raw DSMW classes, nodata cells left out of every class",
+  "<cov>_reach": "sensitivity R6: each upstream reach of the companion reconstruction box takes the cleaned class at its midpoint, weighted by CATCH_SKM",
+  "g_<group>": "cleaned major-group area over the catchment raster area (miscellaneous units by name; sum 1); descriptive only",
+  "f_fine_era5": "check variable: area share in ERA5 soil type classes 3 to 5 over classes 1 to 5 (1996 array), each 15 arc-second cell in its nearest 0.25 degree cell; era5_valid_share the covered share, era5_changed_2023_share the share in cells whose class changes from 2023",
+  "slope_mean_deg": "catchment mean slope from GEBCO 2026 (15 arc-second cells, central differences on the ellipsoid, land cells elevation >= 0, cell-area weights); empty when the catchment leaves the GEBCO subset (gebco_cover_share < 1)",
+  "flags": "facts that do not stop the script (outside Türkiye, overlaps of set C catchments, gate values of set C-only mouths, cleaning share, GEBCO coverage, raw commission, companion reconstruction box truncation)"
+ },
+ "counts": {
+  "n_mouths": 77,
+  "set_a": 59,
+  "set_b": 63,
+  "set_c": 77,
+  "set_a_by_sea": {
+   "Black Sea": 28,
+   "Mediterranean": 16,
+   "Aegean": 10,
+   "Marmara": 5
+  },
+  "set_a_below_1000_km2": 24
+ },
+ "lookup": {
+  "source": "value to unit and major group: dsmw_legend.json, first entry per raster value (rule of catalogue study code/19_fig10_soil.py); group to class: diagnostic definitions of the FAO-74 major groups (FAO-UNESCO 1974, Soil Map of the World, Volume I, Legend) set against the hydrologic soil group D criteria of USDA NRCS (2009, National Engineering Handbook Part 630, Chapter 7); both references to be verified before citing; the definitions are short paraphrases",
+  "rule": "each raster value takes the first legend entry with that value; its major group (field grp) is used; miscellaneous units by unit code",
+  "classes": {
+   "D_shallow": "hydrologic soil group D criterion by shallowness: Lithosols (continuous hard rock within 10 cm), Rendzinas (mollic A horizon directly over highly calcareous material), Rankers (thin umbric A horizon over rock), rock debris (miscellaneous land unit, no soil)",
+   "D_impeded": "hydrologic soil group D criterion by impeded water movement: Vertisols (at least 30 % clay to 50 cm, swelling and cracking), Planosols (slowly permeable horizon under an albic E horizon), Solonetz (natric B horizon), Gleysols (hydromorphic properties within 50 cm), Histosols (thick organic horizon)",
+   "dry": "aridic or semi-arid moisture regime: Xerosols and Yermosols (aridic, weak or very weak ochric A horizon), Kastanozems (mollic A horizon of the semi-arid steppe with calcic or gypsic accumulations)",
+   "other_soil": "deep or moderately deep soils without a group D criterion at group level (Cambisols, Luvisols, Acrisols, Fluvisols, Regosols, Solonchaks, Chernozems, Phaeozems, Andosols including value 64, Arenosols, Ferralsols, Nitosols, Podzols, Podzoluvisols, Greyzems)",
+   "lake": "water bodies (unit WA, value 77): open water, excluded from A_soil and reported as the lake share",
+   "non_soil": "salt flats (ST), glaciers (GL), dunes (DS; merged into value 64 by the first-entry rule): miscellaneous land without soil cover, excluded from A_soil"
+  },
+  "group_to_class": [
+   {
+    "group": "ACRISOLS",
+    "class_": "other_soil",
+    "catalogue_group": "ACRISOLS"
+   },
+   {
+    "group": "ANDOSOLS",
+    "class_": "other_soil",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "ARENOSOLS",
+    "class_": "other_soil",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "CAMBISOLS",
+    "class_": "other_soil",
+    "catalogue_group": "CAMBISOLS"
+   },
+   {
+    "group": "CHERNOZEMS",
+    "class_": "other_soil",
+    "catalogue_group": "CHERNOZEMS"
+   },
+   {
+    "group": "FERRALSOLS",
+    "class_": "other_soil",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "FLUVISOLS",
+    "class_": "other_soil",
+    "catalogue_group": "FLUVISOLS"
+   },
+   {
+    "group": "GLEYSOLS",
+    "class_": "D_impeded",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "GREYZEMS",
+    "class_": "other_soil",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "HISTOSOLS",
+    "class_": "D_impeded",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "KASTANOZEMS",
+    "class_": "dry",
+    "catalogue_group": "KASTANOZEMS"
+   },
+   {
+    "group": "LITHOSOLS",
+    "class_": "D_shallow",
+    "catalogue_group": "LITHOSOLS"
+   },
+   {
+    "group": "LUVISOLS",
+    "class_": "other_soil",
+    "catalogue_group": "LUVISOLS"
+   },
+   {
+    "group": "NITOSOLS",
+    "class_": "other_soil",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "PHAEOZEMS",
+    "class_": "other_soil",
+    "catalogue_group": "PHAEOZEMS"
+   },
+   {
+    "group": "PLANOSOLS",
+    "class_": "D_impeded",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "PODZOLS",
+    "class_": "other_soil",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "PODZOLUVISOLS",
+    "class_": "other_soil",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "RANKERS",
+    "class_": "D_shallow",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "REGOSOLS",
+    "class_": "other_soil",
+    "catalogue_group": "REGOSOLS"
+   },
+   {
+    "group": "RENDZINAS",
+    "class_": "D_shallow",
+    "catalogue_group": "RENDZINAS"
+   },
+   {
+    "group": "SOLONCHAKS",
+    "class_": "other_soil",
+    "catalogue_group": "SOLONCHAKS"
+   },
+   {
+    "group": "SOLONETZ",
+    "class_": "D_impeded",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "VERTISOLS",
+    "class_": "D_impeded",
+    "catalogue_group": "VERTISOLS"
+   },
+   {
+    "group": "XEROSOLS",
+    "class_": "dry",
+    "catalogue_group": "XEROSOLS"
+   },
+   {
+    "group": "YERMOSOLS",
+    "class_": "dry",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "ROCK_DEBRIS (RK)",
+    "class_": "D_shallow",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "WATER_BODIES (WA)",
+    "class_": "lake",
+    "catalogue_group": "water"
+   },
+   {
+    "group": "SALT_FLATS (ST)",
+    "class_": "non_soil",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "GLACIERS (GL)",
+    "class_": "non_soil",
+    "catalogue_group": "other"
+   },
+   {
+    "group": "DUNES (DS)",
+    "class_": "non_soil",
+    "catalogue_group": "other"
+   }
+  ],
+  "values": [
+   {
+    "value": 1,
+    "unit_code": "A",
+    "unit_name": "ACRISOLS",
+    "group": "ACRISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 8,
+    "speckle_pixels_in_window": 8
+   },
+   {
+    "value": 2,
+    "unit_code": "Bx",
+    "unit_name": "Gelic Cambisols",
+    "group": "CAMBISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 162,
+    "speckle_pixels_in_window": 162
+   },
+   {
+    "value": 3,
+    "unit_code": "Fp",
+    "unit_name": "Plinthic Ferralsols",
+    "group": "FERRALSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 61,
+    "speckle_pixels_in_window": 61
+   },
+   {
+    "value": 4,
+    "unit_code": "Hl",
+    "unit_name": "Luvic Phaeozems",
+    "group": "PHAEOZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 3230,
+    "speckle_pixels_in_window": 260
+   },
+   {
+    "value": 5,
+    "unit_code": "Lg",
+    "unit_name": "Gleyic Luvisols",
+    "group": "LUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 3172,
+    "speckle_pixels_in_window": 71
+   },
+   {
+    "value": 6,
+    "unit_code": "Ox",
+    "unit_name": "Gelic Histosols",
+    "group": "HISTOSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 21,
+    "speckle_pixels_in_window": 21
+   },
+   {
+    "value": 7,
+    "unit_code": "Rd",
+    "unit_name": "Dystric Regosols",
+    "group": "REGOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 119,
+    "speckle_pixels_in_window": 119
+   },
+   {
+    "value": 8,
+    "unit_code": "Vp",
+    "unit_name": "Pellic Vertisols",
+    "group": "VERTISOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 4768,
+    "speckle_pixels_in_window": 109
+   },
+   {
+    "value": 9,
+    "unit_code": "Yk",
+    "unit_name": "Calcic Yermosols",
+    "group": "YERMOSOLS",
+    "class_": "dry",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 7335,
+    "speckle_pixels_in_window": 34
+   },
+   {
+    "value": 10,
+    "unit_code": "Af",
+    "unit_name": "Ferric Acrisols",
+    "group": "ACRISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 5,
+    "speckle_pixels_in_window": 5
+   },
+   {
+    "value": 11,
+    "unit_code": "E",
+    "unit_name": "RENDZINAS",
+    "group": "RENDZINAS",
+    "class_": "D_shallow",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 699,
+    "speckle_pixels_in_window": 64
+   },
+   {
+    "value": 12,
+    "unit_code": "Fr",
+    "unit_name": "Rhodic Ferralsols",
+    "group": "FERRALSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 0,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 13,
+    "unit_code": "I",
+    "unit_name": "Lithosols",
+    "group": "LITHOSOLS",
+    "class_": "D_shallow",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 116230,
+    "speckle_pixels_in_window": 586
+   },
+   {
+    "value": 14,
+    "unit_code": "Lk",
+    "unit_name": "Calcic Luvisols",
+    "group": "LUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 47,
+    "speckle_pixels_in_window": 47
+   },
+   {
+    "value": 15,
+    "unit_code": "P",
+    "unit_name": "PODZOLS",
+    "group": "PODZOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 0,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 16,
+    "unit_code": "R",
+    "unit_name": "REGOSOLS",
+    "group": "REGOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 570,
+    "speckle_pixels_in_window": 160
+   },
+   {
+    "value": 17,
+    "unit_code": "W",
+    "unit_name": "PLANOSOLS",
+    "group": "PLANOSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 1753,
+    "speckle_pixels_in_window": 106
+   },
+   {
+    "value": 18,
+    "unit_code": "Yl",
+    "unit_name": "Luvic Yermosols",
+    "group": "YERMOSOLS",
+    "class_": "dry",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 7407,
+    "speckle_pixels_in_window": 447
+   },
+   {
+    "value": 19,
+    "unit_code": "Ag",
+    "unit_name": "Gleyic Acrisols",
+    "group": "ACRISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 0,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 20,
+    "unit_code": "C",
+    "unit_name": "CHERNOZEMS",
+    "group": "CHERNOZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 0,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 21,
+    "unit_code": "Fx",
+    "unit_name": "Xanthic Ferralsols",
+    "group": "FERRALSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 11,
+    "speckle_pixels_in_window": 11
+   },
+   {
+    "value": 22,
+    "unit_code": "J",
+    "unit_name": "FLUVISOLS",
+    "group": "FLUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 1739,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 23,
+    "unit_code": "L",
+    "unit_name": "LUVISOLS",
+    "group": "LUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 14386,
+    "speckle_pixels_in_window": 95
+   },
+   {
+    "value": 24,
+    "unit_code": "Pf",
+    "unit_name": "Ferric Podzols",
+    "group": "PODZOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 0,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 25,
+    "unit_code": "Rx",
+    "unit_name": "Gelic Regosols",
+    "group": "REGOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 186,
+    "speckle_pixels_in_window": 186
+   },
+   {
+    "value": 26,
+    "unit_code": "Wd",
+    "unit_name": "Dystric Planosols",
+    "group": "PLANOSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 246,
+    "speckle_pixels_in_window": 246
+   },
+   {
+    "value": 27,
+    "unit_code": "Yt",
+    "unit_name": "Takyric Yermosols",
+    "group": "YERMOSOLS",
+    "class_": "dry",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 480,
+    "speckle_pixels_in_window": 480
+   },
+   {
+    "value": 28,
+    "unit_code": "G",
+    "unit_name": "GLEYSOLS",
+    "group": "GLEYSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 255,
+    "speckle_pixels_in_window": 2
+   },
+   {
+    "value": 29,
+    "unit_code": "Jc",
+    "unit_name": "Calcaric Fluvisols",
+    "group": "FLUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 12850,
+    "speckle_pixels_in_window": 232
+   },
+   {
+    "value": 30,
+    "unit_code": "Lp",
+    "unit_name": "Plinthic Luvisols",
+    "group": "LUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 366,
+    "speckle_pixels_in_window": 366
+   },
+   {
+    "value": 31,
+    "unit_code": "Pg",
+    "unit_name": "Gleyic Podzols",
+    "group": "PODZOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 56,
+    "speckle_pixels_in_window": 56
+   },
+   {
+    "value": 32,
+    "unit_code": "S",
+    "unit_name": "SOLONETZ",
+    "group": "SOLONETZ",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 20,
+    "speckle_pixels_in_window": 20
+   },
+   {
+    "value": 33,
+    "unit_code": "Yy",
+    "unit_name": "Gypsic Yermosols",
+    "group": "YERMOSOLS",
+    "class_": "dry",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 19481,
+    "speckle_pixels_in_window": 92
+   },
+   {
+    "value": 34,
+    "unit_code": "Ao",
+    "unit_name": "Orthic Acrisols",
+    "group": "ACRISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 8700,
+    "speckle_pixels_in_window": 121
+   },
+   {
+    "value": 35,
+    "unit_code": "Ch",
+    "unit_name": "Haplic Chernozems",
+    "group": "CHERNOZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 5909,
+    "speckle_pixels_in_window": 544
+   },
+   {
+    "value": 36,
+    "unit_code": "Gc",
+    "unit_name": "Calcaric Gleysols",
+    "group": "GLEYSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 187,
+    "speckle_pixels_in_window": 187
+   },
+   {
+    "value": 37,
+    "unit_code": "Jd",
+    "unit_name": "Dystric Fluvisols",
+    "group": "FLUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 578,
+    "speckle_pixels_in_window": 552
+   },
+   {
+    "value": 38,
+    "unit_code": "Lv",
+    "unit_name": "Vertic Luvisols",
+    "group": "LUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 77,
+    "speckle_pixels_in_window": 26
+   },
+   {
+    "value": 39,
+    "unit_code": "Sg",
+    "unit_name": "Gleyic Solonetz",
+    "group": "SOLONETZ",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 10,
+    "speckle_pixels_in_window": 10
+   },
+   {
+    "value": 40,
+    "unit_code": "Wh",
+    "unit_name": "Humic Planosols",
+    "group": "PLANOSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 216,
+    "speckle_pixels_in_window": 216
+   },
+   {
+    "value": 41,
+    "unit_code": "Z",
+    "unit_name": "SOLONCHAKS",
+    "group": "SOLONCHAKS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 3246,
+    "speckle_pixels_in_window": 20
+   },
+   {
+    "value": 42,
+    "unit_code": "Ap",
+    "unit_name": "Plinthic Acrisols",
+    "group": "ACRISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 0,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 43,
+    "unit_code": "Ck",
+    "unit_name": "Calcic Chernozems",
+    "group": "CHERNOZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 9202,
+    "speckle_pixels_in_window": 327
+   },
+   {
+    "value": 44,
+    "unit_code": "Gd",
+    "unit_name": "Dystric Gleysols",
+    "group": "GLEYSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 120,
+    "speckle_pixels_in_window": 120
+   },
+   {
+    "value": 45,
+    "unit_code": "M",
+    "unit_name": "GREYZEMS",
+    "group": "GREYZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 7,
+    "speckle_pixels_in_window": 7
+   },
+   {
+    "value": 46,
+    "unit_code": "Pl",
+    "unit_name": "Leptic Podzols",
+    "group": "PODZOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 1442,
+    "speckle_pixels_in_window": 24
+   },
+   {
+    "value": 47,
+    "unit_code": "Sm",
+    "unit_name": "Mollic Solonetz",
+    "group": "SOLONETZ",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 21,
+    "speckle_pixels_in_window": 21
+   },
+   {
+    "value": 48,
+    "unit_code": "Wm",
+    "unit_name": "Mollic Planosols",
+    "group": "PLANOSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 143,
+    "speckle_pixels_in_window": 143
+   },
+   {
+    "value": 49,
+    "unit_code": "Zg",
+    "unit_name": "Gleyic Solonchaks",
+    "group": "SOLONCHAKS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 750,
+    "speckle_pixels_in_window": 2
+   },
+   {
+    "value": 50,
+    "unit_code": "B",
+    "unit_name": "CAMBISOLS",
+    "group": "CAMBISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 20909,
+    "speckle_pixels_in_window": 93
+   },
+   {
+    "value": 51,
+    "unit_code": "Cl",
+    "unit_name": "Luvic Chernozems",
+    "group": "CHERNOZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 6907,
+    "speckle_pixels_in_window": 982
+   },
+   {
+    "value": 52,
+    "unit_code": "Jt",
+    "unit_name": "Thionic Fluvisols",
+    "group": "FLUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 202,
+    "speckle_pixels_in_window": 202
+   },
+   {
+    "value": 53,
+    "unit_code": "Mg",
+    "unit_name": "Gleyic Greyzems",
+    "group": "GREYZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 112,
+    "speckle_pixels_in_window": 112
+   },
+   {
+    "value": 54,
+    "unit_code": "Po",
+    "unit_name": "Orthic Podzols",
+    "group": "PODZOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 0,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 55,
+    "unit_code": "So",
+    "unit_name": "Orthic Solonetz",
+    "group": "SOLONETZ",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 475,
+    "speckle_pixels_in_window": 20
+   },
+   {
+    "value": 56,
+    "unit_code": "Ws",
+    "unit_name": "Solodic Planosols",
+    "group": "PLANOSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 145,
+    "speckle_pixels_in_window": 145
+   },
+   {
+    "value": 57,
+    "unit_code": "Zm",
+    "unit_name": "Mollic Solonchaks",
+    "group": "SOLONCHAKS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 84,
+    "speckle_pixels_in_window": 84
+   },
+   {
+    "value": 58,
+    "unit_code": "Bc",
+    "unit_name": "Chromic Cambisols",
+    "group": "CAMBISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 1481,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 59,
+    "unit_code": "D",
+    "unit_name": "PODZOLUVISOLS",
+    "group": "PODZOLUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 52,
+    "speckle_pixels_in_window": 52
+   },
+   {
+    "value": 60,
+    "unit_code": "Gh",
+    "unit_name": "Humic Gleysols",
+    "group": "GLEYSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 63,
+    "speckle_pixels_in_window": 63
+   },
+   {
+    "value": 61,
+    "unit_code": "K",
+    "unit_name": "KASTANOZEMS",
+    "group": "KASTANOZEMS",
+    "class_": "dry",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 27961,
+    "speckle_pixels_in_window": 68
+   },
+   {
+    "value": 62,
+    "unit_code": "Mo",
+    "unit_name": "Orthic Greyzems",
+    "group": "GREYZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 499,
+    "speckle_pixels_in_window": 113
+   },
+   {
+    "value": 63,
+    "unit_code": "Pp",
+    "unit_name": "Placic Podzols",
+    "group": "PODZOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 19,
+    "speckle_pixels_in_window": 19
+   },
+   {
+    "value": 64,
+    "unit_code": "T",
+    "unit_name": "ANDOSOLS",
+    "group": "ANDOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 3,
+    "pixels_in_window": 397,
+    "speckle_pixels_in_window": 170
+   },
+   {
+    "value": 65,
+    "unit_code": "Wx",
+    "unit_name": "Gelic Planosols",
+    "group": "PLANOSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 427,
+    "speckle_pixels_in_window": 427
+   },
+   {
+    "value": 66,
+    "unit_code": "Bd",
+    "unit_name": "Dystric Cambisols",
+    "group": "CAMBISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 9609,
+    "speckle_pixels_in_window": 1128
+   },
+   {
+    "value": 67,
+    "unit_code": "Gm",
+    "unit_name": "Mollic Gleysols",
+    "group": "GLEYSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 3179,
+    "speckle_pixels_in_window": 3
+   },
+   {
+    "value": 68,
+    "unit_code": "N",
+    "unit_name": "NITOSOLS",
+    "group": "NITOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 562,
+    "speckle_pixels_in_window": 562
+   },
+   {
+    "value": 69,
+    "unit_code": "Q",
+    "unit_name": "ARENOSOLS",
+    "group": "ARENOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 171,
+    "speckle_pixels_in_window": 171
+   },
+   {
+    "value": 70,
+    "unit_code": "Th",
+    "unit_name": "Humic Andosols",
+    "group": "ANDOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 2,
+    "speckle_pixels_in_window": 2
+   },
+   {
+    "value": 71,
+    "unit_code": "X",
+    "unit_name": "XEROSOLS",
+    "group": "XEROSOLS",
+    "class_": "dry",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 10794,
+    "speckle_pixels_in_window": 740
+   },
+   {
+    "value": 72,
+    "unit_code": "Zt",
+    "unit_name": "Takyric Solonchaks",
+    "group": "SOLONCHAKS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 16,
+    "speckle_pixels_in_window": 16
+   },
+   {
+    "value": 73,
+    "unit_code": "De",
+    "unit_name": "Eutric Podzoluvisols",
+    "group": "PODZOLUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 10,
+    "speckle_pixels_in_window": 10
+   },
+   {
+    "value": 74,
+    "unit_code": "Gp",
+    "unit_name": "Plinthic Gleysols",
+    "group": "GLEYSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 0,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 75,
+    "unit_code": "Kk",
+    "unit_name": "Calcic Kastanozems",
+    "group": "KASTANOZEMS",
+    "class_": "dry",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 4229,
+    "speckle_pixels_in_window": 3
+   },
+   {
+    "value": 76,
+    "unit_code": "Tm",
+    "unit_name": "Mollic Andosols",
+    "group": "ANDOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 209,
+    "speckle_pixels_in_window": 209
+   },
+   {
+    "value": 77,
+    "unit_code": "WA",
+    "unit_name": "Water Bodies",
+    "group": "WATER_BODIES",
+    "class_": "lake",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 7297,
+    "speckle_pixels_in_window": 406
+   },
+   {
+    "value": 78,
+    "unit_code": "Bf",
+    "unit_name": "Ferralic Cambisols",
+    "group": "CAMBISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 1118,
+    "speckle_pixels_in_window": 1118
+   },
+   {
+    "value": 79,
+    "unit_code": "Dg",
+    "unit_name": "Gleyic Podzoluvisols",
+    "group": "PODZOLUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 37,
+    "speckle_pixels_in_window": 37
+   },
+   {
+    "value": 80,
+    "unit_code": "Kl",
+    "unit_name": "Luvic Kastanozems",
+    "group": "KASTANOZEMS",
+    "class_": "dry",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 3138,
+    "speckle_pixels_in_window": 5
+   },
+   {
+    "value": 81,
+    "unit_code": "Ne",
+    "unit_name": "Eutric Nitosols",
+    "group": "NITOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 141,
+    "speckle_pixels_in_window": 141
+   },
+   {
+    "value": 82,
+    "unit_code": "Qc",
+    "unit_name": "Cambic Arenosols",
+    "group": "ARENOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 1329,
+    "speckle_pixels_in_window": 1329
+   },
+   {
+    "value": 83,
+    "unit_code": "Xk",
+    "unit_name": "Calcic Xerosols",
+    "group": "XEROSOLS",
+    "class_": "dry",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 55618,
+    "speckle_pixels_in_window": 1864
+   },
+   {
+    "value": 84,
+    "unit_code": "Bg",
+    "unit_name": "Gleyic Cambisols",
+    "group": "CAMBISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 615,
+    "speckle_pixels_in_window": 615
+   },
+   {
+    "value": 85,
+    "unit_code": "F",
+    "unit_name": "FERRALSOLS",
+    "group": "FERRALSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 150,
+    "speckle_pixels_in_window": 150
+   },
+   {
+    "value": 86,
+    "unit_code": "H",
+    "unit_name": "PHAEOZEMS",
+    "group": "PHAEOZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 600,
+    "speckle_pixels_in_window": 600
+   },
+   {
+    "value": 87,
+    "unit_code": "Nh",
+    "unit_name": "Humic Nitosols",
+    "group": "NITOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 129,
+    "speckle_pixels_in_window": 129
+   },
+   {
+    "value": 88,
+    "unit_code": "Qf",
+    "unit_name": "Ferralic Arenosols",
+    "group": "ARENOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 150,
+    "speckle_pixels_in_window": 150
+   },
+   {
+    "value": 89,
+    "unit_code": "Tv",
+    "unit_name": "Vitric Andosols",
+    "group": "ANDOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 122,
+    "speckle_pixels_in_window": 122
+   },
+   {
+    "value": 90,
+    "unit_code": "Xl",
+    "unit_name": "Luvic Xerosols",
+    "group": "XEROSOLS",
+    "class_": "dry",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 7658,
+    "speckle_pixels_in_window": 1122
+   },
+   {
+    "value": 91,
+    "unit_code": "GL",
+    "unit_name": "Glaciers",
+    "group": "GLACIERS",
+    "class_": "non_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 0,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 92,
+    "unit_code": "Bh",
+    "unit_name": "Humic Cambisols",
+    "group": "CAMBISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 1408,
+    "speckle_pixels_in_window": 462
+   },
+   {
+    "value": 93,
+    "unit_code": "Fa",
+    "unit_name": "Acric Ferralsols",
+    "group": "FERRALSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 149,
+    "speckle_pixels_in_window": 149
+   },
+   {
+    "value": 94,
+    "unit_code": "Hc",
+    "unit_name": "Calcaric Phaeozems",
+    "group": "PHAEOZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 369,
+    "speckle_pixels_in_window": 369
+   },
+   {
+    "value": 95,
+    "unit_code": "O",
+    "unit_name": "HISTOSOLS",
+    "group": "HISTOSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 18,
+    "speckle_pixels_in_window": 18
+   },
+   {
+    "value": 96,
+    "unit_code": "Ql",
+    "unit_name": "Luvic Arenosols",
+    "group": "ARENOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 454,
+    "speckle_pixels_in_window": 454
+   },
+   {
+    "value": 97,
+    "unit_code": "U",
+    "unit_name": "RANKERS",
+    "group": "RANKERS",
+    "class_": "D_shallow",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 0,
+    "speckle_pixels_in_window": 0
+   },
+   {
+    "value": 98,
+    "unit_code": "Xy",
+    "unit_name": "Gypsic Xerosols",
+    "group": "XEROSOLS",
+    "class_": "dry",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 5229,
+    "speckle_pixels_in_window": 287
+   },
+   {
+    "value": 99,
+    "unit_code": "ST",
+    "unit_name": "Salt flats",
+    "group": "SALT_FLATS",
+    "class_": "non_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 1357,
+    "speckle_pixels_in_window": 1293
+   },
+   {
+    "value": 100,
+    "unit_code": "Bk",
+    "unit_name": "Calcic Cambisols",
+    "group": "CAMBISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 19086,
+    "speckle_pixels_in_window": 331
+   },
+   {
+    "value": 101,
+    "unit_code": "Hg",
+    "unit_name": "Gleyic Phaeozems",
+    "group": "PHAEOZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 303,
+    "speckle_pixels_in_window": 303
+   },
+   {
+    "value": 102,
+    "unit_code": "Lc",
+    "unit_name": "Chromic Luvisols",
+    "group": "LUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 29802,
+    "speckle_pixels_in_window": 508
+   },
+   {
+    "value": 103,
+    "unit_code": "Od",
+    "unit_name": "Dystric Histosols",
+    "group": "HISTOSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 1388,
+    "speckle_pixels_in_window": 96
+   },
+   {
+    "value": 104,
+    "unit_code": "V",
+    "unit_name": "VERTISOLS",
+    "group": "VERTISOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 8686,
+    "speckle_pixels_in_window": 118
+   },
+   {
+    "value": 105,
+    "unit_code": "Y",
+    "unit_name": "YERMOSOLS",
+    "group": "YERMOSOLS",
+    "class_": "dry",
+    "legend_entries_with_value": 2,
+    "pixels_in_window": 14,
+    "speckle_pixels_in_window": 14
+   },
+   {
+    "value": 106,
+    "unit_code": "RK",
+    "unit_name": "Rock debris",
+    "group": "ROCK_DEBRIS",
+    "class_": "D_shallow",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 1428,
+    "speckle_pixels_in_window": 1311
+   },
+   {
+    "value": 107,
+    "unit_code": "Bv",
+    "unit_name": "Vertic Cambisols",
+    "group": "CAMBISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 1075,
+    "speckle_pixels_in_window": 533
+   },
+   {
+    "value": 108,
+    "unit_code": "Fo",
+    "unit_name": "Orthic Ferralsols",
+    "group": "FERRALSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 1030,
+    "speckle_pixels_in_window": 1030
+   },
+   {
+    "value": 109,
+    "unit_code": "Hh",
+    "unit_name": "Haplic Phaeozems",
+    "group": "PHAEOZEMS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 2565,
+    "speckle_pixels_in_window": 825
+   },
+   {
+    "value": 110,
+    "unit_code": "Lf",
+    "unit_name": "Ferric Luvisols",
+    "group": "LUVISOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 931,
+    "speckle_pixels_in_window": 931
+   },
+   {
+    "value": 111,
+    "unit_code": "Oe",
+    "unit_name": "Eutric Histosols",
+    "group": "HISTOSOLS",
+    "class_": "D_impeded",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 24,
+    "speckle_pixels_in_window": 24
+   },
+   {
+    "value": 112,
+    "unit_code": "Rc",
+    "unit_name": "Calcaric Regosols",
+    "group": "REGOSOLS",
+    "class_": "other_soil",
+    "legend_entries_with_value": 1,
+    "pixels_in_window": 7263,
+    "speckle_pixels_in_window": 48
+   }
+  ]
+ },
+ "speckle": {
+  "rule": "8-connected patch of identical raster value with fewer than 25 pixels inside the window (22.0, 33.0, 48.0, 46.0) is speckle; speckle pixels and nodata pixels inside a catchment take the class of the nearest valid pixel (Euclidean distance in pixel space; valid = land or lake and not speckle)",
+  "min_patch_pixels": 25,
+  "window": [
+   22.0,
+   33.0,
+   48.0,
+   46.0
+  ],
+  "planning_box_check": {
+   "box": [
+    26.0,
+    35.8,
+    44.8,
+    42.1
+   ],
+   "reassigned_share_of_land": 0.053272844235760744,
+   "groups": {
+    "ACRISOLS": {
+     "share_of_land_raw": 0.03709016182746776,
+     "removed_share": 0.008076091994009618,
+     "share_of_land_cleaned": 0.0415967920722269
+    },
+    "ANDOSOLS": {
+     "share_of_land_raw": 0.0010479133924314603,
+     "removed_share": 0.8132820928702224,
+     "share_of_land_cleaned": 0.0002054616308513173
+    },
+    "ARENOSOLS": {
+     "share_of_land_raw": 0.0028384076597637925,
+     "removed_share": 1.0,
+     "share_of_land_cleaned": 0.0
+    },
+    "CAMBISOLS": {
+     "share_of_land_raw": 0.17167222299911208,
+     "removed_share": 0.07007492737707265,
+     "share_of_land_cleaned": 0.17216465839978523
+    },
+    "CHERNOZEMS": {
+     "share_of_land_raw": 0.0031749154349334824,
+     "removed_share": 0.9394802895200313,
+     "share_of_land_cleaned": 0.0003337536741026558
+    },
+    "FERRALSOLS": {
+     "share_of_land_raw": 0.003331474811828601,
+     "removed_share": 1.0,
+     "share_of_land_cleaned": 0.0
+    },
+    "FLUVISOLS": {
+     "share_of_land_raw": 0.02210166843150385,
+     "removed_share": 0.07020283785701471,
+     "share_of_land_cleaned": 0.02436899866054566
+    },
+    "GLEYSOLS": {
+     "share_of_land_raw": 6.245227002626711e-05,
+     "removed_share": 1.0,
+     "share_of_land_cleaned": 0.0
+    },
+    "GREYZEMS": {
+     "share_of_land_raw": 0.00036812981603450237,
+     "removed_share": 1.0,
+     "share_of_land_cleaned": 0.0
+    },
+    "HISTOSOLS": {
+     "share_of_land_raw": 0.0003985503946684967,
+     "removed_share": 0.6119434560058283,
+     "share_of_land_cleaned": 0.00026248557512351117
+    },
+    "KASTANOZEMS": {
+     "share_of_land_raw": 0.054684228365181275,
+     "removed_share": 0.0007063969687569579,
+     "share_of_land_cleaned": 0.05845928301662707
+    },
+    "LITHOSOLS": {
+     "share_of_land_raw": 0.2583752770784093,
+     "removed_share": 0.0023745298636826994,
+     "share_of_land_cleaned": 0.26649574961176753
+    },
+    "LUVISOLS": {
+     "share_of_land_raw": 0.12796624664310488,
+     "removed_share": 0.034610611506498495,
+     "share_of_land_cleaned": 0.1351057918479876
+    },
+    "NITOSOLS": {
+     "share_of_land_raw": 0.0014382269025202741,
+     "removed_share": 1.0,
+     "share_of_land_cleaned": 0.0
+    },
+    "PHAEOZEMS": {
+     "share_of_land_raw": 0.0038108282383069163,
+     "removed_share": 1.0,
+     "share_of_land_cleaned": 0.0
+    },
+    "PLANOSOLS": {
+     "share_of_land_raw": 0.0028689521015389536,
+     "removed_share": 1.0,
+     "share_of_land_cleaned": 0.0
+    },
+    "PODZOLS": {
+     "share_of_land_raw": 0.0004418026075739657,
+     "removed_share": 1.0,
+     "share_of_land_cleaned": 0.0
+    },
+    "REGOSOLS": {
+     "share_of_land_raw": 0.0032743599354436255,
+     "removed_share": 0.17388485866433565,
+     "share_of_land_cleaned": 0.003118627478722591
+    },
+    "RENDZINAS": {
+     "share_of_land_raw": 0.001083085161465555,
+     "removed_share": 0.16546184101491188,
+     "share_of_land_cleaned": 0.000999081328883452
+    },
+    "ROCK_DEBRIS": {
+     "share_of_land_raw": 0.00292117001919486,
+     "removed_share": 0.8922733874076253,
+     "share_of_land_cleaned": 0.0005534025158268357
+    },
+    "SALT_FLATS": {
+     "share_of_land_raw": 0.0025639453773667643,
+     "removed_share": 0.93749403464545,
+     "share_of_land_cleaned": 0.00016026188092864563
+    },
+    "SOLONCHAKS": {
+     "share_of_land_raw": 0.0014347135995019232,
+     "removed_share": 0.08307791702828747,
+     "share_of_land_cleaned": 0.0014951314208493912
+    },
+    "VERTISOLS": {
+     "share_of_land_raw": 0.035676159788527305,
+     "removed_share": 0.01848709500489005,
+     "share_of_land_cleaned": 0.036979743717270634
+    },
+    "WATER_BODIES": {
+     "share_of_land_raw": 0.009259921497888214,
+     "removed_share": 0.11139202582527358,
+     "share_of_land_cleaned": 0.008865683751080686
+    },
+    "XEROSOLS": {
+     "share_of_land_raw": 0.24522746933354048,
+     "removed_share": 0.028276684770518954,
+     "share_of_land_cleaned": 0.24229585464938083
+    },
+    "YERMOSOLS": {
+     "share_of_land_raw": 0.0068877163126653835,
+     "removed_share": 0.08250626940951326,
+     "share_of_land_cleaned": 0.006539238768039446
+    }
+   },
+   "value_pixels_in_box": {
+    "21": 0,
+    "64": 73,
+    "77": 1873,
+    "99": 523,
+    "106": 600
+   },
+   "distinct_values_in_window": 102,
+   "distinct_values_in_legend": 112,
+   "shared_values_in_legend": 22
+  },
+  "flag_share": 0.15,
+  "per_mouth": {
+   "20559303": {
+    "reassigned": 0.0004808898488837219,
+    "filled": 0.0
+   },
+   "20559574": {
+    "reassigned": 0.00046147213576808974,
+    "filled": 0.0
+   },
+   "20560290": {
+    "reassigned": 0.06461493005536662,
+    "filled": 0.0
+   },
+   "20561290": {
+    "reassigned": 0.01371189648473815,
+    "filled": 0.0
+   },
+   "20564051": {
+    "reassigned": 0.10351682219211832,
+    "filled": 0.0
+   },
+   "20565620": {
+    "reassigned": 0.03352290085582508,
+    "filled": 0.00011770711694829952
+   },
+   "20568433": {
+    "reassigned": 0.024056631708239164,
+    "filled": 0.0
+   },
+   "20569047": {
+    "reassigned": 0.05200310620079757,
+    "filled": 0.0
+   },
+   "20570150": {
+    "reassigned": 0.025091478853418697,
+    "filled": 0.0
+   },
+   "20571271": {
+    "reassigned": 0.056906063484594954,
+    "filled": 0.0
+   },
+   "20571457": {
+    "reassigned": 0.06076448084069852,
+    "filled": 0.0062478930256465665
+   },
+   "20571974": {
+    "reassigned": 0.030196621267284916,
+    "filled": 0.0
+   },
+   "20573043": {
+    "reassigned": 0.02941040757493016,
+    "filled": 7.049490059485299e-05
+   },
+   "20576403": {
+    "reassigned": 0.049979604334616,
+    "filled": 0.0008346658844918776
+   },
+   "20576415": {
+    "reassigned": 0.020211382424417793,
+    "filled": 0.0
+   },
+   "20576932": {
+    "reassigned": 0.017413823325602342,
+    "filled": 1.2706168312198394e-05
+   },
+   "20578041": {
+    "reassigned": 0.059103156860889225,
+    "filled": 6.568784789815191e-05
+   },
+   "20579031": {
+    "reassigned": 0.030328574223238036,
+    "filled": 0.0
+   },
+   "20583903": {
+    "reassigned": 0.012656881137194466,
+    "filled": 0.0
+   },
+   "20583911": {
+    "reassigned": 0.04241484695191714,
+    "filled": 0.00011983784970832037
+   },
+   "20585442": {
+    "reassigned": 0.03780325512470381,
+    "filled": 0.0
+   },
+   "20586462": {
+    "reassigned": 0.009884657394413207,
+    "filled": 0.006827990987319761
+   },
+   "20586478": {
+    "reassigned": 0.01842409448781965,
+    "filled": 0.0002455065469817895
+   },
+   "20586758": {
+    "reassigned": 0.014329510510143507,
+    "filled": 0.0
+   },
+   "20586950": {
+    "reassigned": 0.03298924235831118,
+    "filled": 0.0005717012958639234
+   },
+   "20588071": {
+    "reassigned": 0.05464940322687097,
+    "filled": 0.0
+   },
+   "20589050": {
+    "reassigned": 0.03153839358235156,
+    "filled": 0.0
+   },
+   "20590047": {
+    "reassigned": 0.021423668480363808,
+    "filled": 0.0
+   },
+   "20591254": {
+    "reassigned": 0.1528073275722313,
+    "filled": 0.0
+   },
+   "20591931": {
+    "reassigned": 0.08687000492708645,
+    "filled": 0.019648757676847452
+   },
+   "20592049": {
+    "reassigned": 0.03035737299089257,
+    "filled": 0.0
+   },
+   "20592538": {
+    "reassigned": 0.0404877310241799,
+    "filled": 0.012399751204821044
+   },
+   "20592628": {
+    "reassigned": 0.02781181498100955,
+    "filled": 0.0
+   },
+   "20593006": {
+    "reassigned": 0.11454064288761188,
+    "filled": 0.0
+   },
+   "20593767": {
+    "reassigned": 0.03947569255121307,
+    "filled": 0.0
+   },
+   "20593770": {
+    "reassigned": 0.020835103175278914,
+    "filled": 0.0
+   },
+   "20593868": {
+    "reassigned": 0.016719856793137068,
+    "filled": 0.00015411350278548406
+   },
+   "20593973": {
+    "reassigned": 0.02759396208035286,
+    "filled": 0.0
+   },
+   "20594078": {
+    "reassigned": 0.0380513697521286,
+    "filled": 0.0
+   },
+   "20594643": {
+    "reassigned": 0.06922268256939838,
+    "filled": 0.0
+   },
+   "20594828": {
+    "reassigned": 0.016019793752193152,
+    "filled": 0.0
+   },
+   "20594831": {
+    "reassigned": 0.034058288946879504,
+    "filled": 0.0001803280253405522
+   },
+   "20597551": {
+    "reassigned": 0.13737158207340674,
+    "filled": 0.0
+   },
+   "20597827": {
+    "reassigned": 0.05764350830413696,
+    "filled": 4.954228165026241e-05
+   },
+   "20600865": {
+    "reassigned": 0.0728360677431513,
+    "filled": 0.0
+   },
+   "20604859": {
+    "reassigned": 0.10495573359315188,
+    "filled": 0.0
+   },
+   "20605822": {
+    "reassigned": 0.05023242473173799,
+    "filled": 0.0
+   },
+   "20606276": {
+    "reassigned": 0.039082365883466946,
+    "filled": 0.0
+   },
+   "20607896": {
+    "reassigned": 0.08048609557087347,
+    "filled": 0.0
+   },
+   "20614993": {
+    "reassigned": 0.06849414398908431,
+    "filled": 0.001321802211687648
+   },
+   "20624815": {
+    "reassigned": 0.17298328768070764,
+    "filled": 0.0
+   },
+   "20637223": {
+    "reassigned": 0.04309288368655443,
+    "filled": 0.0
+   },
+   "20639291": {
+    "reassigned": 0.07340365839917812,
+    "filled": 0.0
+   },
+   "20644244": {
+    "reassigned": 0.06651219788505872,
+    "filled": 0.0
+   },
+   "20655321": {
+    "reassigned": 0.025169749652525632,
+    "filled": 0.0002970129750816667
+   },
+   "20657259": {
+    "reassigned": 0.06125773712054069,
+    "filled": 0.0
+   },
+   "20666197": {
+    "reassigned": 0.059395380512686335,
+    "filled": 6.986649611887203e-06
+   },
+   "20671799": {
+    "reassigned": 0.02919306390127488,
+    "filled": 0.0
+   },
+   "20679511": {
+    "reassigned": 0.06585612115027185,
+    "filled": 0.0
+   },
+   "20679574": {
+    "reassigned": 0.04960015365817004,
+    "filled": 0.0
+   },
+   "20679972": {
+    "reassigned": 0.05695959605500012,
+    "filled": 0.0
+   },
+   "20680532": {
+    "reassigned": 0.14348230708761958,
+    "filled": 0.0
+   },
+   "20681399": {
+    "reassigned": 0.07892266490673945,
+    "filled": 0.0
+   },
+   "20681412": {
+    "reassigned": 0.024668441020785508,
+    "filled": 0.0
+   },
+   "20681925": {
+    "reassigned": 0.019833288688822434,
+    "filled": 0.0
+   },
+   "20682068": {
+    "reassigned": 0.023011553797405732,
+    "filled": 0.0
+   },
+   "20682231": {
+    "reassigned": 0.05372989068815138,
+    "filled": 0.0
+   },
+   "20682949": {
+    "reassigned": 0.012993895273492987,
+    "filled": 0.0
+   },
+   "20684612": {
+    "reassigned": 0.016025130502191866,
+    "filled": 3.242516164593779e-05
+   },
+   "20684826": {
+    "reassigned": 0.0,
+    "filled": 0.0
+   },
+   "20688495": {
+    "reassigned": 0.1187213846696608,
+    "filled": 0.0
+   },
+   "20688755": {
+    "reassigned": 0.0022137432427340666,
+    "filled": 0.0
+   },
+   "20688801": {
+    "reassigned": 0.018204504731814147,
+    "filled": 0.0017209278453893923
+   },
+   "20689577": {
+    "reassigned": 0.00016521212893108215,
+    "filled": 0.0
+   },
+   "20690687": {
+    "reassigned": 0.048345171858399746,
+    "filled": 0.0
+   },
+   "20692476": {
+    "reassigned": 0.04405847766781103,
+    "filled": 0.0002119427571211062
+   },
+   "20700341": {
+    "reassigned": 0.08814929003733837,
+    "filled": 0.0
+   }
+  }
+ },
+ "gates": {
+  "limits": {
+   "area_rel": 0.005,
+   "recall_min": 0.98,
+   "commission_max": 0.03,
+   "scope": "every set A and set B mouth; no overlap within set A or within set B; set C-only mouths flagged"
+  },
+  "summary": {
+   "set A": {
+    "n": 59,
+    "area_ratio_min": 1.0003492328128623,
+    "area_ratio_max": 1.0033468714327956,
+    "recall_min": 0.9871888332021703,
+    "commission_max": 0.01983497738146722,
+    "commission_raw_max": 0.01983497738146722,
+    "unresolved_max": 0.0,
+    "anchor_rules": {
+     "id_exact": 51,
+     "id_split": 8
+    },
+    "n_with_added_lake_units": 2
+   },
+   "set B": {
+    "n": 63,
+    "area_ratio_min": 1.0000322849824643,
+    "area_ratio_max": 1.0038928335414379,
+    "recall_min": 0.9871888332021703,
+    "commission_max": 0.01983497738146722,
+    "commission_raw_max": 0.062188545511537026,
+    "unresolved_max": 0.062188545511537026,
+    "anchor_rules": {
+     "id_exact": 53,
+     "id_split": 10
+    },
+    "n_with_added_lake_units": 2
+   },
+   "set C": {
+    "n": 77,
+    "area_ratio_min": 1.0000322849824643,
+    "area_ratio_max": 1.1273018557148344,
+    "recall_min": 0.8259587020648969,
+    "commission_max": 0.01983497738146722,
+    "commission_raw_max": 0.8169390527099856,
+    "unresolved_max": 0.8169390527099856,
+    "anchor_rules": {
+     "id_exact": 60,
+     "id_split": 17
+    },
+    "n_with_added_lake_units": 5
+   }
+  },
+  "overlaps": {
+   "set A": {},
+   "set B": {},
+   "set C": {
+    "20559303-20559574": 4167
+   }
+  },
+  "all_passed": true
+ },
+ "covariate_summaries_by_sea": {
+  "set A": {
+   "Black Sea": {
+    "f_D": {
+     "n": 28,
+     "median": 0.01333878295050701,
+     "q25": 0.0,
+     "q75": 0.2748376938728495,
+     "min": 0.0,
+     "max": 0.5208466257808836,
+     "n_ge_0p05": 12
+    },
+    "f_dry": {
+     "n": 28,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.6189072250776686,
+     "n_ge_0p05": 5
+    },
+    "f_shallow": {
+     "n": 28,
+     "median": 0.01333878295050701,
+     "q25": 0.0,
+     "q75": 0.2748376938728495,
+     "min": 0.0,
+     "max": 0.5208466257808836,
+     "n_ge_0p05": 12
+    },
+    "lake_share": {
+     "n": 28,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n_ge_0p05": 0
+    },
+    "slope_mean_deg": {
+     "n": 28,
+     "median": 10.034452150887777,
+     "q25": 7.032707321772335,
+     "q75": 13.409744504313057,
+     "min": 2.3379711897540125,
+     "max": 18.296571671526205,
+     "n_ge_0p05": 28
+    },
+    "f_fine_era5": {
+     "n": 28,
+     "median": 0.9962268748536205,
+     "q25": 0.517547722756666,
+     "q75": 1.0,
+     "min": 0.0,
+     "max": 1.0,
+     "n_ge_0p05": 24
+    }
+   },
+   "Marmara": {
+    "f_D": {
+     "n": 5,
+     "median": 0.1029574110412311,
+     "q25": 0.0,
+     "q75": 0.12464655909244006,
+     "min": 0.0,
+     "max": 0.36553095844999944,
+     "n_ge_0p05": 3
+    },
+    "f_dry": {
+     "n": 5,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n_ge_0p05": 0
+    },
+    "f_shallow": {
+     "n": 5,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.06651908605207951,
+     "min": 0.0,
+     "max": 0.36553095844999944,
+     "n_ge_0p05": 2
+    },
+    "lake_share": {
+     "n": 5,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.012629465824727716,
+     "min": 0.0,
+     "max": 0.1836842817916098,
+     "n_ge_0p05": 1
+    },
+    "slope_mean_deg": {
+     "n": 5,
+     "median": 5.43558235466477,
+     "q25": 4.314962365846807,
+     "q75": 5.56553239308882,
+     "min": 2.4786485842342536,
+     "max": 5.837863980020184,
+     "n_ge_0p05": 5
+    },
+    "f_fine_era5": {
+     "n": 5,
+     "median": 0.09833939189967317,
+     "q25": 0.0,
+     "q75": 0.20555291942895287,
+     "min": 0.0,
+     "max": 1.0,
+     "n_ge_0p05": 3
+    }
+   },
+   "Aegean": {
+    "f_D": {
+     "n": 10,
+     "median": 0.17738541287853687,
+     "q25": 0.052464525404455606,
+     "q75": 0.3267741309692669,
+     "min": 0.0,
+     "max": 0.8098105072692221,
+     "n_ge_0p05": 7
+    },
+    "f_dry": {
+     "n": 10,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.020260919473013766,
+     "n_ge_0p05": 0
+    },
+    "f_shallow": {
+     "n": 10,
+     "median": 0.17738541287853687,
+     "q25": 0.005806947927084186,
+     "q75": 0.3267741309692669,
+     "min": 0.0,
+     "max": 0.8098105072692221,
+     "n_ge_0p05": 6
+    },
+    "lake_share": {
+     "n": 10,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n_ge_0p05": 0
+    },
+    "slope_mean_deg": {
+     "n": 10,
+     "median": 5.261909058824232,
+     "q25": 4.863452870315505,
+     "q75": 5.946007278567787,
+     "min": 3.4674348760184452,
+     "max": 7.17422362544743,
+     "n_ge_0p05": 10
+    },
+    "f_fine_era5": {
+     "n": 10,
+     "median": 0.06283169368225637,
+     "q25": 0.0,
+     "q75": 0.15045491993951948,
+     "min": 0.0,
+     "max": 1.0,
+     "n_ge_0p05": 5
+    }
+   },
+   "Mediterranean": {
+    "f_D": {
+     "n": 16,
+     "median": 0.6439206784135494,
+     "q25": 0.4040860605159616,
+     "q75": 0.9475647175250094,
+     "min": 0.22409429859274993,
+     "max": 1.0,
+     "n_ge_0p05": 16
+    },
+    "f_dry": {
+     "n": 16,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.010274530117545397,
+     "min": 0.0,
+     "max": 0.26996243638152184,
+     "n_ge_0p05": 3
+    },
+    "f_shallow": {
+     "n": 16,
+     "median": 0.5513166015355296,
+     "q25": 0.4040860605159616,
+     "q75": 0.914665139123354,
+     "min": 0.22409429859274993,
+     "max": 0.9998347878710689,
+     "n_ge_0p05": 16
+    },
+    "lake_share": {
+     "n": 16,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.07780268709543638,
+     "n_ge_0p05": 1
+    },
+    "slope_mean_deg": {
+     "n": 16,
+     "median": 8.508240663057654,
+     "q25": 7.411669111706774,
+     "q75": 10.387027343397218,
+     "min": 3.5234577459179577,
+     "max": 13.538909673285119,
+     "n_ge_0p05": 16
+    },
+    "f_fine_era5": {
+     "n": 16,
+     "median": 0.03289595486305794,
+     "q25": 0.0,
+     "q75": 0.23474130397997517,
+     "min": 0.0,
+     "max": 0.5616449279982811,
+     "n_ge_0p05": 7
+    }
+   },
+   "all": {
+    "f_D": {
+     "n": 59,
+     "median": 0.18215819744868467,
+     "q25": 0.0,
+     "q75": 0.4212541064047757,
+     "min": 0.0,
+     "max": 1.0,
+     "n_ge_0p05": 38
+    },
+    "f_dry": {
+     "n": 59,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.6189072250776686,
+     "n_ge_0p05": 8
+    },
+    "f_shallow": {
+     "n": 59,
+     "median": 0.18215819744868467,
+     "q25": 0.0,
+     "q75": 0.4072490181961174,
+     "min": 0.0,
+     "max": 0.9998347878710689,
+     "n_ge_0p05": 36
+    },
+    "lake_share": {
+     "n": 59,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.1836842817916098,
+     "n_ge_0p05": 2
+    },
+    "slope_mean_deg": {
+     "n": 59,
+     "median": 7.502808492732415,
+     "q25": 5.581934582307607,
+     "q75": 10.445463934659593,
+     "min": 2.3379711897540125,
+     "max": 18.296571671526205,
+     "n_ge_0p05": 59
+    },
+    "f_fine_era5": {
+     "n": 59,
+     "median": 0.30967711944130216,
+     "q25": 0.005903780805545278,
+     "q75": 1.0,
+     "min": 0.0,
+     "max": 1.0,
+     "n_ge_0p05": 39
+    }
+   }
+  },
+  "set B": {
+   "Black Sea": {
+    "f_D": {
+     "n": 28,
+     "median": 0.01333878295050701,
+     "q25": 0.0,
+     "q75": 0.2748376938728495,
+     "min": 0.0,
+     "max": 0.5208466257808836,
+     "n_ge_0p05": 12
+    },
+    "f_dry": {
+     "n": 28,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.6189072250776686,
+     "n_ge_0p05": 5
+    },
+    "f_shallow": {
+     "n": 28,
+     "median": 0.01333878295050701,
+     "q25": 0.0,
+     "q75": 0.2748376938728495,
+     "min": 0.0,
+     "max": 0.5208466257808836,
+     "n_ge_0p05": 12
+    },
+    "lake_share": {
+     "n": 28,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n_ge_0p05": 0
+    },
+    "slope_mean_deg": {
+     "n": 28,
+     "median": 10.034452150887777,
+     "q25": 7.032707321772335,
+     "q75": 13.409744504313057,
+     "min": 2.3379711897540125,
+     "max": 18.296571671526205,
+     "n_ge_0p05": 28
+    },
+    "f_fine_era5": {
+     "n": 28,
+     "median": 0.9962268748536205,
+     "q25": 0.517547722756666,
+     "q75": 1.0,
+     "min": 0.0,
+     "max": 1.0,
+     "n_ge_0p05": 24
+    }
+   },
+   "Marmara": {
+    "f_D": {
+     "n": 6,
+     "median": 0.05147870552061555,
+     "q25": 0.0,
+     "q75": 0.11922427207963782,
+     "min": 0.0,
+     "max": 0.36553095844999944,
+     "n_ge_0p05": 3
+    },
+    "f_dry": {
+     "n": 6,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n_ge_0p05": 0
+    },
+    "f_shallow": {
+     "n": 6,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.049889314539059634,
+     "min": 0.0,
+     "max": 0.36553095844999944,
+     "n_ge_0p05": 2
+    },
+    "lake_share": {
+     "n": 6,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.009472099368545787,
+     "min": 0.0,
+     "max": 0.1836842817916098,
+     "n_ge_0p05": 1
+    },
+    "slope_mean_deg": {
+     "n": 6,
+     "median": 5.500557373876795,
+     "q25": 4.595117363051298,
+     "q75": 5.769781083287343,
+     "min": 2.4786485842342536,
+     "max": 6.775554272240984,
+     "n_ge_0p05": 6
+    },
+    "f_fine_era5": {
+     "n": 6,
+     "median": 0.15194615566431302,
+     "q25": 0.024584847974918292,
+     "q75": 0.568647034929676,
+     "min": 0.0,
+     "max": 1.0,
+     "n_ge_0p05": 4
+    }
+   },
+   "Aegean": {
+    "f_D": {
+     "n": 11,
+     "median": 0.18215819744868467,
+     "q25": 0.08170125910057448,
+     "q75": 0.3109125767887926,
+     "min": 0.0,
+     "max": 0.8098105072692221,
+     "n_ge_0p05": 8
+    },
+    "f_dry": {
+     "n": 11,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.020260919473013766,
+     "n_ge_0p05": 0
+    },
+    "f_shallow": {
+     "n": 11,
+     "median": 0.17261262830838908,
+     "q25": 0.0,
+     "q75": 0.3109125767887926,
+     "min": 0.0,
+     "max": 0.8098105072692221,
+     "n_ge_0p05": 6
+    },
+    "lake_share": {
+     "n": 11,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n_ge_0p05": 0
+    },
+    "slope_mean_deg": {
+     "n": 10,
+     "median": 5.261909058824232,
+     "q25": 4.863452870315505,
+     "q75": 5.946007278567787,
+     "min": 3.4674348760184452,
+     "max": 7.17422362544743,
+     "n_ge_0p05": 10
+    },
+    "f_fine_era5": {
+     "n": 11,
+     "median": 0.1045885770790372,
+     "q25": 0.0,
+     "q75": 0.45191947780918756,
+     "min": 0.0,
+     "max": 1.0,
+     "n_ge_0p05": 6
+    }
+   },
+   "Mediterranean": {
+    "f_D": {
+     "n": 18,
+     "median": 0.6045490476054236,
+     "q25": 0.39403039278332774,
+     "q75": 0.9367978071383831,
+     "min": 0.16335762469761572,
+     "max": 1.0,
+     "n_ge_0p05": 18
+    },
+    "f_dry": {
+     "n": 18,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.017357359713202528,
+     "min": 0.0,
+     "max": 0.30773336407629165,
+     "n_ge_0p05": 4
+    },
+    "f_shallow": {
+     "n": 18,
+     "median": 0.4867718681274651,
+     "q25": 0.3406732363385925,
+     "q75": 0.8975219779838384,
+     "min": 0.16335762469761572,
+     "max": 0.9998347878710689,
+     "n_ge_0p05": 18
+    },
+    "lake_share": {
+     "n": 18,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.07780268709543638,
+     "n_ge_0p05": 1
+    },
+    "slope_mean_deg": {
+     "n": 18,
+     "median": 7.778994336746479,
+     "q25": 7.229390349655494,
+     "q75": 10.324705765412764,
+     "min": 3.3039045060041965,
+     "max": 13.538909673285119,
+     "n_ge_0p05": 18
+    },
+    "f_fine_era5": {
+     "n": 18,
+     "median": 0.03289595486305794,
+     "q25": 0.0,
+     "q75": 0.3024927845464567,
+     "min": 0.0,
+     "max": 0.7598343875229048,
+     "n_ge_0p05": 8
+    }
+   },
+   "all": {
+    "f_D": {
+     "n": 63,
+     "median": 0.18215819744868467,
+     "q25": 0.0,
+     "q75": 0.4033810620566439,
+     "min": 0.0,
+     "max": 1.0,
+     "n_ge_0p05": 41
+    },
+    "f_dry": {
+     "n": 63,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.6189072250776686,
+     "n_ge_0p05": 9
+    },
+    "f_shallow": {
+     "n": 63,
+     "median": 0.1734473878823815,
+     "q25": 0.0,
+     "q75": 0.4033810620566439,
+     "min": 0.0,
+     "max": 0.9998347878710689,
+     "n_ge_0p05": 38
+    },
+    "lake_share": {
+     "n": 63,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "min": 0.0,
+     "max": 0.1836842817916098,
+     "n_ge_0p05": 2
+    },
+    "slope_mean_deg": {
+     "n": 62,
+     "median": 7.402944872414421,
+     "q25": 5.573733487698213,
+     "q75": 10.345240586599012,
+     "min": 2.3379711897540125,
+     "max": 18.296571671526205,
+     "n_ge_0p05": 62
+    },
+    "f_fine_era5": {
+     "n": 63,
+     "median": 0.3363685248296974,
+     "q25": 0.005903780805545278,
+     "q75": 0.9962268748536205,
+     "min": 0.0,
+     "max": 1.0,
+     "n_ge_0p05": 42
+    }
+   }
+  }
+ },
+ "era5_check": {
+  "spearman_f_D_vs_f_fine_era5_set_a": -0.13922809338926795,
+  "p": 0.2929453223157848,
+  "n": 59,
+  "spearman_f_shallow_vs_f_fine_era5_set_a": -0.1612875347916685,
+  "cells_changed_2023": 10,
+  "classes": "ERA5 slt 1 coarse, 2 medium, 3 medium fine, 4 fine, 5 very fine, 6 organic, 7 tropical organic; 0 sea",
+  "note": "ECMWF derives the ERA5 soil type from the texture of the FAO/UNESCO DSMW (reference to verify); an external consistency check of the DSMW classes, not a covariate"
+ },
+ "terrain": {
+  "source": "<P2_ROOT>/data/landmask/gebco_2026_n48.678_s33.64_w23.741_e45.92.nc",
+  "sha256": "91c3bc62939955472ed1bc2586c864c65a9e1eb86283eb7efd5dd80d41607938",
+  "method": "central differences on the WGS84 ellipsoid (meridional radius M and prime vertical radius N), land cells elevation >= 0, cell-area weights over the catchment mask"
+ },
+ "inputs": {
+  "manifest": "<P2_ROOT>/data/soil/MANIFEST.csv",
+  "files": {
+   "<P2_ROOT>/data/soil/dsmw/DSMW_soil_equirect_16384x8192.tif": {
+    "sha256": "301c9915957868cb35a47a48581fcb3e0164be69407bd355ab61a16956f0d79e",
+    "bytes": 3415963
+   },
+   "<P2_ROOT>/data/soil/dsmw/dsmw_legend.json": {
+    "sha256": "3c1a4ef3b187a58bf600abcc91a87c42c5f79aba6dd0dee94b9e32fd53325eb3",
+    "bytes": 18047
+   },
+   "<P2_ROOT>/data/soil/dsmw/SoilMap_hires.zip": {
+    "sha256": "2c1429b79c1d2c004f168c614578dfc1e51a58ad2c21af151b100b313ab6236c",
+    "bytes": 28595456
+   },
+   "<P2_ROOT>/data/soil/hydrobasins/hybas_lake_eu_lev01-12_v1c.zip": {
+    "sha256": "771149ddab61d1335a7c11d9c56a7b2f7f92c90876e5339a425851bd8df9a54f",
+    "bytes": 408142886
+   },
+   "<P2_ROOT>/data/soil/hydrobasins/hybas_lake_eu_lev01-12_v1c.zip::hybas_lake_eu_lev12_v1c.shp": {
+    "sha256": "2dfc72185cae5a3cc3324db10d35bb176f6133e7bebcd84b480abd8559dfffca",
+    "bytes": 208987212
+   },
+   "<P2_ROOT>/data/soil/hydrobasins/hybas_lake_eu_lev01-12_v1c.zip::hybas_lake_eu_lev12_v1c.shx": {
+    "sha256": "b607c313d098b922fbf764331174341aff0997fcf5785e6550e907fa120152d7",
+    "bytes": 1332596
+   },
+   "<P2_ROOT>/data/soil/hydrobasins/hybas_lake_eu_lev01-12_v1c.zip::hybas_lake_eu_lev12_v1c.dbf": {
+    "sha256": "3d93900aa8fa52ca3d8f3787bf4dd19153613259a1f9093b26596ef3104dc4d5",
+    "bytes": 23152632
+   },
+   "<P2_ROOT>/data/soil/hydrobasins/hybas_lake_eu_lev01-12_v1c.zip::hybas_lake_eu_lev12_v1c.prj": {
+    "sha256": "514d90b133d45328d2d8a70e74c01e5cddc18196b90fff7cf818f0f381a11673",
+    "bytes": 219
+   },
+   "<P2_ROOT>/data/soil/paper1/reach_table.npz": {
+    "sha256": "9571611854313d697b3e9965bacb1ffb11a16b90a367c490bb91d6443cac9f57",
+    "bytes": 3929616
+   },
+   "<P2_ROOT>/data/soil/era5_slt/era5_slt_v1.npz": {
+    "sha256": "950879ae807b48030397c77b8ea300d5c9e26e1dbc08f038ecd9f55f85966df8",
+    "bytes": 4600
+   }
+  },
+  "master": {
+   "path": "<P2_ROOT>/tables/p2_outlets_master_v4.csv",
+   "sha256": "afc8d05dc8444df58c07b03f3f49d8b36141b5fcda851da9c5cdf2cb073f5539"
+  },
+  "gebco": {
+   "path": "<P2_ROOT>/data/landmask/gebco_2026_n48.678_s33.64_w23.741_e45.92.nc",
+   "sha256": "91c3bc62939955472ed1bc2586c864c65a9e1eb86283eb7efd5dd80d41607938"
+  }
+ },
+ "dsmw_tags": {
+  "SOURCE": "FAO-UNESCO DSMW, NRLL Nov 2007 poster (Mollweide), reprojected to WGS84 geographic",
+  "TITLE": "FAO-UNESCO Digital Soil Map of the World",
+  "AREA_OR_POINT": "Area"
+ },
+ "hydrobasins_prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433],METADATA[\"World\",-180.0,-90.0,180.0,90.0,0.0,0.0174532925199433,0.0,1262]]",
+ "runtime_s": 15.4,
+ "python": "3.14.7",
+ "numpy": "2.5.2",
+ "pandas": "3.0.5"
+}

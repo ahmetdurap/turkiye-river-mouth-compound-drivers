@@ -1,0 +1,362 @@
+{
+ "created": "2026-09-11 11:21:36",
+ "script": "code/74_p2_gesla_gauges.py",
+ "task": "P1c",
+ "trial": false,
+ "g0": {
+  "date": "2026-09-11",
+  "spec": "design_spec_paper2_2026-09-11_r3.md",
+  "decisions": "D1 to D21 accepted as proposed (section 9)",
+  "schedule_D9": "P0 and P1 run now; P2 onward only after the author reports that companion reconstruction has been submitted"
+ },
+ "scope": "every GESLA file of the DAO extraction folder; the DAO surge skill is quoted, not recomputed; no download (D7)",
+ "rules": {
+  "valid_hourly": "use flag 1 and -9 < level < 99 m",
+  "valid_day": "at least 12 valid hourly values",
+  "dao_min_hours": 8760,
+  "dao_min_paired_days": 300,
+  "dao_point_metric": "hypot((lon_point - lon) cos 40 deg, lat_point - lat)",
+  "distances": "haversine with the Earth diameter of scripts 67 and 68",
+  "radius_km": 25.0,
+  "w1": [
+   "1981-09-01",
+   "2024-08-31"
+  ],
+  "dao_skill": "Pearson r and Kendall tau between the GTSM daily maximum surge at the station of the nearest DAO point and the GESLA daily maximum non-tidal residual (harmonic regression on the whole record with M2 S2 N2 K2 K1 O1 P1 Q1, annual and semi-annual terms and a mean), over the days held by both series in 2006 to 2024 (surge_gtsm_v2.py)"
+ },
+ "inputs": {
+  "gesla_folder": "<EXTERNAL_ROOT>/Coastal Flooding/gesla_turkey",
+  "gesla41_zip": "<EXTERNAL_ROOT>/Coastal Flooding/GESLA4.1_ALL.zip",
+  "dao_gesla_json": "<EXTERNAL_ROOT>/Coastal Flooding/outputs/dao/surge_gesla_v2.json",
+  "dao_gesla_npz": "<EXTERNAL_ROOT>/Coastal Flooding/outputs/dao/surge_gesla_v2.npz",
+  "dao_run_log": "<EXTERNAL_ROOT>/Coastal Flooding/outputs/dao/run_final_gesla.txt",
+  "dao_surge_gtsm_json": "<EXTERNAL_ROOT>/Coastal Flooding/outputs/dao/surge_gtsm_v2.json",
+  "dao_paired_series": "<EXTERNAL_ROOT>/Coastal Flooding/outputs/dao/paired_coastal_series.npz",
+  "dao_gtsm_at_points": "<EXTERNAL_ROOT>/Coastal Flooding/outputs/dao/gtsm_at_points.npz",
+  "gtsm_coordinates": "<P2_ROOT>/data/gtsm/twl_dmax_1980.zip (reanalysis_waterlevel_dailymax_1980_01_v3.nc)",
+  "cache67": "<P2_ROOT>/cache/gtsm_mouth_stations_daily_1980_2024.npz",
+  "master_table": "<P2_ROOT>/tables/p2_outlets_master_v1.csv"
+ },
+ "outputs": {
+  "csv": "<P2_ROOT>/tables/p2_gesla_gauges_v1.csv",
+  "meta": "<P2_ROOT>/tables/p2_gesla_gauges_v1_meta.json",
+  "log": "<P2_ROOT>/logs/74_p2_gesla_gauges.log"
+ },
+ "counts": {
+  "files": 18,
+  "in_dao_extraction": 15,
+  "skipped_by_dao": [
+   "antalya-ant-tur-eseas",
+   "bodrum-bod-tur-cmems",
+   "iskenderun-isk-tur-cmems"
+  ],
+  "within_25km_of_set_a": 9,
+  "listed_spec_5_3": 8,
+  "listed_with_dao_skill": 8
+ },
+ "checks": {
+  "gesla41_archive": {
+   "turkish_members": [
+    "antalya-ant-tur-cmems",
+    "antalya-ant-tur-eseas",
+    "bodrum-bod-tur-cmems",
+    "bozyazi-boz-tur-cmems",
+    "ioc_amas-ioc-tur-cmems",
+    "ioc_erdek-ioc-tur-cmems",
+    "ioc_igne-ioc-tur-cmems",
+    "ioc_ista-ioc-tur-cmems",
+    "ioc_maer-ioc-tur-cmems",
+    "ioc_sams-ioc-tur-cmems",
+    "ioc_sile-ioc-tur-cmems",
+    "ioc_sino-ioc-tur-cmems",
+    "ioc_trab-ioc-tur-cmems",
+    "ioc_yalo-ioc-tur-cmems",
+    "iskenderun-isk-tur-cmems",
+    "marmaris-mar-tur-cmems",
+    "mentes-men-tur-cmems",
+    "tasucu-tas-tur-cmems"
+   ],
+   "same_names_as_folder": true,
+   "all_folder_files_identical_to_archive_members": true
+  },
+  "dao_extraction_consistency": [
+   {
+    "gauge": "antalya-ant-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "bozyazi-boz-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "ioc_amas-ioc-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "ioc_erdek-ioc-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "ioc_igne-ioc-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "ioc_ista-ioc-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "ioc_maer-ioc-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "ioc_sams-ioc-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "ioc_sile-ioc-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "ioc_sino-ioc-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "ioc_trab-ioc-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "ioc_yalo-ioc-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "marmaris-mar-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "mentes-men-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   },
+   {
+    "gauge": "tasucu-tas-tur-cmems",
+    "json_n_hours_equals_parse": true,
+    "json_n_days_equals_replicated_paired_days": true,
+    "npz_daily_days_equals_json_n_days": true,
+    "json_span_equals_first_last_valid_day": true,
+    "json_lat_lon_equal_header": true,
+    "skill_n_le_json_n_days": true
+   }
+  ],
+  "dao_extraction_inconsistent_gauges": [],
+  "dao_skip_reasons_agree_with_run_log": {
+   "antalya-ant-tur-eseas": "too few paired days (0)",
+   "bodrum-bod-tur-cmems": "too short (7995 h), skipped",
+   "iskenderun-isk-tur-cmems": "too short (3775 h), skipped"
+  },
+  "spec_5_3": {
+   "kept_gauges": 15,
+   "daily_record_years_min_max": [
+    1.3,
+    5.39
+   ],
+   "spec_statement_years": "1.3 to 5.4",
+   "gauges_starting_2019_11_27_to_2021_01_18": 13,
+   "spec_statement_start": "13 of 15 gauges start between 27 November 2019 and 18 January 2021",
+   "two_longest": [
+    {
+     "gesla_file": "ioc_sino-ioc-tur-cmems",
+     "site_name": "IOC_sino",
+     "lat": "42.016666",
+     "lon": "35.150002",
+     "sea_r2": "Black Sea",
+     "dao_n_days": 1967
+    },
+    {
+     "gesla_file": "ioc_maer-ioc-tur-cmems",
+     "site_name": "IOC_maer",
+     "lat": "40.969002",
+     "lon": "27.962200",
+     "sea_r2": "Marmara",
+     "dao_n_days": 1900
+    }
+   ],
+   "spec_statement_longest": "only Mersin (1,900 days) and Sinop (1,967 days) approach 5 years",
+   "max_valid_years_1980_2024_any_file": 5.39,
+   "gauges_with_10_or_more_valid_years_1980_2024": 0,
+   "listed_spec_5_3": [
+    "antalya-ant-tur-cmems",
+    "ioc_amas-ioc-tur-cmems",
+    "ioc_erdek-ioc-tur-cmems",
+    "ioc_ista-ioc-tur-cmems",
+    "ioc_sams-ioc-tur-cmems",
+    "ioc_trab-ioc-tur-cmems",
+    "mentes-men-tur-cmems",
+    "tasucu-tas-tur-cmems"
+   ],
+   "within_25km_of_set_a_but_no_1980_2024_days": [
+    "antalya-ant-tur-eseas"
+   ],
+   "gauge_with_1900_days": {
+    "gesla_file": "ioc_maer-ioc-tur-cmems",
+    "site_name": "IOC_maer",
+    "lat": "40.969002",
+    "lon": "27.962200",
+    "sea_r2": "Marmara"
+   }
+  }
+ },
+ "columns": {
+  "gesla_file": "file name in Coastal Flooding/gesla_turkey (GESLA-4 naming)",
+  "site_name": "header SITE NAME",
+  "site_code": "header SITE CODE",
+  "country": "header COUNTRY",
+  "contributor": "header CONTRIBUTOR",
+  "originator": "header ORGINATOR (spelling of the GESLA header)",
+  "lat": "header LATITUDE (degrees north)",
+  "lon": "header LONGITUDE (degrees east)",
+  "sea_r2": "r2 sea label of the gauge (spec 2.4 rule)",
+  "header_start": "header START DATE/TIME",
+  "header_end": "header END DATE/TIME",
+  "header_number_of_years": "header NUMBER OF YEARS",
+  "datum_information": "header DATUM INFORMATION",
+  "instrument": "header INSTRUMENT",
+  "gauge_type": "header GAUGE TYPE",
+  "overall_record_quality": "header OVERALL RECORD QUALITY",
+  "n_data_rows": "data rows in the file",
+  "n_valid_hourly": "rows with use flag 1 and level between -9 and 99 m (DAO parse rule)",
+  "first_valid_time": "first valid time (UTC, time zone hours 0)",
+  "last_valid_time": "last valid time",
+  "valid_span_years": "last minus first valid time (years of 365.25 days)",
+  "n_valid_days": "days with at least 12 valid hourly values (DAO daily rule), whole record",
+  "valid_days_years": "n_valid_days / 365.25",
+  "first_valid_day": "first valid day",
+  "last_valid_day": "last valid day",
+  "n_valid_days_1980_2024": "valid days inside the GTSM period 1980-01-01 to 2024-12-31",
+  "valid_years_1980_2024": "n_valid_days_1980_2024 / 365.25",
+  "n_valid_days_w1": "valid days inside W1 (1981-09-01 to 2024-08-31)",
+  "in_dao_extraction": "1 if surge_gesla_v2.json holds the gauge",
+  "dao_skip_reason_replicated": "reason the DAO rules skip the gauge (replicated here)",
+  "dao_run_log_text": "the DAO run log line for the gauge (run_final_gesla.txt)",
+  "dao_paired_days_replicated": "valid days paired with the DAO series (day in paired_coastal_series and finite rain and wave at the DAO point)",
+  "dao_n_hours": "surge_gesla_v2.json n_hours",
+  "dao_n_days": "surge_gesla_v2.json n_days (daily residuals paired with the DAO series)",
+  "dao_span_start": "surge_gesla_v2.json span start",
+  "dao_span_end": "surge_gesla_v2.json span end",
+  "dao_daily_first_day": "first day of the stored daily residuals (surge_gesla_v2.npz)",
+  "dao_daily_last_day": "last day",
+  "dao_basin": "DAO basin label of the nearest DAO point",
+  "dao_ntr_p99_m": "surge_gesla_v2.json ntr_p99 (m): 99th percentile of the daily maximum non-tidal residual",
+  "dao_ntr_max_m": "surge_gesla_v2.json ntr_max (m)",
+  "dao_skill_n_days": "surge_gtsm_v2.json gesla_check n: days with both GTSM surge and GESLA residual",
+  "dao_skill_pearson_r": "surge_gtsm_v2.json gesla_check pearson_r: GTSM daily maximum surge at dao_gtsm_station against the GESLA daily maximum residual",
+  "dao_skill_kendall_tau": "surge_gtsm_v2.json gesla_check tau",
+  "dao_point_index": "nearest of the 99 DAO points by the DAO planar metric (longitude scaled by cos 40 degrees)",
+  "dao_point_lon": "its longitude",
+  "dao_point_lat": "its latitude",
+  "dao_point_km": "gauge to DAO point (km)",
+  "dao_gtsm_station": "GTSM station of that DAO point (gtsm_at_points.npz; 0-based netCDF index)",
+  "dao_gtsm_station_km": "gauge to that station (km)",
+  "nearest_mouth_hyriv": "nearest set C mouth",
+  "nearest_mouth_name": "its basin name",
+  "nearest_mouth_km": "gauge to that mouth (km)",
+  "nearest_mouth_set_a_pre_g1": "1 if that mouth is in set A before G1",
+  "nearest_mouth_in_turkiye": "1 if that mouth is in Türkiye",
+  "nearest_set_a_mouth_hyriv": "nearest set-A mouth",
+  "nearest_set_a_mouth_name": "its basin name",
+  "nearest_set_a_mouth_km": "gauge to that mouth (km)",
+  "nearest_set_a_mouth_sea_r2": "its r2 sea label",
+  "gauge_and_nearest_set_a_mouth_same_sea_r2": "1 if gauge and that mouth share the r2 label",
+  "n_set_a_mouths_within_25km": "set-A mouths within 25 km of the gauge",
+  "set_a_mouths_within_25km": "those mouths as hyriv:km, nearest first",
+  "within_25km_of_set_a": "1 if at least one set-A mouth lies within 25 km",
+  "p1_station_of_nearest_set_a_mouth": "P1 station of the nearest set-A mouth (the paired station for P4 surge skill)",
+  "gauge_to_that_p1_station_km": "gauge to that P1 station (km)",
+  "dao_gtsm_station_equals_that_p1_station": "1 if the DAO skill station is that P1 station",
+  "nearest_gtsm_station": "nearest of all 43,119 GTSM stations to the gauge",
+  "nearest_gtsm_station_lon": "its longitude",
+  "nearest_gtsm_station_lat": "its latitude",
+  "nearest_gtsm_station_km": "gauge to that station (km)",
+  "nearest_gtsm_station_sea_r2": "its r2 sea label",
+  "nearest_gtsm_station_in_cache67": "1 if it is one of the 379 cached stations",
+  "listed_spec_5_3": "1 if within 25 km of a set-A mouth and with valid days in 1980 to 2024 (the spec 5.3 list)"
+ },
+ "notes": [
+  "Station numbers are 0-based netCDF station indices (convention of the script 67 cache and master table v1).",
+  "Distances are straight (haversine); no water-path or water-body check is applied between gauges, mouths and stations.",
+  "The DAO skill station is chosen through the DAO points and is not always the station nearest to the gauge or the P1 station of a mouth.",
+  "No joint statistic is computed: the records on disk are far shorter than the 10 years spec 5.3 requires.",
+  "Numbers in the csv have no thousands separators, so the file stays machine-readable.",
+  "No P2 or later analysis is run (schedule D9).",
+  "Spec r3 5.3 names the 1,900-day gauge Mersin; the file with 1,900 DAO days is ioc_maer-ioc-tur-cmems (site name IOC_maer, 40.969002 N, 27.962200 E, r2 label Marmara), not a Mediterranean gauge."
+ ],
+ "runtime_s": 0.6
+}

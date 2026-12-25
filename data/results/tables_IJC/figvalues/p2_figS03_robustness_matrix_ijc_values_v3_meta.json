@@ -1,0 +1,533 @@
+{
+ "created": "2026-09-26 11:51:38",
+ "script": "102_p2_ijc_figS03_robustness_matrix.py",
+ "figure": "figS03_robustness_matrix_ijc",
+ "version": 3,
+ "journal": "journal (journal layout)",
+ "scope": "robustness matrix of the sensitivity grid of spec 4.8: every drawn cell (configuration x statistic x scope) with the table numbers, the drawn quantity x = change against S00 / materiality threshold, its colour class, the recomputed verdict and the marker; absent rows with their grey text",
+ "gate": "real P2 sensitivity table of driver 79 completed by driver 80 (P3) (after the real P2 run)",
+ "definitions": {
+  "row_index": "row of the matrix from the top (0 = S01); rows follow p2lib.runner.sensitivity_grid grouped by factor",
+  "config_id": "configuration of the sensitivity grid (spec 4.8; code p2lib.runner.sensitivity_grid)",
+  "factor": "factor of the grid (code label)",
+  "factor_drawn": "factor group drawn (the code factors 'sea labels' and 'Marmara' form the one group 'sea labels', drawn 'Sea labels and Marmara', as the one row of spec 4.8)",
+  "level": "level of the grid (code label; the figure may show a shorter label)",
+  "level_drawn": "level label drawn in the figure",
+  "phase": "phase of the configuration in the code (P2, P3, P2P3, H4b, derived)",
+  "row_state": "values (at least one statistic group has rows) or absent (no row of the configuration in the table)",
+  "row_text": "grey text drawn across the matrix for an absent row (reader wording; a skipped configuration keeps the table reason in row_reason_table)",
+  "row_reason_table": "rule text of the skipped row of the table (statistic 'all', scope 'all'), empty otherwise",
+  "row_reason_key": "why an absent row has no cells (v3): skipped (skip row of the table), H4b, headline_ht, p3_pending (before P3), switch_unavailable (p2lib.runner.switch_available false: no data set registered), p3_not_requested (a P3 configuration not in meta p3_sensitivities.requested of the input), derived_no_value (an amplification-pair row of the derived loop of driver 80 absent while another row of that loop is present: no scope with a mouth free of the extrapolation flag), derived_headline_flagged (v4: counted in the jrp table, the level is evaluated at the headline rivers only and all of them carry the extrapolation flag), synthetic, missing",
+  "row_reason_evidence": "code, meta or jrp table evidence behind row_reason_key (v3, v4), empty for the other keys",
+  "B_row": "B drawn in the left column: B_used of the P2 rows drawn (the BOOT count of the configuration run; a rerun row replaces its screen row), else of the P3 rows; v4: for the derived rows of the S00 run (S32, S33, S34) the replicates behind their interval instead (B_row_source); the replicates behind each interval are B_interval",
+  "B_row_table": "v4, derived rows only: B_used of the table (driver 80 writes min(B_secondary, BOOT) for every derived row), replaced in the drawing by B_row",
+  "B_row_source": "v4, derived rows only: where B_row comes from (meta B_counts_applied and levers_applied of the jrp table)",
+  "B_interval": "v4: bootstrap replicates with a value behind the interval of the cell: B_common, except the (Q, S) pair of S32, computed only in replicates b < B_secondary (B_common counts the replicate array length, NaN replicates included)",
+  "n_mouths_primary": "v4, median_A_null cells: mouths behind the S00 median of the scope (jrp table: primary pair, sample combined, 1-year level, A_null finite and above 0, extrapolation_flag 0; the rule of driver 80 median_logA)",
+  "n_mouths_sensitivity": "v4, median_A_null cells of the derived rows (S32, S33, S34): mouths behind the median of the configuration, counted in the same way at its pair and level; empty for S10, S11, S29 and S30, whose own runs write no mouth-level table",
+  "paired": "1 when the configuration has the primary window and resampling unit (p2lib.runner.PRIMARY; the code pairs the bootstrap replicates), 0 otherwise (unpaired interval, asterisk after the id)",
+  "group": "statistic of column 'statistic' of p2_sensitivity_v1.csv: pooled_E (against the N1-kind null), pooled_E_storm (against the N3-kind null), pooled_tau_adj, bh_share_N1, bh_share_N3, median_A_null (P3)",
+  "scope": "scope of the table (Black Sea, Marmara, Aegean, Mediterranean, national); scope_display the house name drawn (national drawn as 'All seas', last, as in Tables 2 and 3)",
+  "cell_state": "computed (a number), no_value (group computed but no row or number for the scope), not_computed (no row of the group for the configuration)",
+  "primary": "sea summary of S00 (column primary)",
+  "sensitivity": "sea summary of the configuration (column sensitivity)",
+  "diff": "sensitivity minus primary, linear (column diff)",
+  "diff_lo": "lower bound of the 90 % water-year bootstrap interval (column diff_lo); of log(sensitivity / primary) for pooled_E, pooled_E_storm and median_A_null (diff_scale log ratio), of the difference for pooled_tau_adj, empty for the shares",
+  "diff_hi": "upper bound, as diff_lo",
+  "threshold": "materiality threshold of spec 4.8 in the units of diff: 0.20 |primary| (ratio statistics), 0.05 (adjusted tau), 0.10 (shares; the code adds a tolerance of 1e-9)",
+  "x": "drawn quantity: diff / threshold (change against S00 as a multiple of the threshold)",
+  "colour_class": "0 to 6: x < -2, -2 to -1, -1 to -0.5, |x| <= 0.5, 0.5 to 1, 1 to 2, x > 2 (upper bounds inclusive in |x|)",
+  "colour_hex": "fill of the cell (Scientific colour map vik, 7 classes)",
+  "excludes_zero": "1 when diff_lo > 0 or diff_hi < 0 (not defined for the shares)",
+  "exceeds_threshold": "1 when |diff| > threshold",
+  "material_table": "column material of the table",
+  "material_recomputed": "the rule of spec 4.8 recomputed here (must equal)",
+  "marker": "material (black dot), interval (open ring: interval excludes 0, change within the threshold) or none",
+  "rerun": "rerun flag of the row drawn (1: full-B rerun replacing the screen)",
+  "B_used": "column B_used of the row drawn (BOOT count of the configuration run)",
+  "B_common": "column B_common of the row drawn: bootstrap replicates behind the interval, common to S00 and the configuration (min of the two replicate arrays; pooled adjusted tau uses at most B_secondary replicates; empty for the shares, which have no interval)",
+  "null_kind": "null family of the row (N1, N2, N3, N3b; empty for tau and median_A_null)",
+  "n3_variant": "N3 reading of the configuration (per_replicate, per_water_year for S42)",
+  "rule": "rule text of the table",
+  "source": "p2 (driver 79 rows) or p3 (driver 80 median_A_null rows)",
+  "col_index": "column of the matrix from the left (0 based)",
+  "x_cm, y_cm": "lower left corner of the cell in the figure (cm from the lower left corner)"
+ },
+ "inputs": {
+  "sensitivity_table": {
+   "path": "<P2_ROOT>/tables/p2_sensitivity_v1_r2.csv",
+   "bytes": 388651,
+   "mtime": "2026-09-26 11:09:42",
+   "sha256": "3c6a5e2ffb5ab109f74055f085781d7fb92c463e2b19a822876637be4a41ba11"
+  },
+  "outlet_master": {
+   "path": "<P2_ROOT>/tables/p2_outlets_master_v4.csv",
+   "bytes": 47993,
+   "mtime": "2026-09-11 16:37:48",
+   "sha256": "afc8d05dc8444df58c07b03f3f49d8b36141b5fcda851da9c5cdf2cb073f5539"
+  },
+  "jrp_table": {
+   "path": "<P2_ROOT>/tables/p2_jrp_v1.csv",
+   "bytes": 1049700,
+   "mtime": "2026-09-26 11:09:41",
+   "sha256": "e293f78ce389f53515e0603c795bee5c25d4818107e28f786f50c4e7708a9f04"
+  }
+ },
+ "n_rows": 1086,
+ "columns": [
+  "row_index",
+  "config_id",
+  "factor",
+  "factor_drawn",
+  "level",
+  "level_drawn",
+  "phase",
+  "row_state",
+  "row_text",
+  "row_reason_table",
+  "row_reason_key",
+  "row_reason_evidence",
+  "B_row",
+  "B_row_table",
+  "B_row_source",
+  "paired",
+  "group",
+  "scope",
+  "scope_display",
+  "cell_state",
+  "col_index",
+  "x_cm",
+  "y_cm",
+  "primary",
+  "sensitivity",
+  "diff",
+  "diff_lo",
+  "diff_hi",
+  "diff_scale",
+  "threshold",
+  "x",
+  "colour_class",
+  "colour_hex",
+  "excludes_zero",
+  "exceeds_threshold",
+  "material_table",
+  "material_recomputed",
+  "marker",
+  "rerun",
+  "B_used",
+  "B_common",
+  "B_interval",
+  "n_mouths_primary",
+  "n_mouths_sensitivity",
+  "null_kind",
+  "n3_variant",
+  "source",
+  "rule"
+ ],
+ "csv_bytes": 354246,
+ "csv_sha256": "99ef75139a45dd0697dc94a57f1579870074d2f25b89d43248acbe295c3d7e70",
+ "spec": "design_spec_paper2_2026-09-11_r10.md: retarget section, page decision, 4.2, 4.3, 4.6, 4.8, 4.9, 6",
+ "synthetic": false,
+ "input_kind": "complete (driver 80)",
+ "thresholds": {
+  "ratio": 0.2,
+  "tau": 0.05,
+  "share": 0.1,
+  "share_tolerance": 1e-09,
+  "band_level": 0.9
+ },
+ "colour_classes": {
+  "edges": [
+   -2.0,
+   -1.0,
+   -0.5,
+   0.5,
+   1.0,
+   2.0
+  ],
+  "colours": [
+   "#022e73",
+   "#176999",
+   "#84b4cc",
+   "#ece5e0",
+   "#d8a283",
+   "#bb602d",
+   "#781806"
+  ],
+  "labels": [
+   "x < −2",
+   "−2 to −1",
+   "−1 to −0.5",
+   "−0.5 to 0.5",
+   "0.5 to 1",
+   "1 to 2",
+   "x > 2"
+  ],
+  "colormap": "vik"
+ },
+ "groups_drawn": [
+  "pooled_E",
+  "pooled_E_storm",
+  "pooled_tau_adj",
+  "bh_share_N1",
+  "bh_share_N3",
+  "median_A_null"
+ ],
+ "scopes": [
+  "Black Sea",
+  "Marmara",
+  "Aegean",
+  "Mediterranean",
+  "national"
+ ],
+ "rows": [
+  "S01",
+  "S02",
+  "S03",
+  "S04",
+  "S05",
+  "S06",
+  "S07",
+  "S08",
+  "S09",
+  "S10",
+  "S11",
+  "S12",
+  "S13",
+  "S14",
+  "S15",
+  "S16",
+  "S17",
+  "S18",
+  "S19",
+  "S20",
+  "S21",
+  "S22",
+  "S23",
+  "S24",
+  "S25",
+  "S26",
+  "S27",
+  "S28",
+  "S42",
+  "S29",
+  "S30",
+  "S31",
+  "S32",
+  "S33",
+  "S34",
+  "S35",
+  "S36",
+  "S37",
+  "S38",
+  "S39",
+  "S40",
+  "S41"
+ ],
+ "input_metas": [
+  {
+   "path": "<P2_ROOT>/tables/p2_sensitivity_v1_r2.csv",
+   "script": "code/80_p2_run_jrp.py",
+   "version": "80_p2_run_jrp v7 (25 September 2026, gate G2: plan v5 through runner v7, inner-null count 1,000 of the author)",
+   "created": "2026-09-26 11:09:42",
+   "synthetic_input": false,
+   "sensitivity_rows_complete": true,
+   "configs_included": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S10",
+    "S11",
+    "S12",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S32",
+    "S33",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S40",
+    "S41",
+    "S42"
+   ],
+   "n_rows": 1503
+  }
+ ],
+ "outlet_master": {
+  "path": "<P2_ROOT>/tables/p2_outlets_master_v4.csv",
+  "n_set_a": 59,
+  "n_glofas_set_a": 34,
+  "use": "S03 and S04 level labels and the key sentence on their mouth set against S00"
+ },
+ "b_common_by_group": {
+  "pooled_E": [
+   199,
+   1000
+  ],
+  "pooled_E_storm": [
+   199,
+   1000
+  ],
+  "pooled_tau_adj": [
+   199
+  ],
+  "bh_share_N1": [],
+  "bh_share_N3": [],
+  "median_A_null": [
+   199,
+   1000
+  ]
+ },
+ "factor_groups_drawn": [
+  "member and window",
+  "resampling unit",
+  "station",
+  "water level",
+  "threshold",
+  "lag window",
+  "declustering",
+  "joint count",
+  "seasonal adjustment",
+  "screen",
+  "null",
+  "copula",
+  "amplification pair",
+  "mouths",
+  "sea labels"
+ ],
+ "scope_order_drawn": [
+  "Black Sea",
+  "Sea of Marmara",
+  "Aegean Sea",
+  "Mediterranean Sea",
+  "All seas"
+ ],
+ "script_version": "v4 (26 September 2026, review 2: mouth counts behind the median A_null of S00, S32 and S33 in the key, replicates behind the derived rows in the B column, S34 text counted in the jrp table)",
+ "median_A_null_mouths": {
+  "source": "<P2_ROOT>/tables/p2_jrp_v1.csv",
+  "rule": "driver 80 median_logA: pair, sample combined, level, A_null finite and above 0, extrapolation_flag 0",
+  "rows": {
+   "S00": {
+    "pair": "Q_TWLd",
+    "level": "1yr",
+    "scopes": {
+     "Black Sea": {
+      "mouths_with_row": 28,
+      "mouths_used": 18,
+      "headline_rivers": 1,
+      "median": 1.219907
+     },
+     "Marmara": {
+      "mouths_with_row": 5,
+      "mouths_used": 3,
+      "headline_rivers": 0,
+      "median": 1.283469
+     },
+     "Aegean": {
+      "mouths_with_row": 10,
+      "mouths_used": 10,
+      "headline_rivers": 1,
+      "median": 1.487795
+     },
+     "Mediterranean": {
+      "mouths_with_row": 16,
+      "mouths_used": 16,
+      "headline_rivers": 1,
+      "median": 1.60504
+     },
+     "national": {
+      "mouths_with_row": 59,
+      "mouths_used": 47,
+      "headline_rivers": 3,
+      "median": 1.458284
+     }
+    }
+   },
+   "S32": {
+    "pair": "Q_S",
+    "level": "1yr",
+    "scopes": {
+     "Black Sea": {
+      "mouths_with_row": 28,
+      "mouths_used": 11,
+      "headline_rivers": 1,
+      "median": 1.19493
+     },
+     "Marmara": {
+      "mouths_with_row": 5,
+      "mouths_used": 2,
+      "headline_rivers": 0,
+      "median": 1.304783
+     },
+     "Aegean": {
+      "mouths_with_row": 10,
+      "mouths_used": 10,
+      "headline_rivers": 1,
+      "median": 1.549501
+     },
+     "Mediterranean": {
+      "mouths_with_row": 16,
+      "mouths_used": 16,
+      "headline_rivers": 1,
+      "median": 1.538559
+     },
+     "national": {
+      "mouths_with_row": 59,
+      "mouths_used": 39,
+      "headline_rivers": 3,
+      "median": 1.459749
+     }
+    }
+   },
+   "S33": {
+    "pair": "Q_TWLd",
+    "level": "2yr",
+    "scopes": {
+     "Black Sea": {
+      "mouths_with_row": 28,
+      "mouths_used": 0,
+      "headline_rivers": 1,
+      "median": null
+     },
+     "Marmara": {
+      "mouths_with_row": 5,
+      "mouths_used": 0,
+      "headline_rivers": 0,
+      "median": null
+     },
+     "Aegean": {
+      "mouths_with_row": 10,
+      "mouths_used": 5,
+      "headline_rivers": 1,
+      "median": 2.320479
+     },
+     "Mediterranean": {
+      "mouths_with_row": 16,
+      "mouths_used": 6,
+      "headline_rivers": 1,
+      "median": 1.711316
+     },
+     "national": {
+      "mouths_with_row": 59,
+      "mouths_used": 11,
+      "headline_rivers": 3,
+      "median": 1.756203
+     }
+    }
+   },
+   "S34": {
+    "pair": "Q_TWLd",
+    "level": "10yr",
+    "scopes": {
+     "Black Sea": {
+      "mouths_with_row": 1,
+      "mouths_used": 0,
+      "headline_rivers": 1,
+      "median": null
+     },
+     "Marmara": {
+      "mouths_with_row": 0,
+      "mouths_used": 0,
+      "headline_rivers": 0,
+      "median": null
+     },
+     "Aegean": {
+      "mouths_with_row": 1,
+      "mouths_used": 0,
+      "headline_rivers": 1,
+      "median": null
+     },
+     "Mediterranean": {
+      "mouths_with_row": 1,
+      "mouths_used": 0,
+      "headline_rivers": 1,
+      "median": null
+     },
+     "national": {
+      "mouths_with_row": 3,
+      "mouths_used": 0,
+      "headline_rivers": 3,
+      "median": null
+     }
+    }
+   }
+  },
+  "common_mouth_set": {
+   "S32": {
+    "n": 35,
+    "n_sensitivity": 39,
+    "n_primary": 47,
+    "primary": 1.49089,
+    "sensitivity": 1.471658,
+    "diff": -0.019232,
+    "x_common": -0.064498,
+    "x_s00_threshold": -0.06594,
+    "median_ratio": 0.966705,
+    "seas": {
+     "Mediterranean": 16,
+     "Aegean": 10,
+     "Black Sea": 8,
+     "Marmara": 1
+    }
+   },
+   "S33": {
+    "n": 11,
+    "n_sensitivity": 11,
+    "n_primary": 47,
+    "primary": 1.607507,
+    "sensitivity": 1.756203,
+    "diff": 0.148696,
+    "x_common": 0.462505,
+    "x_s00_threshold": 0.509832,
+    "median_ratio": 1.08471,
+    "seas": {
+     "Mediterranean": 6,
+     "Aegean": 5
+    }
+   },
+   "S34": null
+  },
+  "values_checked": 35
+ },
+ "derived_row_replicates": {
+  "B_boot": 1000,
+  "B_secondary": 199,
+  "lever_p3_qs_b199": "the second pair in b < 199",
+  "B_used_written": 199,
+  "drawn": {
+   "S32": {
+    "B": 199,
+    "source": "B_secondary of the S00 run: the (Q, S) pair only in replicates b < 199 (meta levers_applied p3_qs_b199 'the second pair in b < 199'); column B_common counts the replicate array, NaN replicates included"
+   },
+   "S33": {
+    "B": 1000,
+    "source": "BOOT of the S00 run (meta B_counts_applied B_boot): the primary pair in every replicate"
+   },
+   "S34": {
+    "B": 1000,
+    "source": "BOOT of the S00 run (meta B_counts_applied B_boot): the primary pair in every replicate"
+   }
+  }
+ }
+}

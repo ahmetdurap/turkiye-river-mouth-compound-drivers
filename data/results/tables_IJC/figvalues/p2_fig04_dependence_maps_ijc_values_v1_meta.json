@@ -1,0 +1,244 @@
+{
+ "created": "2026-09-25 22:23:19",
+ "script": "code/97_p2_ijc_fig04_dependence_maps.py",
+ "script_version": "v2 (25 September 2026, IJC batch 2, review round 1)",
+ "figure": "fig04_dependence_maps_ijc",
+ "version": 1,
+ "journal": "journal (journal layout)",
+ "scope": "per-mouth E, E_storm (with BH marks, true and drawn map positions), raw and adjusted Kendall tau at l_c, pooled E and E_storm by sea with their 90 % bands (both), companions not drawn, and the field tests of NJ, at configuration S00 (MERRA-2, W1, set A, P1 station, level S, p 0.95)",
+ "gate": "P2 result tables of driver 79 (real run); the framing decision at gate G2 is the author's",
+ "definitions": {
+  "panel": "a, b (maps), c (tau scatter), d (by sea); a,d and b,d rows are drawn in both; not_drawn rows are companions; notes rows are stated in the notes",
+  "quantity E": "excess ratio against the seasonal null N1, E_i = (N_obs,i + 0.5) / (mean_b N_null,b,i + 0.5) with N_obs = T = N_J(0.95) (spec 4.3; code p2lib.inference.excess_ratio); lo and hi: 90 % water-year bootstrap band on log E with the null mean fixed (driver 79 mouth_stats)",
+  "quantity E_storm": "excess ratio against the storm-scale null N3 (circular shift of H within each water year by s from [-45, -15] or [15, 45] d, one draw per replicate); same form as E",
+  "bh": "1 when the mouth is significant under the Benjamini-Hochberg rule at alpha_FDR = 0.10 over all mouths of the configuration (national BH, driver 79 mouth_stats), on the local mid-p of T against the null named in column null (columns N1_bh, N3_bh); 0 otherwise",
+  "p_local": "local mid-p [1 + #{b: T_b > T_obs} + 0.5 #{b: T_b = T_obs}] / (B + 1) (N1_p, N3_p; for tau_adj_lc the N1 p of the adjusted tau; for pooled rows the pooled E null p)",
+  "quantity tau_raw_lc, tau_adj_lc": "Kendall tau of the 3-day block maxima of Q and H at the centroid lag l_c (rounded half away from zero), raw and on the day-of-year PIT a(t) (spec 4.1, 4.2 item 1); flag lc_undefined_lag0 where no adjusted tau is positive (lc_unrounded NaN; the code sets l_c = 0 and takes both taus at lag 0)",
+  "quantity E_pooled": "pooled excess of the scope, sum_i w_i N_obs,i / sum_i w_i mean_b N_null,b,i with block weights w_i (spec form, no offset); lo and hi: fixed-null 90 % band, water-year bootstrap of log E with the null mean fixed and 0.5 added to both weighted sums (code p2lib.inference.pooled_excess_band), so the point can lie outside its band",
+  "quantity E_storm_pooled": "as E_pooled against N3",
+  "quantity *_inner_band": "inner-null 90 % band of the pooled E of the primary run: per bootstrap replicate the denominator is the mean of that replicate's inner null (99 replicates; N1 for E, N3 for E_storm), code p2lib.inference.pooled_excess_inner, the interval of the headline pooled E and E_storm (fix round item F8; spec 4.3 'for headline numbers')",
+  "panel notes": "field tests of the statistic NJ (T) per scope and null (field table): bh_global (a; per sea: BH within the mouths of that sea), K_obs, K_null_median and p_field_count (b, inclusive ensemble form of the code), p_min_obs and p_walker_ensemble (c); p_walker_analytic is the analytic Walker LEVEL 1 - (1 - 0.05)^(1/m), not a p value",
+  "lon, lat": "true mouth position (outlets master); lon_drawn, lat_drawn: centre of the drawn map marker (differs from lon, lat for moved markers, which are joined to the true position by a leader)",
+  "flag": "lc_undefined_lag0 (see tau rows); beyond_axis_low or beyond_axis_high: a value of (d) outside 1/L to L drawn as a triangle at the axis end; moved_marker (map rows)",
+  "synthetic_values_from_hyriv": "synthetic mode only: the bench hyriv whose S00 values are drawn at this position (layout fill); empty in real mode",
+  "colour_limit_L": "the colour bar and the x axis of (d) run from 1/L to L on a log scale (vik centred on 1)"
+ },
+ "inputs": {
+  "mouth_table": {
+   "path": "<P2_ROOT>/tables/p2_dependence_mouth_v1.csv",
+   "bytes": 4204317,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "d6773a77c701be336e9397c3771b0a37290226384d283fb85ff904710581d797"
+  },
+  "sea_table": {
+   "path": "<P2_ROOT>/tables/p2_dependence_sea_v1.csv",
+   "bytes": 103343,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "29d8ec186b05e839005c2f7ddc9fb2852bf9e0fde5227a94102038e0add0b6db"
+  },
+  "field_table": {
+   "path": "<P2_ROOT>/tables/p2_dependence_field_v1.csv",
+   "bytes": 455371,
+   "mtime": "2026-09-25 22:18:52",
+   "sha256": "1aa16574baffb4d6260a79a9463d517bd00ce170e7bb2512a3ce6a89b0a4820f"
+  },
+  "outlets_master_v4": {
+   "path": "<P2_ROOT>/tables/p2_outlets_master_v4.csv",
+   "bytes": 47993,
+   "mtime": "2026-09-11 16:37:48",
+   "sha256": "afc8d05dc8444df58c07b03f3f49d8b36141b5fcda851da9c5cdf2cb073f5539"
+  },
+  "coast_cache": {
+   "path": "<P2_ROOT>/cache/p2_coast_box_v1.npz",
+   "bytes": 125303,
+   "mtime": "2026-09-11 19:41:59",
+   "sha256": "f72a90f3516122cf24523b01d17d5b8d8726db3046383c629526c53d7ec83fc3"
+  },
+  "mouth_meta": {
+   "path": "<P2_ROOT>/tables/p2_dependence_mouth_v1_meta.json",
+   "bytes": 317823,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "480ba40814aa9dc7b2da8c6c117278dc0a0e9933eb6c83dc58ed37551d951239"
+  },
+  "sea_meta": {
+   "path": "<P2_ROOT>/tables/p2_dependence_sea_v1_meta.json",
+   "bytes": 310581,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "567acdc8459b6c97cad60ead356e69bca07182b646dd3d0451c9921d26f8236a"
+  },
+  "field_meta": {
+   "path": "<P2_ROOT>/tables/p2_dependence_field_v1_meta.json",
+   "bytes": 312428,
+   "mtime": "2026-09-25 22:18:52",
+   "sha256": "8b3060d4d61365be93e306b4238898009f5c62efe52463b8365668ad8a7ea04e"
+  }
+ },
+ "n_rows": 688,
+ "columns": [
+  "panel",
+  "quantity",
+  "scope",
+  "null",
+  "hyriv",
+  "name",
+  "sea",
+  "lon",
+  "lat",
+  "lon_drawn",
+  "lat_drawn",
+  "value",
+  "lo",
+  "hi",
+  "p_local",
+  "bh",
+  "unit",
+  "flag",
+  "drawn",
+  "source_table",
+  "source_columns",
+  "synthetic_values_from_hyriv"
+ ],
+ "csv_bytes": 123152,
+ "csv_sha256": "397c663ee32e994768593ebbdfc920cf09470e490351f3a8c77df02dd5438b06",
+ "mode": "real",
+ "synthetic_layout": null,
+ "layout_fill": null,
+ "pooled_band": "both",
+ "colour_scale": {
+  "cmap": "vik",
+  "norm": "log, symmetric about 1",
+  "L": 3.0,
+  "ticks": [
+   0.3333333333333333,
+   0.5,
+   1.0,
+   2.0,
+   3.0
+  ],
+  "clipped": false
+ },
+ "moved_markers": [
+  {
+   "hyriv": "20681412",
+   "name": "Berdan",
+   "sea": "Mediterranean Sea",
+   "beside": "20681925",
+   "beside_name": "Seyhan",
+   "centre_distance_true_mm": 0.26,
+   "shift_mm": 2.27,
+   "direction_deg": 115,
+   "clearance_mm": 0.56,
+   "leader_clearance_mm": 3.38,
+   "on_land_share": 1.0
+  },
+  {
+   "hyriv": "20593767",
+   "name": "unnamed river",
+   "sea": "Black Sea",
+   "beside": "20592049",
+   "beside_name": "Harsit",
+   "centre_distance_true_mm": 0.98,
+   "shift_mm": 1.83,
+   "direction_deg": 245,
+   "clearance_mm": 0.19,
+   "leader_clearance_mm": 0.65,
+   "on_land_share": 1.0
+  },
+  {
+   "hyriv": "20593770",
+   "name": "unnamed river",
+   "sea": "Black Sea",
+   "beside": "20592538",
+   "beside_name": "Iyidere",
+   "centre_distance_true_mm": 0.53,
+   "shift_mm": 2.09,
+   "direction_deg": 250,
+   "clearance_mm": 0.18,
+   "leader_clearance_mm": 0.22,
+   "on_land_share": 1.0
+  },
+  {
+   "hyriv": "20586478",
+   "name": "unnamed river",
+   "sea": "Black Sea",
+   "beside": "20585442",
+   "beside_name": "unnamed river",
+   "centre_distance_true_mm": 1.16,
+   "shift_mm": 1.64,
+   "direction_deg": 325,
+   "clearance_mm": 0.32,
+   "leader_clearance_mm": 0.14,
+   "on_land_share": 1.0
+  },
+  {
+   "hyriv": "20639291",
+   "name": "unnamed river",
+   "sea": "Aegean Sea",
+   "beside": "20637223",
+   "beside_name": "Bakircay",
+   "centre_distance_true_mm": 0.7,
+   "shift_mm": 1.88,
+   "direction_deg": 295,
+   "clearance_mm": 0.2,
+   "leader_clearance_mm": 0.98,
+   "on_land_share": 1.0
+  },
+  {
+   "hyriv": "20593973",
+   "name": "unnamed river",
+   "sea": "Black Sea",
+   "beside": "20592049",
+   "beside_name": "Harsit",
+   "centre_distance_true_mm": 1.14,
+   "shift_mm": 2.24,
+   "direction_deg": 145,
+   "clearance_mm": 0.34,
+   "leader_clearance_mm": 0.47,
+   "on_land_share": 0.0
+  },
+  {
+   "hyriv": "20682068",
+   "name": "unnamed river",
+   "sea": "Mediterranean Sea",
+   "beside": "20681399",
+   "beside_name": "Manavgat",
+   "centre_distance_true_mm": 0.71,
+   "shift_mm": 2.21,
+   "direction_deg": 30,
+   "clearance_mm": 0.23,
+   "leader_clearance_mm": 1.53,
+   "on_land_share": 1.0
+  },
+  {
+   "hyriv": "20571974",
+   "name": "unnamed river",
+   "sea": "Black Sea",
+   "beside": "20573043",
+   "beside_name": "Devrekani",
+   "centre_distance_true_mm": 1.08,
+   "shift_mm": 1.48,
+   "direction_deg": 35,
+   "clearance_mm": 0.56,
+   "leader_clearance_mm": 4.78,
+   "on_land_share": 0.0
+  }
+ ],
+ "moved_marker_rule": {
+  "rule": "moved when more than 35 % of a marker's diameter along the line of centres lies under its neighbour (centre distance below 1.28 mm with the BH-significant marker radius 0.99 mm for all)",
+  "pairs_true": 11,
+  "moved": 8,
+  "pairs_after": 0,
+  "min_centre_distance_true_mm": 0.16,
+  "min_centre_distance_drawn_mm": 1.45
+ },
+ "primary": {
+  "config_id": "S00",
+  "member": "merra2",
+  "window": "W1",
+  "mouth_set": "set_a",
+  "level_var": "S"
+ },
+ "n_rows_mouth_s00": 59,
+ "n_dropped": 0,
+ "spec": "design_spec_paper2_2026-09-11_r10.md: retarget and page decision sections, 2.3, 2.4, 4.1 to 4.3, 6, 8"
+}

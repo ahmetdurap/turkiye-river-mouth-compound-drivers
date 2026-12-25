@@ -1,0 +1,188 @@
+{
+ "file": "<P2_ROOT>/tables/IJC/p2_mouth_display_names_v1.csv",
+ "created": "2026-09-26 14:08:36",
+ "sha256": "69df9cc7843528eb10dc1accf49ff1323cace9a669faa03da62423ad6504c532",
+ "n_rows": 3,
+ "purpose": "Display names chosen for 3 of the 25 set B outlets without a HydroRIVERS basin name (river_basin_name empty in tables/p2_outlets_master_v4.csv), namely the ones that figure or table texts name: the Durusu outlet (HYRIV 20583903, a headline river; author decision of 26 September 2026) and the Saros and İzmit Bay head outlets (spec 2.3 and 2.4). The other 22 outlets without a basin name have no row; each script prints them with its own fallback ('unnamed', 'unnamed outlet' or 'Unnamed outlet') and the identifier. Figure and table scripts read the labels from this table (code/p2_mouth_names.py); code/104 (Figure 9) and code/107 (Table 4) keep literal copies (NAME_UNNAMED, NAME_SOURCE) for the text check of code/107 and check them against this table at every run. The first meta described the table as holding the names of the outlets without a basin name; that overstated its scope.",
+ "columns": {
+  "hyriv": "HydroRIVERS identifier of the mouth reach (an identifier, not a number; printed 'HYRIV <id>')",
+  "label": "display name without the identifier; scripts that print a headline label add ' (HYRIV <id>)'",
+  "mouth_set": "A or B (set A is a subset of set B in the master table; B means set B only)",
+  "date": "date of the naming decision (ISO)",
+  "source": "where the name comes from"
+ },
+ "decisions": {
+  "author_2026_09_26": "HYRIV 20583903 is labelled 'Durusu outlet' (with the identifier where the house rule adds it, 'Durusu outlet (HYRIV 20583903)'), replacing 'Karaburun outlet' and 'unnamed'; the three headline rivers of the P3 rule are kept (Durusu outlet, Küçük Menderes, Aksu (Antalya))"
+ },
+ "readers": [
+  "code/104_p2_ijc_fig09_jrp_curves.py v4 (check of its literals)",
+  "code/107_p2_ijc_table04_jrp_headline.py v7 (check of its literals)",
+  "code/91_p2_ijc_fig03_seasonal_timing.py v5",
+  "code/96_p2_ijc_table02_mouths_by_sea.py v5",
+  "code/99_p2_ijc_fig06_lags.py v4",
+  "code/103_p2_ijc_fig08_marginals_copulas.py v3",
+  "code/105_p2_ijc_fig10_amplification_map.py v3"
+ ],
+ "written_by": "first meta and table: code/mouth_names_2026-09-26/write_names_table.py (verbatim copy, kept 26 September 2026, of the scratch writer that wrote them at 14:08:36); this meta r2: code/mouth_names_2026-09-26/write_names_meta_r2.py",
+ "revision": "r2",
+ "created_r2": "2026-09-26 15:06:01",
+ "supersedes_meta": "tables/IJC/p2_mouth_display_names_v1_meta.json (kept unchanged)",
+ "table_unchanged": {
+  "sha256": "69df9cc7843528eb10dc1accf49ff1323cace9a669faa03da62423ad6504c532",
+  "equals_first_meta": true
+ },
+ "unnamed_set_b_outlets": [
+  {
+   "hyriv": 20571271,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20571974,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20576415,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20583903,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": true
+  },
+  {
+   "hyriv": 20585442,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20586462,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20586478,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20586758,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20586950,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20591254,
+   "sea": "Marmara",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20593767,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20593770,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20593973,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20594643,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20594828,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20594831,
+   "sea": "Black Sea",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20597551,
+   "sea": "Marmara",
+   "set_a": 0,
+   "in_table": true
+  },
+  {
+   "hyriv": 20600865,
+   "sea": "Aegean",
+   "set_a": 1,
+   "in_table": true
+  },
+  {
+   "hyriv": 20624815,
+   "sea": "Aegean",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20639291,
+   "sea": "Aegean",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20655321,
+   "sea": "Aegean",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20682068,
+   "sea": "Mediterranean",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20682949,
+   "sea": "Mediterranean",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20688495,
+   "sea": "Mediterranean",
+   "set_a": 1,
+   "in_table": false
+  },
+  {
+   "hyriv": 20690687,
+   "sea": "Mediterranean",
+   "set_a": 1,
+   "in_table": false
+  }
+ ],
+ "not_readers": "code/97_p2_ijc_fig04_dependence_maps.py (notes: 'unnamed river') and code/100_p2_ijc_fig07_tail_dependence.py (values: empty name) do not read this table; no current output of either names HYRIV 20583903",
+ "lake_check": "the source of HYRIV 20583903 names review/durusu_outlet_check_2026-09-26.md (first issue, kept); the second issue review/durusu_outlet_check_2026-09-26_v2.md supersedes it (G1-1 framing, stem stretches, GDW extent, hedged wording on the lake's operation); the source text is not changed, because code/104 and code/107 must hold it literally"
+}

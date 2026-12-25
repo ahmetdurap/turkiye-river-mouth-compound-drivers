@@ -1,0 +1,157 @@
+{
+ "created": "2026-09-25 22:24:06",
+ "script": "code/99_p2_ijc_fig06_lags.py",
+ "script_version": "v2 (25 September 2026, review round 1: two rows of four panels, member lag differences, block panels for both Spearman tests; checked in synthetic mode)",
+ "figure": "fig06_lags_ijc",
+ "version": 1,
+ "journal": "journal (journal layout)",
+ "synthetic": false,
+ "scope": "centroid lag l_c (lc_unrounded) per set-A mouth for the discharge members MERRA-2 (S00, W1), ERA5 (S02, W2) and GloFAS v4 (S03, W1, paired mouths) against upland area, MERRA-2 90 % bootstrap band; member lag differences MERRA-2 minus GloFAS v4 on W1 with its band (lag table) and MERRA-2 minus ERA5 on W2 (S01 minus S02, mouth table); block means of the MERRA-2 l_c against geometric mean upland area and mean travel time with the Spearman correlations and block-permutation p of the lag physics test (spec 4.2); not drawn: the lag table bands of the members, per-mouth travel time, S04 as a control",
+ "gate": "P2 dependence tables of the real run (driver 79, tables/); figure prepared for the author's gate G2",
+ "definitions": {
+  "lc_unrounded": "centroid lag l_c (days) = sum_l l tau_l+ / sum_l tau_l+ over the lags l of the window [-3, +10] d with positive adjusted Kendall tau on 3-day block maxima (spec 4.2 item 1; p2lib.events.centroid_lag); lag l = day of Q minus day of H, so l_c > 0 when the discharge peak follows the water-level peak; empty where no adjusted tau is positive (drawn in the none strip); rows of panels a to d per mouth and member: MERRA-2 (S00, W1), ERA5 (S02, W2), GloFAS v4 (S03, W1, set-A mouths paired with a GloFAS reach)",
+  "x_value, x_drawn": "x_value: upland area of the mouth (km2; mouth table, S00 rows), for block rows exp(log_area_block) (geometric mean upland area, km2) or travel_time_d_block (mean travel time, days); x_drawn: the x of the marker, which in panels a to d is offset side by side by one DODGE_CM step (ERA5 left, MERRA-2 at the true area, GloFAS v4 right)",
+  "lo, hi": "90 % percentile interval of the water-year bootstrap: MERRA-2 rows of panels a to d lc_lo and lc_hi of the mouth table (all B_boot replicates; drawn where band_drawn = 1); ERA5 and GloFAS rows the lag table bands (first B_secondary replicates; not drawn); panel e the band of the paired replicate differences (lag table, first B_secondary replicates; drawn); lo_lag_table and hi_lag_table: the lag table band of MERRA-2 (not drawn)",
+  "lc_diff_merra2_glofas": "member lag difference MERRA-2 minus GloFAS v4 on W1 (lc_merra2 minus lc_glofas, lag table; spec 3.6) per paired mouth; panel e",
+  "lc_unrounded S01 minus S02": "member lag difference MERRA-2 minus ERA5 on the common window W2: lc_unrounded of the S01 row minus lc_unrounded of the S02 row of the mouth table (computed here; no band); panel f; the two terms are the f_component rows",
+  "lc_block": "block mean of the MERRA-2 l_c (nanmean over the mouths of the block; lag table row_type block); diamond filled with the sea colour in panels g (against exp(log_area_block)) and h (against travel_time_d_block); empty when no mouth of the block has a defined l_c (drawn in the none strip)",
+  "spearman_area, spearman_travel": "Spearman correlation of lc_block with log_area_block and with travel_time_d_block over the blocks with finite values (p2lib.inference.spearman_block_permutation); text below panels g and h; n = blocks used (area test: n_blocks of the summary row; travel time test: recounted here)",
+  "p_perm_area, p_perm_travel": "two-sided block-permutation p = [1 + #{b: |r_b| >= |r_obs|}] / (B_perm + 1)",
+  "travel_time_d": "DIST_UP_KM / 86.4 (days; HydroRIVERS attributes named in travel_time_source of the lag table; formula of p2lib.runner.travel_time_days: 1 m s-1 along the longest upstream path, the spec 4.2 definition)",
+  "control_not_drawn": "lc_unrounded of S04 (GloFAS v4, W2) from the mouth table; not drawn",
+  "panel": "a to h: drawn in that panel; f_component: a term of the panel f difference; not_drawn and control_not_drawn: recorded only",
+  "n": "water years of the configuration (mouth rows), mouths of the block (block rows), blocks used (Spearman rows)"
+ },
+ "inputs": {
+  "lag_table": {
+   "path": "<P2_ROOT>/tables/p2_dependence_lag_v1.csv",
+   "bytes": 17712,
+   "mtime": "2026-09-25 22:18:52",
+   "sha256": "86a4a2a86541ae4dfc8be1dd3d82e2ea54ae34c396ee5d2e3dd7af5f752aae24"
+  },
+  "lag_meta": {
+   "path": "<P2_ROOT>/tables/p2_dependence_lag_v1_meta.json",
+   "bytes": 310127,
+   "mtime": "2026-09-25 22:18:52",
+   "sha256": "5f5eef4135a56b2217f0040e31296e9bc46a2a52884165d7f1e5b6fcfe18d509"
+  },
+  "mouth_table": {
+   "path": "<P2_ROOT>/tables/p2_dependence_mouth_v1.csv",
+   "bytes": 4204317,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "d6773a77c701be336e9397c3771b0a37290226384d283fb85ff904710581d797"
+  },
+  "mouth_meta": {
+   "path": "<P2_ROOT>/tables/p2_dependence_mouth_v1_meta.json",
+   "bytes": 317823,
+   "mtime": "2026-09-25 22:18:51",
+   "sha256": "480ba40814aa9dc7b2da8c6c117278dc0a0e9933eb6c83dc58ed37551d951239"
+  },
+  "travel_time_source": {
+   "path": "<P1_ROOT>/hydrorivers_tr_bbox_attrs.csv",
+   "bytes": 4325124,
+   "mtime": "2026-09-08 15:53:33",
+   "sha256": "3aed1639e46b6eb4429907654d99a04c653e00872363f5958e75ed357bed794c"
+  }
+ },
+ "n_rows": 550,
+ "columns": [
+  "panel",
+  "quantity",
+  "config_id",
+  "member",
+  "window",
+  "sea_r2",
+  "hyriv",
+  "river",
+  "name_tr",
+  "block",
+  "x_quantity",
+  "x_value",
+  "x_drawn",
+  "x_unit",
+  "value",
+  "y_drawn",
+  "lo",
+  "hi",
+  "band_source",
+  "band_drawn",
+  "lo_lag_table",
+  "hi_lag_table",
+  "log_area_block",
+  "unit",
+  "n",
+  "drawn"
+ ],
+ "csv_bytes": 103106,
+ "csv_sha256": "b7abcdae58bce0b94eec39e9f438d1880e4b31e117a838628c354587821b7566",
+ "spec": "design_spec_paper2_2026-09-11_r10.md: retarget and page decision sections, 2.3, 2.5, 3.6, 3.7, 4.1, 4.2 item 1 and lag physics, 4.8, 6 (Figure 5 of the earlier layout list), 11 (MS-m7); README_IJC_figures_v4.md section 3 (Figure 6)",
+ "checks": {
+  "lc_merra2_equals_S00_lc_unrounded": true,
+  "lc_era5_equals_S02_lc_unrounded": true,
+  "lc_glofas_equals_S03_lc_unrounded": true,
+  "lc_diff_merra2_glofas_equals_difference": true,
+  "lc_block_recomputed": true,
+  "log_area_block_recomputed": true,
+  "travel_time_d_block_recomputed": true,
+  "spearman_area_recomputed": true,
+  "spearman_travel_recomputed": true,
+  "n_blocks_equals_area_test_n": true
+ },
+ "facts": {
+  "dropped_s00_rows": 0,
+  "B_boot": [
+   1000
+  ],
+  "B_secondary": [
+   199
+  ],
+  "band_lag_equals_mouth": true,
+  "travel_time_source": "<P1_ROOT>/hydrorivers_tr_bbox_attrs.csv",
+  "n_area_test": 43,
+  "n_travel_test": 43,
+  "n_block_rows": 43,
+  "spearman_log_area_travel_time_mouths": 0.9216517143536327,
+  "n_mouths_area_travel_time": 59,
+  "lag_meta_version": "79_p2_run_dependence v4 (14 September 2026, verification-fix round: storm-scale sensitivity rows, tau null reuse)",
+  "mouth_meta_version": "79_p2_run_dependence v4 (14 September 2026, verification-fix round: storm-scale sensitivity rows, tau null reuse)",
+  "lag_meta_created": "2026-09-25 22:18:52",
+  "synthetic_input": false,
+  "runs": {
+   "S00": {
+    "n": 59,
+    "window": "W1"
+   },
+   "S01": {
+    "n": 59,
+    "window": "W2"
+   },
+   "S02": {
+    "n": 59,
+    "window": "W2"
+   },
+   "S03": {
+    "n": 34,
+    "window": "W1"
+   },
+   "S04": {
+    "n": 34,
+    "window": "W2"
+   }
+  }
+ },
+ "display_rules": {
+  "none_strip": "l_c undefined (no positive adjusted tau), or undefined in one member of a difference: marker in the strip labelled none below the lowest labelled y tick",
+  "x_axes": "log axes; panels a to g share the limits (0.25 cm beyond the extreme mouth or block); labelled ticks only where the label fits",
+  "dodge": "panels a to d: members offset side by side by 0.11 cm (ERA5 left, MERRA-2 at the true area, GloFAS v4 right); x_drawn in the values table",
+  "y_axes": "every panel reserves the band of the panel letter above the highest drawn value; row 1 from 0.0 to 9.0 d, e and f symmetric about 0 (D = 3 d), g and h from -3.0 to 9.0 d",
+  "band": "MERRA-2 in a to d (mouth table, all B_boot replicates); MERRA-2 minus GloFAS v4 in e (lag table, first B_secondary replicates)"
+ },
+ "spec_code": [
+  "bands: the spec sets B = 1,000; the lag table bands of the members and of lc_diff_merra2_glofas (drawn in e) use the first B_secondary replicates (compute plan K1); the MERRA-2 band drawn in a to d is the mouth table band (all B_boot replicates)",
+  "an undefined l_c (flag, lc_unrounded empty) keeps a band from the replicates with a defined l_c, also in lc_diff_merra2_glofas; such mouths are drawn in the none strip without a band",
+  "blocks with an undefined block mean are left out of the Spearman tests; the summary row stores n_blocks of the area test only, so the n of the travel time test in the title of h is recounted from the block rows",
+  "spec 4.8 compares MERRA-2 and ERA5 on W2, but the lag table carries no MERRA-2 minus ERA5 difference and no S01 values; panel f takes lc_unrounded of S01 minus S02 from the mouth table, without a band"
+ ],
+ "not_a_disagreement": "travel time DIST_UP_KM / 86.4: HydroRIVERS DIST_UP_KM is the distance from the reach outlet to the most upstream source, that is the sum of LENGTH_KM along the longest upstream path of spec 4.2 (v1 listed it as a disagreement, withdrawn in v2)"
+}
